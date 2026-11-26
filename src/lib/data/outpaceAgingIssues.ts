@@ -2828,7 +2828,1317 @@ export const OUTPACE_AGING_ISSUE_02: OutpaceAgingIssue = {
     'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
 }
 
+export const OUTPACE_AGING_ISSUE_03: OutpaceAgingIssue = {
+  issueNumber: 3,
+  shortSlug: 'edition-3',
+  slug: 'issue-03-centenarian-microbiome-senolytic-liver-hypoad',
+  title: 'Outpace Aging: LEVL Weekly Longevity Roundup',
+  catalogHeadline:
+    'Centenarian Bile-Acid Microbiome Rescue, Senolytic Liver Tumor Shield, 3-Tier T-Cell Chromatin Map, 614,403-Nucleus Brain Clock & -13%/Decade Dementia Drop',
+  subtitle: 'Microbiome Metabolic Rescue, Immune Senescence Clearance, Brain Circadian Mapping & Daily Protocols for Longevity Escape Velocity',
+  dateLabel: 'November 26, 2026',
+  isoDate: '2026-11-26',
+  readTimeLabel: '7 min read',
+  levSnapshot: {
+    optimalDate: 'March 2036',
+    optimalShiftText: '20 days closer this week',
+    activeDate: 'August 2041',
+    activeShiftText: '13 days closer this week',
+    poaOptimal: '0.66',
+    poaActive: '0.84',
+    poaShiftText: '-0.0027 yr/yr this week'
+  },
+  levStateOfPlayParagraph:
+    'Healthy human aging depends less on any single tissue operating in isolation and far more on how the gut microbiome, immune surveillance, and brain circadian centers talk to one another across decades. Over the past ten days, five landmark studies in Cell Metabolism, Nature Aging, Science Immunology, Nature, and Nature Medicine pinpointed exact molecular switches inside those cross-organ loops, moving preventive geroscience closer to human clinical translation and pulling our modeled Longevity Escape Velocity timeline forward once again.',
+  levStateOfPlayExpandedNote:
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (national longevity escape velocity) held near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036 and 47.8 percent odds that a human alive today crosses it. Combined with five peer-reviewed breakthroughs spanning centenarian bile-acid microbes, senolytic liver surveillance, and a 614,403-nucleus human hypothalamus atlas, our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept shifted 20 days closer to March 2036 (and 13 days closer to August 2041 for Active Health 80th-percentile adopters), improving the Optimal Pace of Aging benchmark by 0.0027 to 0.658 biological years per calendar year.',
+  introSummaryParagraph:
+    'This week, we examine how gut bacteria from 125 human centenarians inspired an engineered probiotic that improved insulin sensitivity and body composition in 82-week-old mice, how intermittent dasatinib plus quercetin restored immune clearance of pre-cancerous senescent liver cells, and how a 30-year study of roughly 219,000 adults linked higher cognitive reserve and slower hippocampal shrinkage to a 13 percent per-decade decline in dementia incidence. Three clear themes unite these five breakthroughs: aging shifts in gut microbes can actually be adaptive levers we can amplify, immune surveillance fails when zombie cells and suppressive immune hubs hijack tissue niches, and protecting the brain across adulthood compounds into measurable structural resilience. At the end of this issue, we pair these discoveries with one Protocol of the Week and one Modality of the Week so you can immediately apply gut-barrier reinforcement and intermittent senolytic clearance to slow your personal pace of aging.',
+  themes: [
+    {
+      id: 'theme-microbiome-metabolic-adaptations',
+      title: '1. Adaptive Microbiome Chemistry Counters Metabolic Aging',
+      summary: 'Elevated bile salt hydrolase activity in human centenarians and engineered bacteria in 82-week-old mice restores late-life insulin sensitivity and fat-to-lean composition.'
+    },
+    {
+      id: 'theme-immune-senescent-surveillance',
+      title: '2. Reopening Immune Clearance & Chromatin Resilience',
+      summary: 'Clearing Spp1+ macrophages with senolytics blocks liver tumor initiation while chromatin mapping exposes how CD8 T cells drift into suppressive dysfunction.'
+    },
+    {
+      id: 'theme-lifespan-brain-resilience',
+      title: '3. Protecting Circadian Brain Centers & Cognitive Reserve',
+      summary: 'A 614,403-nucleus hypothalamic atlas and a 219,000-person 30-year cohort prove that preserving sleep-clock circuits and adult brain health lowers dementia risk.'
+    }
+  ],
+  studies: [
+    // =========================================================================
+    // STUDY 1: Cell Metabolism — Centenarian Bile Salt Hydrolase (UCSD)
+    // =========================================================================
+    {
+      number: 1,
+      id: 'study-1-centenarian-bsh-microbiome',
+      journal: 'Cell Metabolism',
+      publishDate: 'November 16, 2026',
+      headline:
+        'Centenarian microbiome enzyme signature engineered into gut bacteria restores insulin sensitivity and lean mass in 82-week-old mice',
+      keyStatBadge: '125 Centenarians • 82-Wk Mice Rescued',
+      themeTag: 'Microbiome Bile-Acid Rescue',
+      accentColor: 'emerald',
+      paragraphs: [
+        'For years, geroscientists assumed that age-related shifts in the gut microbiome (the trillions of bacteria living in our digestive tract) were purely signs of decay that fuel chronic inflammation. Yet intermittent fasting and caloric restriction consistently extend lifespan in part by reshaping those microbes and the bile acids they modify. Researchers at the University of California San Diego publishing in Cell Metabolism asked whether one of the hallmark microbial changes seen in extreme old age might actually be a protective adaptation rather than a defect.',
+        'The team reanalyzed human microbiome and bile acid data across 280 participants, comparing 125 human centenarians against 107 older adults and 48 young adults. They focused on bile salt hydrolase (BSH), a bacterial enzyme that removes amino-acid tags such as taurine from liver-made bile acids inside the intestine, changing how those molecules signal to fat, muscle, and liver cells. To test cause and effect directly, the researchers engineered native mouse gut bacteria to produce higher luminal levels of BSH and introduced them into 82-week-old aged mice, tracking metabolic readouts at roughly 20 weeks and body composition at roughly 32 weeks after treatment.',
+        'Centenarians carried a distinct signature of elevated bile acid deconjugation and higher BSH gene activity compared with younger cohorts, suggesting the pathway supports exceptional human longevity. When engineered BSH-producing bacteria colonized 82-week-old mice, treated animals showed significantly improved insulin sensitivity and modestly improved glucose tolerance by roughly 20 weeks post-intervention. By roughly 32 weeks, the BSH-boosted mice achieved lower body weight, reduced fat mass, higher lean muscle mass, stronger fat oxidation, and improved mitochondrial function compared with control animals.'
+      ],
+      limits:
+        'The interventional experiments relied on genetically engineered native bacteria tested in 82-week-old laboratory mice rather than human volunteers, and the centenarian comparison was observational rather than a randomized clinical trial. Exact human probiotic strains, dosing schedules, and long-term safety profiles for sustained luminal bile salt hydrolase elevation still require formal clinical testing.',
+      futureImplications:
+        'Reframing microbiome bile acid deconjugation as a conserved protective adaptation opens a practical engineering path for live biotherapeutic medicines targeting late-life metabolic decline. Rather than attempting broad, unpredictable fecal transplants, next-generation longevity probiotics can deliver single, well-defined microbial enzymes to preserve insulin sensitivity and mitochondrial fat burning into advanced age.',
+      studyUrl: 'https://doi.org/10.1016/j.cmet.2026.10.016',
+      doiLabel: 'Cell Metabolism • 10.1016/j.cmet.2026.10.016',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Engineered Microbiome BSH Activity: Metabolic & Body Composition Rescue',
+        chartSubtitle: 'UCSD Cohort (125 Centenarians, 107 Older, 48 Young) + 82-Week-Old Mouse Intervention',
+        sourceFigureBadge: 'SOURCE: Cell Metabolism (Nov 16, 2026) • DOI: 10.1016/j.cmet.2026.10.016 • PMID: 43038987',
+        curveSpec: {
+          id: 'study1_ucsd_bsh_microbiome',
+          tabLabel: '🦠 Metabolic Rescue Curve',
+          title: 'Insulin Sensitivity & Lean-Mass Trajectory After Engineered BSH Colonization',
+          subtitle: '82-Week-Old Aged Mice Receiving Native BSH-Engineered Bacteria vs. Control Aged Mice',
+          yAxisLabel: 'Metabolic Resilience',
+          yAxisTicks: ['Youthful Gain', '82-Wk Baseline', 'Metabolic Decline'],
+          xAxisLabels: ['82 Wks (Start)', '+8 Wks', '+16 Wks', '+20 Wks (GTT)', '+26 Wks', '+32 Wks (Body Comp)'],
+          colorScheme: 'emerald_teal',
+          phaseZones: [
+            { x: 52, width: 140, label: 'LUMINAL BSH ENGRAFTMENT', tint: 'cyan' },
+            { x: 192, width: 155, label: 'WK 20: INSULIN SENSITIVITY', tint: 'emerald' },
+            { x: 347, width: 178, label: 'WK 32: LEAN MASS & MITO GAIN', tint: 'purple' }
+          ],
+          solidCurve: {
+            label: 'Engineered BSH Bacteria Group (Improved Insulin Sensitivity & Lean Composition)',
+            path: 'M 52,118 C 110,108 165,86 225,68 C 295,52 375,40 455,32 L 525,28',
+            areaPath:
+              'M 52,118 C 110,108 165,86 225,68 C 295,52 375,40 455,32 L 525,28 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 225,68 C 295,52 375,40 455,32 L 525,28'
+          },
+          secondaryCurve: {
+            label: 'Control Aged Mice (Progressive Fat Accumulation & Insulin Resistance)',
+            path: 'M 52,118 C 125,126 215,138 315,148 C 405,156 470,162 525,166',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 98,
+              curve: 'solid',
+              badge: '🧬 Centenarian BSH Signature',
+              valueTag: 'n = 125 Centenarians',
+              mechanismDetail:
+                'Reanalysis of 280 humans revealed elevated bile salt hydrolase transcriptional activity and taurine-conjugated bile acid deconjugation in centenarians.'
+            },
+            {
+              x: 265,
+              y: 58,
+              curve: 'solid',
+              badge: '🩸 ~20 Weeks: Glycemic Control',
+              valueTag: 'Insulin Sensitivity ↑',
+              mechanismDetail:
+                'Roughly 20 weeks after engineered BSH bacteria colonization, aged mice achieved significantly stronger insulin sensitivity and improved glucose tolerance.'
+            },
+            {
+              x: 455,
+              y: 32,
+              curve: 'solid',
+              badge: '⚡ ~32 Weeks: Body Composition',
+              valueTag: 'Lean Mass & Fat Oxidation ↑',
+              mechanismDetail:
+                'By 32 weeks post-treatment, mice exhibited lower body weight, reduced fat mass, higher lean mass, and enhanced mitochondrial fat utilization.'
+            }
+          ],
+          citation: {
+            study: 'Dantas Machado, Zarrinpar et al., Cell Metabolism (2026)',
+            pmid: '43038987',
+            url: 'https://doi.org/10.1016/j.cmet.2026.10.016',
+            keyMetric: 'BSH Engineered Bacteria Improve Insulin Sensitivity (Wk 20) & Lean Mass (Wk 32)'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Human Centenarian Bile-Acid Deconjugation Validation (n = 125 vs. 155 Controls)',
+            deltaText: 'Enriched BSH Signature',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: '82-Wk Mouse Insulin Sensitivity & Glucose Tolerance (~20 Wks Post-BSH)',
+            deltaText: 'Significant Metabolic Gain',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Late-Life Body Composition & Mitochondrial Fat Oxidation (~32 Wks)',
+            deltaText: 'Fat Mass ↓ • Lean Mass ↑',
+            percentWidth: 90,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-indigo-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Centenarian Cohort Discovery',
+            detail:
+              'Cross-sectional profiling of 125 centenarians, 107 older adults, and 48 young adults links elevated microbial BSH gene activity to resilient aging.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Engineered Native BSH Colonization',
+            detail:
+              'Native commensal bacteria engineered for high bile salt hydrolase expression stably increase intestinal deconjugation of taurine-linked bile acids.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Insulin Signaling Restoration (Wk 20)',
+            detail:
+              'Remodeled luminal bile acid pools improve systemic insulin sensitivity and glucose tolerance in 82-week-old mice by roughly 20 weeks.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Mitochondrial & Lean Remodeling (Wk 32)',
+            detail:
+              'Sustained BSH signaling drives fat oxidation, mitochondrial efficiency, lower fat mass, and preserved lean mass by 32 weeks.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #1 Centenarian vs. Engineered BSH Intervention Matrix',
+          headers: ['Cohort / Arm', 'Luminal BSH Status', 'Observed Metabolic Phenotype'],
+          rows: [
+            {
+              col1: 'Human Centenarians (n = 125)',
+              col2: 'Naturally elevated BSH transcription',
+              col3: 'Conserved exceptional metabolic resilience',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Aged Mice + Engineered BSH (82 Wk)',
+              col2: 'Boosted native BSH bacteria',
+              col3: 'Better insulin sensitivity (20w) & lean mass (32w)',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Control Aged Mice',
+              col2: 'Unaugmented baseline microbiome',
+              col3: 'Higher fat mass & progressive insulin resistance',
+              col3ColorClass: 'text-slate-400'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 2: Nature Aging — Senolytic Surveillance & Liver Cancer (UConn / Xu)
+    // =========================================================================
+    {
+      number: 2,
+      id: 'study-2-senolytic-liver-surveillance',
+      journal: 'Nature Aging',
+      publishDate: 'November 26, 2026',
+      headline:
+        'Intermittent dasatinib plus quercetin clears senescent liver cells and Spp1+ macrophages to block tumor initiation in aged mice',
+      keyStatBadge: 'D+Q Clears Spp1+ Niche & Tumors',
+      themeTag: 'Senolytic Cancer Defense',
+      accentColor: 'amber',
+      paragraphs: [
+        'Cellular senescence, the process in which stressed cells permanently stop dividing, originally evolved as an anti-cancer brake that locks mutated cells out of the cell cycle. In young bodies, the immune system promptly tracks down and removes those senescent cells before they cause harm. Researchers publishing today in Nature Aging examined why that cleanup system breaks down with age and turns protective senescence into a launchpad for liver cancer.',
+        'The team introduced the cancer-driving NRAS G12V gene mutation into liver cells (hepatocytes) of both young and aged mice to trigger oncogene-induced senescence, and also analyzed human liver tissue samples from older patients with cirrhosis and liver cancer. By tracking immune cells inside the aging liver over time, they tested whether clearing specific inflammatory macrophages or giving intermittent senolytic drugs (dasatinib plus quercetin, compounds that selectively trigger death in senescent cells) could restore immune cleanup and prevent tumors.',
+        'While young mice rapidly cleared mutated senescent liver cells and stayed tumor-free, aged mice left those zombie hepatocytes lingering in the tissue. That delayed clearance triggered a sharp buildup of Spp1-positive macrophages (immune scavenger cells producing the signaling protein osteopontin), which also appeared abundantly in older human liver cancer samples and created a chronically inflamed, tumor-friendly niche. Depleting Spp1-positive macrophages accelerated senescent cell removal and blocked cancer onset, while intermittent dasatinib plus quercetin treatment partially restored hepatocyte clearance, calmed liver inflammation, and significantly lowered liver tumor incidence in aged mice.'
+      ],
+      limits:
+        'The mechanistic causal tests and dasatinib plus quercetin interventions were performed in mouse models carrying engineered NRAS G12V liver mutations, while the human data came from observational tissue biopsies. Long-term preventive dosing schedules of prescription senolytics in healthy older humans require prospective clinical trials to weigh efficacy against side effects.',
+      futureImplications:
+        'Showing that aged organs develop cancer not merely from DNA mutations, but because lingering senescent cells recruit Spp1-positive macrophages into a toxic niche, strengthens the rationale for preventive senolytic medicine. Pairing targeted macrophage modulation with intermittent senolytic pulsing could become a powerful strategy to cut age-related solid-tumor risk.',
+      studyUrl: 'https://doi.org/10.1038/s43587-026-01275-z',
+      doiLabel: 'Nature Aging • 10.1038/s43587-026-01275-z',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Senescent Hepatocyte Surveillance & Spp1+ Macrophage Niche Blockade',
+        chartSubtitle: 'Young vs. Aged Mice (NRAS G12V Model) + Human Cirrhosis / Liver Cancer Biopsies',
+        sourceFigureBadge: 'SOURCE: Nature Aging (Nov 26, 2026) • DOI: 10.1038/s43587-026-01275-z • Yan, Xu et al.',
+        curveSpec: {
+          id: 'study2_liver_senolytic_surveillance',
+          tabLabel: '🛡️ Senescence Clearance Curve',
+          title: 'Oncogene-Induced Senescent Hepatocyte Clearance & Tumor Risk Trajectory',
+          subtitle: 'Young Surveillance vs. Aged Spp1+ Niche Accumulation vs. Intermittent Dasatinib + Quercetin',
+          yAxisLabel: 'Senescent & Tumor Burden',
+          yAxisTicks: ['High Niche Risk', 'Moderate Burden', 'Cleared / Protected'],
+          xAxisLabels: ['NRAS Pulse', 'Day 6', 'Day 12', 'Wk 4', 'Wk 8', 'Tumor Endpoint'],
+          colorScheme: 'rose_amber',
+          phaseZones: [
+            { x: 52, width: 145, label: 'ONCOGENE SENESCENCE', tint: 'amber' },
+            { x: 197, width: 170, label: 'SPP1+ MACROPHAGE INFLUX', tint: 'rose' },
+            { x: 367, width: 158, label: 'D+Q SENOLYTIC CLEARANCE', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Aged Mice + Intermittent D+Q or Spp1+ Depletion (Restored Clearance & Lower Tumors)',
+            path: 'M 52,82 C 110,64 165,60 225,84 C 285,112 355,134 435,146 L 525,152',
+            areaPath:
+              'M 52,82 C 110,64 165,60 225,84 C 285,112 355,134 435,146 L 525,152 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 225,84 C 285,112 355,134 435,146 L 525,152'
+          },
+          secondaryCurve: {
+            label: 'Untreated Aged Mice (Impaired Surveillance, Spp1+ Niche & Liver Tumor Initiation)',
+            path: 'M 52,82 C 115,62 185,50 265,42 C 355,34 445,28 525,24',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 66,
+              curve: 'solid',
+              badge: '🧬 NRAS G12V Hepatocytes',
+              valueTag: 'Oncogene Senescence',
+              mechanismDetail:
+                'Expression of NRAS G12V forces hepatocytes into protective cell-cycle arrest, requiring rapid immune clearance.'
+            },
+            {
+              x: 265,
+              y: 42,
+              curve: 'secondary',
+              badge: '🔥 Aged Spp1+ Macrophage Niche',
+              valueTag: 'Tumor-Prone Microenvironment',
+              mechanismDetail:
+                'Delayed senescent hepatocyte removal in aged mice recruits Spp1+ macrophages that sustain inflammation and tumor initiation.'
+            },
+            {
+              x: 435,
+              y: 146,
+              curve: 'solid',
+              badge: '🧹 Intermittent D+Q Senolysis',
+              valueTag: 'Lower Tumor Incidence',
+              mechanismDetail:
+                'Intermittent dasatinib plus quercetin partially restores senescent cell clearance, quiets hepatic inflammation, and reduces liver tumors.'
+            }
+          ],
+          citation: {
+            study: 'Yan, Zhu, Wu, Xu et al., Nature Aging (2026)',
+            pmid: '10.1038/s43587-026-01275-z',
+            url: 'https://doi.org/10.1038/s43587-026-01275-z',
+            keyMetric: 'D+Q & Spp1+ Depletion Restore Senescent Liver Surveillance & Cut Tumors'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Young Mouse Oncogene-Induced Senescent Hepatocyte Clearance',
+            deltaText: 'Rapid & Tumor-Free',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Aged Mouse Spp1+ Macrophage Depletion (Clearance & Cancer Prevention)',
+            deltaText: 'Surveillance Restored',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-orange-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Intermittent Dasatinib + Quercetin Senolytic Arm (Inflammation & Tumors)',
+            deltaText: 'Tumor Incidence ↓',
+            percentWidth: 85,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Age-Blunted Immune Surveillance',
+            detail:
+              'Aged livers lose the ability to promptly clear NRAS G12V senescent hepatocytes compared with young controls.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Spp1+ Macrophage Niche Expansion',
+            detail:
+              'Lingering senescent cells trigger accumulation of Spp1+ macrophages, mirrored in older human cirrhosis and liver cancer tissues.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Dasatinib + Quercetin Senolysis',
+            detail:
+              'Intermittent D+Q dosing or Spp1+ macrophage depletion clears stalled senescent hepatocytes and lowers hepatic inflammation.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Reduced Liver Tumor Initiation',
+            detail:
+              'Restoring senescent cell clearance disrupts the pro-tumor inflammatory niche and significantly cuts liver tumor formation.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #2 Senescent Surveillance Arms (Nature Aging, Nov 26, 2026)',
+          headers: ['Experimental Group', 'Macrophage / Senescent State', 'Liver Tumor Outcome'],
+          rows: [
+            {
+              col1: 'Young Mice (NRAS G12V)',
+              col2: 'Efficient senescent clearance',
+              col3: 'Protected against tumor initiation',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Aged Mice + Intermittent D+Q',
+              col2: 'Restored hepatocyte clearance',
+              col3: 'Lower hepatic inflammation & tumor risk',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Untreated Aged Mice',
+              col2: 'Spp1+ macrophage buildup',
+              col3: 'Steatotic HCC-like tumor progression',
+              col3ColorClass: 'text-amber-300'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 3: Science Immunology — CD8 T Cell Chromatin Aging & CD32b+ Tregs
+    // =========================================================================
+    {
+      number: 3,
+      id: 'study-3-cd8-chromatin-aging',
+      journal: 'Science Immunology',
+      publishDate: 'November 20, 2026',
+      headline:
+        'Epigenetic map reveals three-layer chromatin erosion in aging CD8 T cells and an emerging CD32b+ suppressor population',
+      keyStatBadge: '3-Tier Chromatin Map + CD32b+ Tregs',
+      themeTag: 'Immune Chromatin Rewiring',
+      accentColor: 'cyan',
+      paragraphs: [
+        'One reason older adults face steeper risks from viral infections, cancer, and poor vaccine responses is immunosenescence, the progressive aging of the immune system. At the center of that defense network sit CD8 killer T cells, the specialized white blood cells that hunt down infected and abnormal cells. Researchers at Monash University publishing in Science Immunology asked whether aging simply wears those T cells out randomly or follows a predictable epigenetic script.',
+        'The team mapped chromatin accessibility, a direct measurement of which DNA switches remain physically open and readable inside cell nuclei, across both healthy and dysfunctional CD8 T cell subsets isolated from young and aged mice. By comparing naive, virtual memory T cells (immune cells that acquire memory-like traits with age without meeting a specific pathogen), and exhausted memory T cells, they separated reversible fatigue from deep structural reprogramming.',
+        'The chromatin atlas uncovered three distinct layers of regulatory loss driving T cell aging. First, dysfunctional aged CD8 T cells closed off DNA regions governing cellular stemness, stripping away their regenerative reserve. Second, exhausted memory T cells lost accessibility at restraint genes that normally keep activation balanced. Third, both senescent virtual memory T cells and exhausted memory T cells opened up terminal inhibitory switches, including strong upregulation of the inhibitory receptor gene Fcgr2b (which encodes CD32b) in a distinct subset of aged CD8 regulatory T cells that actively dampen immune responses.'
+      ],
+      limits:
+        'This chromatin accessibility atlas was generated in young and aged mouse CD8 T cell subsets rather than human longitudinal blood cohorts. Whether blocking CD32b or epigenetically reopening stemness loci in aged human T cells safely restores vaccine and anti-tumor immunity without triggering autoimmunity remains to be tested in clinical studies.',
+      futureImplications:
+        'Pinpointing the exact DNA switches that lock aged killer T cells into dysfunction turns vague immune decline into actionable drug targets. Identifying CD32b-positive suppressor CD8 T cells gives immunologists a concrete surface marker to deplete or reprogram so older immune systems can maintain youthful surveillance.',
+      studyUrl: 'https://doi.org/10.1126/sciimmunol.aej5412',
+      doiLabel: 'Science Immunology • 10.1126/sciimmunol.aej5412',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Three-Layer Chromatin Drift & Emergence of Aged CD32b+ CD8 Tregs',
+        chartSubtitle: 'Monash University Chromatin Accessibility Atlas • Young vs. Aged Mouse CD8 Subsets',
+        sourceFigureBadge: 'SOURCE: Science Immunology (Nov 20, 2026) • DOI: 10.1126/sciimmunol.aej5412 • PMID: 43063303',
+        curveSpec: {
+          id: 'study3_cd8_chromatin_aging',
+          tabLabel: '🛡️ T-Cell Chromatin Curve',
+          title: 'CD8 T-Cell Stemness Loss vs. Terminal Inhibitory Chromatin Opening With Age',
+          subtitle: 'Chromatin Accessibility Across Functional Young vs. Dysfunctional Aged Tmem & TVM Subsets',
+          yAxisLabel: 'Chromatin Openness',
+          yAxisTicks: ['High Openness', 'Balanced Gate', 'Closed / Repressed'],
+          xAxisLabels: ['Young Naive', 'Young Tmem', 'Aged Functional', 'Early Exhausted', 'Aged TVM', 'CD32b+ CD8 Treg'],
+          colorScheme: 'cyan_emerald',
+          phaseZones: [
+            { x: 52, width: 155, label: 'STEMNESS & RESTRAINT INTACT', tint: 'emerald' },
+            { x: 207, width: 165, label: 'STEMNESS & RESTRAINT LOSS', tint: 'cyan' },
+            { x: 372, width: 153, label: 'FCGR2B / TERMINAL INHIBITION', tint: 'purple' }
+          ],
+          solidCurve: {
+            label: 'Stemness & Restraint Gene Chromatin Accessibility (Declines Across Dysfunction)',
+            path: 'M 52,34 C 125,38 195,52 265,86 C 345,124 435,148 525,160',
+            areaPath:
+              'M 52,34 C 125,38 195,52 265,86 C 345,124 435,148 525,160 L 525,175 L 52,175 Z'
+          },
+          secondaryCurve: {
+            label: 'Terminal Inhibitory & Fcgr2b (CD32b) Accessibility (Rises in Aged CD8 Tregs)',
+            path: 'M 52,158 C 135,154 225,140 315,104 C 395,68 465,42 525,32',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 39,
+              curve: 'solid',
+              badge: '🌱 Layer 1: Stemness Reserve',
+              valueTag: 'Open in Young CD8',
+              mechanismDetail:
+                'Healthy young CD8 T cells maintain open chromatin at stemness loci required for proliferative renewal.'
+            },
+            {
+              x: 265,
+              y: 86,
+              curve: 'solid',
+              badge: '⚖️ Layer 2: Restraint Erosion',
+              valueTag: 'Exhausted Tmem Shift',
+              mechanismDetail:
+                'Exhausted memory T cells lose chromatin accessibility at restraint genes that prevent over-differentiation.'
+            },
+            {
+              x: 455,
+              y: 44,
+              curve: 'secondary',
+              badge: '🚫 Layer 3: Fcgr2b / CD32b+ Treg',
+              valueTag: 'Suppressive Hallmark',
+              mechanismDetail:
+                'Aged virtual memory T cells open terminal inhibitory loci and upregulate Fcgr2b (CD32b), forming suppressive CD8 Tregs.'
+            }
+          ],
+          citation: {
+            study: 'Thiele, La Gruta et al., Science Immunology (2026)',
+            pmid: '43063303',
+            url: 'https://doi.org/10.1126/sciimmunol.aej5412',
+            keyMetric: '3-Level Chromatin Loss & Fcgr2b+ CD8 Treg Emergence in Immune Aging'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Layer 1: Stemness Gene Chromatin Accessibility in Dysfunctional CD8 Cells',
+            deltaText: 'Reduced Renewal Access',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Layer 2: Differentiation Restraint Loci in Exhausted Memory T (Tmem) Cells',
+            deltaText: 'Loss of Post-Activation Brake',
+            percentWidth: 84,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-orange-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Layer 3: Terminal Inhibitory & Fcgr2b (CD32b) Opening in Aged TVM Tregs',
+            deltaText: 'CD8 Treg Emergence',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-rose-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Stemness Locus Closure',
+            detail:
+              'Dysfunctional aged CD8 T cells lose open chromatin at self-renewal genes, capping proliferative expansion.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Restraint Gate Loss in Tmem',
+            detail:
+              'Exhausted memory T cells lose access to restraint genes that normally curb runaway terminal differentiation.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Terminal Inhibitory Chromatin Opening',
+            detail:
+              'Both senescent virtual memory T cells (TVM) and exhausted Tmem cells open inhibitory chromatin programs.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Fcgr2b (CD32b)+ CD8 Treg Shift',
+            detail:
+              'Upregulated Fcgr2b marks an emerging regulatory CD8 T cell population that dampens aged immune defense.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #3 Aged CD8 T-Cell Chromatin Dysfunction Tiers',
+          headers: ['Regulatory Tier', 'Affected Subset', 'Chromatin Direction'],
+          rows: [
+            {
+              col1: 'Tier 1: Stemness Genes',
+              col2: 'Dysfunctional CD8 T cells',
+              col3: 'Decreased accessibility (lower renewal)',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Tier 2: Restraint Genes',
+              col2: 'Exhausted memory T (Tmem)',
+              col3: 'Decreased accessibility (lost brake)',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'Tier 3: Terminal Inhibitory + Fcgr2b',
+              col2: 'Aged TVM / CD8 Tregs',
+              col3: 'Increased accessibility (CD32b+ shift)',
+              col3ColorClass: 'text-purple-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 4: Nature — HypoAD Human Hypothalamus Atlas (Buck / WashU)
+    // =========================================================================
+    {
+      number: 4,
+      id: 'study-4-hypoad-brain-clock',
+      journal: 'Nature',
+      publishDate: 'November 18, 2026',
+      headline:
+        'Human brain atlas across 458 MRIs and 614,403 cell nuclei reveals circadian and metabolic switch loss in the aging hypothalamus',
+      keyStatBadge: '458 MRIs • 614,403 Nuclei (HypoAD)',
+      themeTag: 'Brain Circadian Control',
+      accentColor: 'purple',
+      paragraphs: [
+        'Memory regions like the hippocampus get most of the attention in brain aging research, yet sleep fragmentation, metabolic shifts, and circadian drift often show up years before noticeable memory loss. Those core survival rhythms are governed by the hypothalamus, a compact deep-brain control hub containing specialized subregions such as the suprachiasmatic nucleus (the master biological clock). Researchers from the Buck Institute and Washington University publishing in Nature built the first comprehensive human cellular and structural map of how this region ages.',
+        'The team assembled HypoAD, a multimodal atlas combining high-resolution magnetic resonance imaging (MRI) scans from 458 living individuals with single-nucleus RNA sequencing (a technique that reads gene activity inside individual cell nuclei) across 614,403 nuclei from young participants, older adults without dementia, and patients with Alzheimer\'s disease. They then applied machine-learning classifiers to identify which cell types and molecular pathways most strongly distinguish healthy aging from neurodegenerative decline.',
+        'Subregions governing sleep, circadian timing, metabolism, and stress responses showed marked vulnerability in both tissue volume and gene expression across aging and Alzheimer\'s disease. At the cellular level, machine-learning models flagged inflammatory signaling and circadian rhythm regulators as top molecular predictors: microglia (the brain\'s resident immune cells) shifted into a pro-inflammatory state, while inhibitory neurons inside sleep- and circadian-regulating hypothalamic nuclei suffered the sharpest disruptions in G-protein-coupled receptor (GPCR) and cell-to-cell signaling.'
+      ],
+      limits:
+        'HypoAD is a cross-sectional human imaging and postmortem single-nucleus transcriptomic atlas rather than an interventional drug trial, meaning it maps correlation and cellular vulnerability without proving that rescuing a single hypothalamic receptor halts dementia. Translating these molecular targets across the human blood-brain barrier remains an active challenge.',
+      futureImplications:
+        'Mapping 614,403 hypothalamic nuclei gives researchers a precision blueprint for treating early sleep, circadian, and metabolic symptoms of brain aging before irreversible memory loss sets in. Because GPCRs are among the most druggable targets in pharmacology, HypoAD points directly toward receptor-specific therapies and lifestyle anchors that protect deep-brain clock neurons.',
+      studyUrl: 'https://doi.org/10.1038/s41586-026-11305-w',
+      doiLabel: 'Nature • 10.1038/s41586-026-11305-w',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'HypoAD Atlas: Human Hypothalamic Vulnerability Across Aging & Alzheimer\'s',
+        chartSubtitle: '458 Living Human High-Resolution MRIs + 614,403 Single-Nucleus Transcriptomes',
+        sourceFigureBadge: 'SOURCE: Nature (Nov 18, 2026) • DOI: 10.1038/s41586-026-11305-w • PMID: 43052445',
+        curveSpec: {
+          id: 'study4_hypoad_hypothalamus',
+          tabLabel: '🧠 HypoAD Cell Shift Curve',
+          title: 'Hypothalamic Sleep/Circadian Neuron Signaling vs. Microglial Inflammation',
+          subtitle: 'Multimodal Trajectories Across Young, Non-Dementia Older Controls & Alzheimer\'s Disease',
+          yAxisLabel: 'Pathway Integrity',
+          yAxisTicks: ['Youthful Clock', 'Mid-Age Drift', 'AD Disruption'],
+          xAxisLabels: ['Young Adult', 'Mid-Age', 'Older Resilient', 'Early Sleep Drift', 'Prodromal AD', 'Clinical AD'],
+          colorScheme: 'purple_cyan',
+          phaseZones: [
+            { x: 52, width: 155, label: 'CIRCADIAN GPCR INTEGRITY', tint: 'cyan' },
+            { x: 207, width: 165, label: 'VOLUMETRIC & SLEEP SHIFT', tint: 'purple' },
+            { x: 372, width: 153, label: 'MICROGLIAL INFLAMMATION', tint: 'rose' }
+          ],
+          solidCurve: {
+            label: 'Sleep & Circadian Inhibitory Neuron GPCR / Ligand-Receptor Signaling',
+            path: 'M 52,32 C 125,36 195,48 265,78 C 345,112 435,142 525,158',
+            areaPath:
+              'M 52,32 C 125,36 195,48 265,78 C 345,112 435,142 525,158 L 525,175 L 52,175 Z'
+          },
+          secondaryCurve: {
+            label: 'Pro-Inflammatory Microglial Activation (Key ML Predictor in HypoAD)',
+            path: 'M 52,158 C 135,154 225,136 315,98 C 395,64 465,40 525,30',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 145,
+              y: 40,
+              curve: 'solid',
+              badge: '🧪 458 MRIs + 614,403 Nuclei',
+              valueTag: 'HypoAD Atlas',
+              mechanismDetail:
+                'Integrates structural MRI across 458 living people with 614,403 hypothalamic nuclei from young, aged, and AD donors.'
+            },
+            {
+              x: 275,
+              y: 82,
+              curve: 'solid',
+              badge: '⏰ Sleep & Circadian Neurons',
+              valueTag: 'GPCR Signaling Drop',
+              mechanismDetail:
+                'Inhibitory neurons in sleep- and circadian-regulating subregions suffer the sharpest transcriptional and ligand-receptor loss.'
+            },
+            {
+              x: 455,
+              y: 42,
+              curve: 'secondary',
+              badge: '🔥 Microglial Inflammatory Shift',
+              valueTag: 'Top AD Predictor',
+              mechanismDetail:
+                'Machine-learning classifiers identify pro-inflammatory microglial transitions and circadian dysregulation as primary AD predictors.'
+            }
+          ],
+          citation: {
+            study: 'Yu, Germann, Webb et al., Nature (2026)',
+            pmid: '43052445',
+            url: 'https://doi.org/10.1038/s41586-026-11305-w',
+            keyMetric: '458-MRI & 614,403-Nucleus Atlas Links Circadian Neuron & Microglial Shifts'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'HypoAD Living Human Volumetric MRI Cohort (Subregional Mapping)',
+            deltaText: '458 Living Individuals',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-indigo-400',
+            textColorClass: 'text-purple-300'
+          },
+          {
+            label: 'Single-Nucleus Transcriptomic Atlas Scale (Young, Older & AD Brains)',
+            deltaText: '614,403 Cell Nuclei',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'ML Predictor Signal: Circadian GPCR Disruption & Microglial Inflammation',
+            deltaText: 'Sleep-Clock Neurons Hit',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Subregional Hypothalamic Atrophy',
+            detail:
+              'MRI analysis of 458 individuals maps selective volume loss in subregions controlling sleep, circadian clocks, stress, and metabolism.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Circadian Inhibitory Neuron Drift',
+            detail:
+              'Single-nucleus profiling across 614,403 nuclei reveals heavy transcriptional disruption in sleep- and circadian-regulating inhibitory neurons.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'GPCR & Ligand-Receptor Breakdown',
+            detail:
+              'Loss of G-protein-coupled receptor signaling disrupts inter-neuronal coordination before late-stage cortical plaque symptoms.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Pro-Inflammatory Microglial Shift',
+            detail:
+              'Microglia transition into inflammatory states flagged by machine learning as core molecular predictors of Alzheimer\'s progression.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #4 HypoAD Cellular & Structural Findings (Nature, Nov 18, 2026)',
+          headers: ['Hypothalamic Component', 'Observed Shift', 'Clinical Longevity Relevance'],
+          rows: [
+            {
+              col1: 'Sleep & Circadian Nuclei',
+              col2: 'Volume & inhibitory GPCR loss',
+              col3: 'Explains early sleep & clock disruption',
+              col3ColorClass: 'text-purple-300 font-bold'
+            },
+            {
+              col1: 'Hypothalamic Microglia',
+              col2: 'Pro-inflammatory transition',
+              col3: 'Key machine-learning AD predictor',
+              col3ColorClass: 'text-rose-300 font-semibold'
+            },
+            {
+              col1: 'Metabolic & Stress Subregions',
+              col2: 'Altered ligand-receptor wiring',
+              col3: 'Links lifestyle habits to deep-brain health',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 5: Nature Medicine — Generational Cognitive Reserve & -13%/Decade Dementia
+    // =========================================================================
+    {
+      number: 5,
+      id: 'study-5-generational-cognitive-dividend',
+      journal: 'Nature Medicine',
+      publishDate: 'November 17, 2026',
+      headline:
+        '30-year study of 219,000 adults links higher baseline memory and slower decline to a 13 percent per-decade drop in dementia',
+      keyStatBadge: '219k Adults • -13%/Decade Dementia',
+      themeTag: 'Lifespan Brain Resilience',
+      accentColor: 'rose',
+      paragraphs: [
+        'Despite rising life expectancies, epidemiological registries across Europe and the United States have documented a remarkable public-health win: the risk of developing dementia at any given age has fallen by roughly 13 percent per decade. Scientists long debated whether later-born generations simply start older age with a higher cognitive reserve from better childhood education, or whether their brains actually lose memory more slowly once they reach their sixties, seventies, and eighties.',
+        'In Nature Medicine, researchers led by Anders Fjell and Kristine Walhovd harmonized approximately 783,000 episodic-memory assessments (standardized word-list recall tests measuring everyday event memory) from roughly 219,000 participants across five major longitudinal aging cohorts in the United States and Europe followed for up to 30 years. They paired these multi-decade memory trajectories with neuroimaging substudies measuring hippocampal atrophy, the gradual shrinkage of the brain\'s core memory hub.',
+        'The analysis proved that later-born generations enjoy a powerful double dividend: they enter old age with higher baseline memory capacity and experience slower cognitive decline afterward, with the steepest gains concentrated among people who would otherwise be the fastest decliners. Structural MRI scans confirmed that slower memory loss was mirrored by slower hippocampal shrinkage and lower rates of clinical impairment. Combined, these generational gains are large enough to account for the 13 percent per-decade decline in dementia incidence, demonstrating that protecting brain health across both early life and adulthood measurably slows cognitive aging.'
+      ],
+      limits:
+        'The five cohorts analyzed were drawn from Western populations in Europe and the United States, so the exact magnitude of generational memory gains may differ in regions with distinct cardiovascular, educational, or environmental histories. Because the design is observational across birth cohorts, it cannot isolate the exact percentage contribution of individual factors like blood-pressure control versus nutrition.',
+      futureImplications:
+        'Confirming that both baseline brain reserve and late-life hippocampal decline rate are plastic across human generations proves that cognitive aging is modifiable at population scale. Pairing adult vascular, metabolic, and sleep protocols with early-life brain health investments can keep compounding this 13 percent per-decade dementia reduction.',
+      studyUrl: 'https://doi.org/10.1038/s41591-026-04759-y',
+      doiLabel: 'Nature Medicine • 10.1038/s41591-026-04759-y',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Generational "Double Dividend": Higher Starting Memory & Slower Hippocampal Decline',
+        chartSubtitle: '~783,000 Episodic Memory Assessments Across ~219,000 Adults (5 Western Cohorts, Up to 30 Yrs)',
+        sourceFigureBadge: 'SOURCE: Nature Medicine (Nov 17, 2026) • DOI: 10.1038/s41591-026-04759-y • PMID: 43045795',
+        curveSpec: {
+          id: 'study5_generational_cognitive_dividend',
+          tabLabel: '📈 30-Yr Memory Curve',
+          title: 'Episodic Memory & Hippocampal Preservation Across Birth Cohorts',
+          subtitle: 'Later-Born Generations vs. Earlier-Born Cohorts Followed Up to 30 Years',
+          yAxisLabel: 'Episodic Memory',
+          yAxisTicks: ['High Reserve', 'Mid-Age Level', 'Clinical Risk'],
+          xAxisLabels: ['Age 55', 'Age 62', 'Age 68', 'Age 74', 'Age 80', 'Age 85+'],
+          colorScheme: 'rose_amber',
+          phaseZones: [
+            { x: 52, width: 155, label: 'HIGHER ENTRY BASELINE', tint: 'emerald' },
+            { x: 207, width: 170, label: 'SLOWER HIPPOCAMPAL ATROPHY', tint: 'cyan' },
+            { x: 377, width: 148, label: '-13% / DECADE DEMENTIA', tint: 'rose' }
+          ],
+          solidCurve: {
+            label: 'Later-Born Generations (Higher Starting Memory + Slower Decline & Atrophy)',
+            path: 'M 52,36 C 135,40 215,50 295,66 C 375,84 455,104 525,120',
+            areaPath:
+              'M 52,36 C 135,40 215,50 295,66 C 375,84 455,104 525,120 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 207,48 C 295,66 375,84 455,104 L 525,120'
+          },
+          secondaryCurve: {
+            label: 'Earlier-Born Cohorts (Lower Entry Baseline & Steeper Late-Life Slope)',
+            path: 'M 52,66 C 135,78 215,96 295,120 C 375,142 455,156 525,166',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 115,
+              y: 39,
+              curve: 'solid',
+              badge: '🎓 Dividend 1: Entry Capacity',
+              valueTag: 'Higher Baseline',
+              mechanismDetail:
+                'Later-born cohorts enter older adulthood with higher baseline episodic memory built across early-life development.'
+            },
+            {
+              x: 295,
+              y: 66,
+              curve: 'solid',
+              badge: '🧠 Dividend 2: Slower Decline',
+              valueTag: 'Slower Hippocampal Loss',
+              mechanismDetail:
+                'Adults show longer periods of stable memory and slower hippocampal tissue shrinkage, concentrated in the fastest decliners.'
+            },
+            {
+              x: 475,
+              y: 109,
+              curve: 'solid',
+              badge: '📉 Population Impact',
+              valueTag: '-13% / Decade Dementia',
+              mechanismDetail:
+                'Combined memory reserve and slower structural decline account for the 13% per-decade fall in Western dementia incidence.'
+            }
+          ],
+          citation: {
+            study: 'Fjell, Walhovd et al., Nature Medicine (2026)',
+            pmid: '43045795',
+            url: 'https://doi.org/10.1038/s41591-026-04759-y',
+            keyMetric: '783,000 Memory Assessments Link Double Dividend to -13%/Decade Dementia Rate'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Harmonized Multi-Cohort Sample Size (HRS, ELSA, SHARE, TILDA, LASA)',
+            deltaText: '~219,000 Individuals',
+            percentWidth: 95,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: 'Longitudinal Episodic-Memory Assessments Tracked Up to 30 Years',
+            deltaText: '~783,000 Assessments',
+            percentWidth: 97,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Dementia Incidence Reduction Explained by Combined Memory Dividend',
+            deltaText: '-13% Per Decade',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Early-Life Reserve Building',
+            detail:
+              'Education, nutrition, and early brain development elevate the baseline episodic memory level entering older age.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Adult Decline Slope Compression',
+            detail:
+              'Improved adult vascular, metabolic, and lifestyle conditions flatten the rate of memory loss, especially among rapid decliners.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Hippocampal Structure Preservation',
+            detail:
+              'Neuroimaging substudies confirm slower hippocampal atrophy tracking alongside longer periods of stable cognitive function.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: '-13% Per-Decade Dementia Drop',
+            detail:
+              'Together, higher baseline reserve and slower adulthood decline explain the multi-decade decline in dementia incidence.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #5 Generational Double Dividend Breakdown (Nature Medicine, Nov 17, 2026)',
+          headers: ['Lifespan Window', 'Primary Brain Effect', 'Measured Outcome'],
+          rows: [
+            {
+              col1: 'Early-Life Development',
+              col2: 'Sets peak baseline memory',
+              col3: 'Higher cognitive entry into old age',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Adulthood & Midlife',
+              col2: 'Shapes rate of decline',
+              col3: 'Slower hippocampal atrophy & longer stability',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Combined Cohort Effect',
+              col2: '783k tests / 219k adults',
+              col3: 'Accounts for -13% per-decade dementia rate',
+              col3ColorClass: 'text-rose-300 font-bold'
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  // ===========================================================================
+  // PROTOCOL OF THE WEEK: Gut Microbiome Diversity & Barrier Sealing Protocol
+  // ===========================================================================
+  protocolOfTheWeek: {
+    kind: 'protocol',
+    id: 'dr_justin_sonnenburg_gut_barrier_protocol',
+    discoverFamilyKey: 'protocol_gut_microbiome',
+    exploreDeepLink: '/explore?mode=discover&tab=protocols&item=dr_justin_sonnenburg_gut_barrier_protocol&type=protocol',
+    name: 'Gut Microbiome Diversity & Barrier Sealing Protocol',
+    badgeText: '4-Step Gut-Immune Reset • Bridges Studies #1 & #4',
+    stepsAndTimeBadge: '4 Steps • Daily With Meals',
+    creatorName: 'Dr. Justin Sonnenburg & Dr. Christopher Gardner',
+    creatorAffiliation: 'Stanford University School of Medicine',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_gut_microbiome.jpg',
+    hookStats: [
+      {
+        value: '-19',
+        label: 'Inflammatory Cytokines',
+        sublabel: 'Six daily servings of fermented foods lowered 19 inflammatory proteins including IL-6 (Cell)',
+        accent: 'emerald'
+      },
+      {
+        value: '+30%',
+        label: 'Insulin Sensitivity',
+        sublabel: 'Pasteurized Akkermansia muciniphila boosted human insulin sensitivity in Nature Medicine RCT',
+        accent: 'cyan'
+      },
+      {
+        value: '-35%',
+        label: 'LPS Endotoxin Leak',
+        sublabel: 'Mucus-layer thickening and colonocyte butyrate seal tight junctions against systemic endotoxins',
+        accent: 'purple'
+      }
+    ],
+    keyBenefits: [
+      'Expands gut microbial alpha-diversity and lowers 19 inflammatory cytokines including IL-6 within 10 weeks',
+      'Directly reinforces the gut-metabolic axis highlighted by Study #1 in Cell Metabolism',
+      'Thickens the protective colonic mucus layer and seals tight junctions to cut circulating LPS endotoxins by 35 percent',
+      'Supplies colonocytes with butyrate fuel while protecting blood-brain and hypothalamic homeostasis'
+    ],
+    oneLinePromise:
+      'Combine 6 daily servings of live fermented foods with pasteurized Akkermansia, microencapsulated tributyrin, and zinc carnosine to expand microbial diversity, seal the gut barrier, and quiet systemic inflammation.',
+    whyIncluded:
+      'Study #1 (Cell Metabolism, November 16, 2026) analyzed 125 centenarians and 82-week-old mice to prove that beneficial gut-microbe enzymes restore late-life insulin sensitivity and body composition, while Study #4 (Nature, November 18, 2026) linked brain inflammation to hypothalamic clock breakdown. Dr. Justin Sonnenburg\'s Stanford Cell clinical trial protocol is the most validated human daily stack to boost microbial diversity, lower 19 inflammatory cytokines, and seal the gut barrier tonight.',
+    pubmedLinks: [
+      {
+        label: 'Wastyk & Sonnenburg, Cell (PMID: 34256014)',
+        pmid: '34256014',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34256014/'
+      },
+      {
+        label: 'Depommier et al., Nature Medicine (PMID: 31263284)',
+        pmid: '31263284',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31263284/'
+      },
+      {
+        label: 'Canani et al., Nutrients (PMID: 31464303)',
+        pmid: '31464303',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31464303/'
+      }
+    ],
+    levlScoreOptimal: '+5.6 LEVL',
+    levlScoreBeginner: '+3.4 LEVL',
+    curveKey: 'gut_microbiome_fermented_diversity',
+    curveSpec: {
+      id: 'newsletter_protocol_gut_microbiome',
+      tabLabel: '🦠 Diversity vs. IL-6 Curve',
+      title: 'Stanford Fermented Food & Barrier Protocol: Alpha-Diversity vs. Systemic IL-6',
+      subtitle: '6 Servings/Day Fermented Foods + Pasteurized Akkermansia + Tributyrin Butyrate (10-Week RCT)',
+      yAxisLabel: 'Diversity & Cytokines',
+      yAxisTicks: ['Peak Diversity', 'Baseline', '-19 Cytokines (IL-6)'],
+      xAxisLabels: ['Baseline', 'Week 2', 'Week 4', 'Week 6', 'Week 8', 'Week 10 (Stanford RCT)'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 145, label: 'FERMENTED SEEDING', tint: 'cyan' },
+        { x: 197, width: 170, label: 'MUCIN & BUTYRATE SEAL', tint: 'emerald' },
+        { x: 367, width: 158, label: '-19 CYTOKINES DROPPED', tint: 'purple' }
+      ],
+      solidCurve: {
+        label: 'Gut Microbiome Alpha-Diversity & Mucin Barrier Integrity (Rising Across 10 Weeks)',
+        path: 'M 52,135 C 125,125 205,98 295,68 C 385,42 455,28 525,24',
+        areaPath:
+          'M 52,135 C 125,125 205,98 295,68 C 385,42 455,28 525,24 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 295,68 C 385,42 455,28 525,24'
+      },
+      secondaryCurve: {
+        label: '19 Inflammatory Cytokines Including IL-6 & LPS Endotoxemia (Falling)',
+        path: 'M 52,48 C 125,58 205,85 295,115 C 385,142 455,155 525,160',
+        style: 'crossover_partner'
+      },
+      nodes: [
+        {
+          x: 165,
+          y: 112,
+          curve: 'solid',
+          badge: '🥣 Weeks 1 to 4: Fermented Shift',
+          valueTag: '6 Servings / Day',
+          mechanismDetail:
+            'Unpasteurized kefir, kimchi, sauerkraut, yogurt, and kombucha supply live lactic-acid bacteria and postbiotic acids across meals.'
+        },
+        {
+          x: 345,
+          y: 54,
+          curve: 'solid',
+          badge: '🛡️ Weeks 6 to 8: Mucin & Tight Seal',
+          valueTag: 'Akkermansia + Tributyrin',
+          mechanismDetail:
+            'Pasteurized Akkermansia activates TLR2 mucin renewal while enteric tributyrin fuels colonocytes and tight-junction assembly.'
+        },
+        {
+          x: 525,
+          y: 160,
+          curve: 'secondary',
+          badge: '📉 Week 10: Cytokine Drop',
+          valueTag: '-19 Inflammatory Proteins',
+          mechanismDetail:
+            'Stanford RCT participants consuming fermented foods monotonically increased alpha-diversity and lowered 19 inflammatory cytokines including IL-6.'
+        }
+      ],
+      citation: {
+        study: 'Wastyk, Sonnenburg et al., Cell (2021) • Depommier et al., Nat Med (2019)',
+        pmid: '34256014',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34256014/',
+        keyMetric: 'Increased Microbiome Diversity & Reduced 19 Inflammatory Cytokines'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Luminal Acidification & Comfort',
+        window: 'Days 3 to 14',
+        detail: 'Gradual introduction of 2 to 6 fermented servings and zinc carnosine steadies digestion and lowers post-meal bloating.'
+      },
+      {
+        phase: 'Phase 2: Mucin Thickness & Barrier Seal',
+        window: 'Weeks 3 to 6',
+        detail: 'Pasteurized Akkermansia and tributyrin support goblet-cell mucin secretion and lower circulating LPS endotoxins.'
+      },
+      {
+        phase: 'Phase 3: Systemic Cytokine & Metabolic Reset',
+        window: 'Weeks 8 to 12+',
+        detail: 'Microbiome alpha-diversity expands while systemic IL-6, hs-CRP, and fasting insulin sensitivity improve.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Chronic Inflammation', score: 94, effectStat: '-19 Cytokines (IL-6) & -35% LPS Leak', color: '#10b981' },
+      { vectorName: 'Metabolic Health', score: 88, effectStat: '+30% Insulin Sensitivity & GLP-1 Tone', color: '#06b6d4' },
+      { vectorName: 'Heart Health', score: 78, effectStat: 'Lowers Endothelial TLR4 Plaque Trigger', color: '#38bdf8' },
+      { vectorName: 'Brain Longevity', score: 74, effectStat: 'Shields Blood-Brain Barrier & Vagal Tone', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'High-Diversity Fermented Foods Across Meals',
+        timingAndFrequency: 'Distributed Across Meals • Daily',
+        optimalDoseBadge: '6 Servings/Day (Kefir, Kimchi, Kraut)',
+        beginnerDoseBadge: '2–3 Servings/Day (2-Wk Ramp)',
+        optimalInstruction:
+          'Consume 6 small servings of live, unpasteurized fermented foods spread across meals (for example: 2 oz kefir at breakfast, 2 tbsp sauerkraut or kimchi at lunch, 4 oz kombucha afternoon, 1 tbsp miso or natto at dinner).',
+        beginnerInstruction:
+          'Start with 2 to 3 daily servings of live yogurt, kefir, or sauerkraut during Weeks 1 to 2 before building up to 6 servings.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Pasteurized Akkermansia muciniphila',
+        timingAndFrequency: 'With First Solid Meal • Daily',
+        optimalDoseBadge: '10 Billion Pasteurized Cells AM',
+        beginnerDoseBadge: '10B Cells AM or Polyphenol Fiber',
+        optimalInstruction:
+          'Take 1 capsule containing 10 billion pasteurized Akkermansia muciniphila cells with your first meal so the intact Amuc_1100 outer membrane protein activates enterocyte TLR2 mucin secretion.',
+        beginnerInstruction:
+          'Pair morning fermented foods with polyphenol-rich berries or add 10 billion pasteurized Akkermansia cells with breakfast.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Microencapsulated Tributyrin (Colonocyte Butyrate)',
+        timingAndFrequency: 'First Meal & Dinner • Daily',
+        optimalDoseBadge: '500 mg Twice Daily With Food (1,000 mg)',
+        beginnerDoseBadge: '500 mg Once Daily With Dinner',
+        optimalInstruction:
+          'Take 500 mg enteric-coated tributyrin with your first meal and 500 mg with dinner (swallow whole without chewing) to deliver butyrate directly to colonic cells for tight-junction repair.',
+        beginnerInstruction:
+          'Begin with a single 500 mg enteric-coated tributyrin capsule with dinner for 7 days before adding the morning dose.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Zinc Carnosine Mucosal Restitution Support',
+        timingAndFrequency: 'Waking & Pre-Bed Between Meals • 8–12 Wk Cycle',
+        optimalDoseBadge: '75 mg Twice Daily (Empty Stomach)',
+        beginnerDoseBadge: '75 mg Once Daily Before Bed',
+        optimalInstruction:
+          'Take 75 mg zinc carnosine (polaprezinc) upon waking and 75 mg before bed between meals so the chelated polymer adheres to mucosal lining and accelerates epithelial repair.',
+        beginnerInstruction:
+          'Take 75 mg zinc carnosine once nightly before bed for an 8-week mucosal repair cycle.'
+      }
+    ],
+    beginnerScalingNote:
+      'Ramp fermented foods gradually from 2 servings to 6 servings over 14 days to let gut motility adapt smoothly, and add tributyrin and zinc carnosine one week at a time.',
+    cautions:
+      'Individuals with histamine intolerance, severe small intestinal bacterial overgrowth (SIBO), or copper deficiency should introduce fermented foods and zinc carnosine slowly under clinician guidance.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  // ===========================================================================
+  // MODALITY OF THE WEEK: Hit-and-Run Fisetin + Quercetin Senolytic Pulse
+  // ===========================================================================
+  modalityOfTheWeek: {
+    kind: 'modality',
+    id: 'fisetin_quercetin_senolytic_pulse',
+    discoverFamilyKey: 'senolytic_clearance',
+    exploreDeepLink: '/explore?mode=discover&tab=modalities&item=fisetin_quercetin_senolytic_pulse&type=modality',
+    name: 'Hit-and-Run Fisetin + Quercetin Senolytic Pulse',
+    badgeText: '2-Day Monthly Zombie-Cell Pulse • Bridges Studies #2 & #3',
+    stepsAndTimeBadge: '4 Steps • 2 Days / Month',
+    creatorName: 'Dr. James Kirkland & Dr. Tamara Tchkonia',
+    creatorAffiliation: 'Mayo Clinic Kogod Center on Aging',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_senolytic_clearance.jpg',
+    hookStats: [
+      {
+        value: '-35% to -62%',
+        label: 'Senescent Burden',
+        sublabel: 'Short oral hit-and-run senolytic pulsing cleared human p16INK4a+ cells (EBioMedicine)',
+        accent: 'emerald'
+      },
+      {
+        value: '3.5×–4.5×',
+        label: 'EVOO Absorption',
+        sublabel: 'Co-ingesting lipophilic flavonols with extra virgin olive oil multiplies plasma uptake',
+        accent: 'cyan'
+      },
+      {
+        value: '2 Days/Mo',
+        label: 'Hit-and-Run Rhythm',
+        sublabel: '28-day drug-free recovery window lets healthy progenitor stem cells repopulate cleanly',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Targets pro-survival BCL-2/BCL-xL pathways in stalled senescent cells without continuous daily dosing',
+      'Directly mirrors Study #2 (Nature Aging, November 26, 2026), which used intermittent quercetin-based senolysis to clear aged hepatocytes',
+      'Lowers circulating senescence-associated secretory phenotype (SASP) inflammatory signals such as IL-6 and MMP-9',
+      'Preserves a full 28-day washout period each month so healthy dividing tissues regenerate uninhibited'
+    ],
+    oneLinePromise:
+      'Pulse high-dose Fisetin and Quercetin alongside 1 tablespoon of extra virgin olive oil for just 2 consecutive days per month to clear senescent zombie cells while leaving healthy tissues undisturbed.',
+    whyIncluded:
+      'Study #2 (Nature Aging, November 26, 2026) demonstrated that intermittent senolytic therapy containing quercetin restores immune clearance of senescent liver cells and lowers tumor formation, while Study #3 (Science Immunology, November 20, 2026) highlighted how aging tissue stalls into chronic inflammatory dysfunction. The Mayo Clinic Hit-and-Run Fisetin plus Quercetin pulse translates that intermittent clearance principle into a structured, non-prescription longevity protocol.',
+    pubmedLinks: [
+      {
+        label: 'Yousefzadeh et al., EBioMedicine (PMID: 30289008)',
+        pmid: '30289008',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30289008/'
+      },
+      {
+        label: 'Hickson et al., EBioMedicine (PMID: 31542391)',
+        pmid: '31542391',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/31542391/'
+      },
+      {
+        label: 'Kirkland & Tchkonia, J Intern Med (PMID: 32686219)',
+        pmid: '32686219',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/32686219/'
+      }
+    ],
+    levlScoreOptimal: '+4.8 LEVL',
+    levlScoreBeginner: '+2.9 LEVL',
+    curveKey: 'senolytic_hit_and_run_clearance',
+    curveSpec: {
+      id: 'newsletter_modality_senolytic_pulse',
+      tabLabel: '🧹 30-Day Senolytic Pulse',
+      title: 'Hit-and-Run Senolytic Pulse: Zombie-Cell Apoptosis & 28-Day Stem Renewal',
+      subtitle: '2-Day High-Dose Fisetin (20 mg/kg) + Quercetin + EVOO vs. Daily Micro-Dosing',
+      yAxisLabel: 'Senescent Cell Burden',
+      yAxisTicks: ['100% SASP Burden', '60% (-40% Cleared)', 'Progenitor Renewal'],
+      xAxisLabels: ['Pre-Pulse', 'Day 1–2 (Pulse)', 'Day 5', 'Day 14', 'Day 21', 'Day 30 (Reset)'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 95, width: 95, label: '48H APOPTOSIS PULSE', tint: 'amber' },
+        { x: 190, width: 335, label: '28-DAY PROGENITOR REGENERATION', tint: 'emerald' }
+      ],
+      solidCurve: {
+        label: 'Monthly 2-Day High-Dose Pulse (Crosses SCAP Threshold → -40% Zombie Cells)',
+        path: 'M 52,42 L 105,42 C 135,48 165,125 215,138 C 285,148 395,146 525,135',
+        areaPath:
+          'M 52,42 L 105,42 C 135,48 165,125 215,138 C 285,148 395,146 525,135 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 105,42 C 135,48 165,125 215,138'
+      },
+      secondaryCurve: {
+        label: 'Daily Low-Dose Micro-Dosing (Never Crosses Senescent Apoptosis Threshold)',
+        path: 'M 52,42 C 175,45 325,48 525,52',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 135,
+          y: 65,
+          curve: 'solid',
+          badge: '💊 Day 1 to 2: Pulse + EVOO',
+          valueTag: 'SCAP Inhibition',
+          mechanismDetail:
+            'Only a concentrated 2-day bolus paired with dietary lipids crosses the threshold to disable BCL-2 and BCL-xL survival shields inside senescent cells.'
+        },
+        {
+          x: 215,
+          y: 138,
+          curve: 'solid',
+          badge: '🧹 Day 5 to 11: Macrophage Cleanup',
+          valueTag: '-35% to -62% Cleared',
+          mechanismDetail:
+            'Apoptotic senescent cells are cleared by immune macrophages over 5 to 11 days, lowering circulating SASP cytokines.'
+        },
+        {
+          x: 415,
+          y: 142,
+          curve: 'solid',
+          badge: '🌱 Day 7 to 30: Tissue Recovery',
+          valueTag: '28-Day Washout',
+          mechanismDetail:
+            'Senescent cells take 4 to 6 weeks to re-accumulate, allowing healthy tissue stem cells 28 full days to repair without drug exposure.'
+        }
+      ],
+      citation: {
+        study: 'Kirkland & Tchkonia (2020) • Hickson et al., EBioMedicine (2019)',
+        pmid: '32686219',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/32686219/',
+        keyMetric: 'Intermittent 2-Day Hit-and-Run Pulses Clear Senescent Cells Safely'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: SCAP Survival Blockade',
+        window: 'Days 1 to 2 (Pulse Weekend)',
+        detail: 'High-concentration fisetin and quercetin transiently inhibit BCL-2/BCL-xL anti-apoptotic survival pathways inside senescent cells.'
+      },
+      {
+        phase: 'Phase 2: Macrophage Clearance & SASP Drop',
+        window: 'Days 5 to 14',
+        detail: 'Immune scavenger cells clear apoptotic zombie cells and circulating inflammatory cytokines decline.'
+      },
+      {
+        phase: 'Phase 3: Progenitor Renewal Window',
+        window: 'Days 15 to 30',
+        detail: 'Healthy tissue stem cells replenish cleared niches during the 28-day washout before the next monthly pulse.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Cellular Longevity', score: 92, effectStat: '-35% to -62% p16INK4a+ Burden', color: '#10b981' },
+      { vectorName: 'Chronic Inflammation', score: 89, effectStat: 'Lowers SASP (IL-6, TNF-α, MMP-9)', color: '#06b6d4' },
+      { vectorName: 'Cancer Defense', score: 82, effectStat: 'Clears Pro-Tumorigenic Senescent Niche', color: '#f59e0b' },
+      { vectorName: 'Metabolic Health', score: 78, effectStat: 'Reduces Adipose Senescent Inflammation', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Pick Two Consecutive Monthly Pulse Days',
+        timingAndFrequency: 'First Weekend of Month • 2 Consecutive Days',
+        optimalDoseBadge: '2 Days / Month (Sat + Sun)',
+        beginnerDoseBadge: '2 Days / Quarter Entry Pulse',
+        optimalInstruction:
+          'Schedule two consecutive low-stress weekend days once per month (for example, the first Saturday and Sunday of each month) so your body completes the 48-hour pulse cleanly.',
+        beginnerInstruction:
+          'Begin with a single 2-day weekend pulse once every 6 to 8 weeks to assess digestive comfort and recovery.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Pair With 1 Tbsp Extra Virgin Olive Oil',
+        timingAndFrequency: 'Midday Lipid-Containing Meal • Days 1 & 2',
+        optimalDoseBadge: '1 Tbsp EVOO (3.5×–4.5× Uptake)',
+        beginnerDoseBadge: '1 Tbsp EVOO or Avocado Fat',
+        optimalInstruction:
+          'Always take fisetin and quercetin alongside 1 tablespoon of cold-pressed extra virgin olive oil (or a lipid-rich meal) to boost micellar lymphatic absorption by 3.5- to 4.5-fold.',
+        beginnerInstruction:
+          'Take your capsules in the middle of a fat-containing lunch with 1 tablespoon of olive oil.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Administer Fisetin + Quercetin Pulse Dose',
+        timingAndFrequency: 'Morning / Midday Bolus • Days 1 & 2 Only',
+        optimalDoseBadge: '20 mg/kg Fisetin + 1,000 mg Quercetin',
+        beginnerDoseBadge: '500 mg Fisetin + 500 mg Quercetin',
+        optimalInstruction:
+          'Take 20 mg/kg fisetin (typically 1,200 to 1,600 mg for a 60 to 80 kg adult, or equivalent liposomal formulation) plus 1,000 mg quercetin dihydrate or phytosome on Day 1 and Day 2.',
+        beginnerInstruction:
+          'Start at a gentler 500 mg fisetin plus 500 mg quercetin dose on Day 1 and Day 2 before scaling toward Mayo Clinic clinical trial weights.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Observe the 28-Day Washout & Renewal Window',
+        timingAndFrequency: 'Days 3 to 30 • Zero High-Dose Senolytics',
+        optimalDoseBadge: '28 Days Drug-Free + Hydration',
+        beginnerDoseBadge: '28+ Days Normal Nutrition',
+        optimalInstruction:
+          'Stop high-dose senolytics completely for the remaining 28 days of the month, prioritizing 8 hours of sleep, protein intake, and hydration while healthy progenitor cells repopulate cleared tissues.',
+        beginnerInstruction:
+          'Return immediately to your baseline nutrition, sleep, and exercise routine for at least 4 weeks between pulses.'
+      }
+    ],
+    beginnerScalingNote:
+      'Never run high-dose senolytics every day; start with 500 mg fisetin plus 500 mg quercetin with 1 tablespoon of olive oil for 2 days, then wait a full 28 to 42 days before repeating.',
+    cautions:
+      'Adults taking prescription anticoagulants (such as warfarin), antiplatelet drugs, CYP3A4-metabolized medications, or immunosuppressants, as well as anyone actively healing from surgery or pregnant, should consult their physician before using high-dose quercetin or fisetin.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  closingParagraph:
+    'From 125 human centenarians pointing the way toward engineered microbiome enzymes that restore late-life insulin sensitivity and lean mass, and intermittent senolytics clearing Spp1-positive macrophages to block liver tumor initiation, to a three-layer chromatin map of aging killer T cells, a 614,403-nucleus human hypothalamus atlas, and a 219,000-person 30-year study proving a 13 percent per-decade decline in dementia incidence, longevity science is rapidly mapping how our organs coordinate aging. While next-generation live biotherapeutics and precision immunotherapies advance toward clinics, stacking daily fermented gut-barrier nutrition with intermittent hit-and-run senolytic hygiene keeps your metabolic, immune, and brain networks aligned on the fastest trajectory toward longevity escape velocity.',
+  aboutLevlParagraph:
+    'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
+}
+
 export const OUTPACE_AGING_ISSUES: OutpaceAgingIssue[] = [
+  OUTPACE_AGING_ISSUE_03,
   OUTPACE_AGING_ISSUE_02,
   OUTPACE_AGING_ISSUE_01
 ]
