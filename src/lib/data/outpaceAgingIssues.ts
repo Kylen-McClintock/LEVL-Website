@@ -157,18 +157,18 @@ export const OUTPACE_AGING_ISSUE_01: OutpaceAgingIssue = {
   isoDate: '2026-11-05',
   readTimeLabel: '6 min read',
   levSnapshot: {
-    optimalDate: 'October 2036',
+    optimalDate: 'June 2036',
     optimalShiftText: '26 days closer this week',
-    activeDate: 'February 2042',
+    activeDate: 'December 2041',
     activeShiftText: '16 days closer this week',
-    poaOptimal: '0.67',
+    poaOptimal: '0.66',
     poaActive: '0.84',
     poaShiftText: '-0.0035 yr/yr this week'
   },
   levStateOfPlayParagraph:
     'We are living through the inflection point where aging shifts from an inevitable biological decline into a programmable engineering problem. As artificial intelligence, multi-omic screening, and precision nanomedicine converge, researchers are no longer just cataloging the damage of old age, they are finding the exact molecular switches that restore youthful cellular function and move humanity closer to longevity escape velocity.',
   levStateOfPlayExpandedNote:
-    'On the live LEVL x FutureGraph Observatory this week, five peer-reviewed breakthroughs and firming 2036 to 2040 prediction markets pulled our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept 26 days closer to October 2036 (and 16 days closer to February 2042 for Active Health 80th-percentile adopters), while improving the Optimal Pace of Aging benchmark by 0.0035 to 0.665 biological years per calendar year.',
+    'On the live LEVL x FutureGraph Observatory this week, five peer-reviewed breakthroughs and firming 2036 to 2040 prediction markets pulled our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept 26 days closer to June 2036 (and 16 days closer to December 2041 for Active Health 80th-percentile adopters), while improving the Optimal Pace of Aging benchmark by 0.0035 to 0.657 biological years per calendar year.',
   introSummaryParagraph:
     'This week, we cover an oral enzyme blocker that extended mouse lifespan from 24 to 28 months by stopping a single age-activated enzyme from shredding the body\'s energy machinery, a spider-silk nanovaccine that wakes up aged immune cells to clear senescent fat, and more across five landmark studies in Nature Medicine, Nature Neuroscience, Aging Cell, Advanced Science, and iScience. A clear thread connects all five breakthroughs: aging accelerates when the cell\'s internal recycling and immune-clearing systems stall, and reactivating those single bottlenecks reverses inflammation across the brain and body. At the end of this edition, we pair these discoveries with one Protocol of the Week and one Modality of the Week so you can implement the frontier of longevity science right now, slow your personal pace of aging, and best position yourself to reach longevity escape velocity.',
   themes: [
@@ -1528,18 +1528,18 @@ export const OUTPACE_AGING_ISSUE_02: OutpaceAgingIssue = {
   isoDate: '2026-11-19',
   readTimeLabel: '7 min read',
   levSnapshot: {
-    optimalDate: 'September 2036',
+    optimalDate: 'May 2036',
     optimalShiftText: '24 days closer this week',
-    activeDate: 'January 2042',
+    activeDate: 'December 2041',
     activeShiftText: '15 days closer this week',
-    poaOptimal: '0.66',
-    poaActive: '0.84',
+    poaOptimal: '0.65',
+    poaActive: '0.83',
     poaShiftText: '-0.0031 yr/yr this week'
   },
   levStateOfPlayParagraph:
     'The hardest safety problem in rejuvenation medicine has always been how to turn back biological age inside adult organs without erasing what those cells are supposed to do. Over the past two weeks, machine-learning gene screens, short-lived messenger RNA therapies, and human brain imaging have converged to crack that bottleneck open, moving precision tissue renewal closer to clinical reality and accelerating the path toward longevity escape velocity.',
   levStateOfPlayExpandedNote:
-    'On the live LEVL x FutureGraph Observatory this week, five peer-reviewed breakthroughs spanning single-factor RNA splicing rejuvenation, late-life senolysis, and cardiac mRNA repair pulled our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept 24 days closer to September 2036 (and 15 days closer to January 2042 for Active Health 80th-percentile adopters), while improving the Optimal Pace of Aging benchmark by 0.0031 to 0.662 biological years per calendar year.',
+    'On the live LEVL x FutureGraph Observatory this week, five peer-reviewed breakthroughs spanning single-factor RNA splicing rejuvenation, late-life senolysis, and cardiac mRNA repair pulled our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept 24 days closer to May 2036 (and 15 days closer to December 2041 for Active Health 80th-percentile adopters), while improving the Optimal Pace of Aging benchmark by 0.0031 to 0.653 biological years per calendar year.',
   introSummaryParagraph:
     'This week, we cover a single RNA-processing protein discovered by machine learning that cut physical frailty progression by 44 percent and extended aged mouse lifespan by 14 percent without wiping cellular identity, an over-the-counter mineral compound that cleared aged senescent cells to extend mouse lifespan by 7.4 percent, and more across five landmark studies in Nature Aging, Nature Cardiovascular Research, and Aging Cell. Three clear themes connect this edition: targeted switches can now rejuvenate cells without pushing them into a risky embryonic state, temporary gene instructions can repair adult heart muscle that was long thought permanently locked, and preserving blood-vessel health keeps the sleeping brain flushing metabolic waste well into older age. At the end of this issue, we pair these breakthroughs with one Protocol of the Week and one Modality of the Week so you can immediately apply the frontier of longevity science to slow your personal pace of aging and best position yourself to reach longevity escape velocity.',
   themes: [
@@ -2840,18 +2840,18 @@ export const OUTPACE_AGING_ISSUE_03: OutpaceAgingIssue = {
   isoDate: '2026-11-26',
   readTimeLabel: '7 min read',
   levSnapshot: {
-    optimalDate: 'March 2036',
+    optimalDate: 'April 2036',
     optimalShiftText: '20 days closer this week',
-    activeDate: 'August 2041',
+    activeDate: 'November 2041',
     activeShiftText: '13 days closer this week',
-    poaOptimal: '0.66',
-    poaActive: '0.84',
+    poaOptimal: '0.65',
+    poaActive: '0.83',
     poaShiftText: '-0.0027 yr/yr this week'
   },
   levStateOfPlayParagraph:
     'Healthy human aging depends less on any single tissue operating in isolation and far more on how the gut microbiome, immune surveillance, and brain circadian centers talk to one another across decades. Over the past ten days, five landmark studies in Cell Metabolism, Nature Aging, Science Immunology, Nature, and Nature Medicine pinpointed exact molecular switches inside those cross-organ loops, moving preventive geroscience closer to human clinical translation and pulling our modeled Longevity Escape Velocity timeline forward once again.',
   levStateOfPlayExpandedNote:
-    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (national longevity escape velocity) held near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036 and 47.8 percent odds that a human alive today crosses it. Combined with five peer-reviewed breakthroughs spanning centenarian bile-acid microbes, senolytic liver surveillance, and a 614,403-nucleus human hypothalamus atlas, our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept shifted 20 days closer to March 2036 (and 13 days closer to August 2041 for Active Health 80th-percentile adopters), improving the Optimal Pace of Aging benchmark by 0.0027 to 0.658 biological years per calendar year.',
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (national longevity escape velocity) held near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036 and 47.8 percent odds that a human alive today crosses it. Combined with five peer-reviewed breakthroughs spanning centenarian bile-acid microbes, senolytic liver surveillance, and a 614,403-nucleus human hypothalamus atlas, our Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept shifted 20 days closer to April 2036 (and 13 days closer to November 2041 for Active Health 80th-percentile adopters), improving the Optimal Pace of Aging benchmark by 0.0027 to 0.650 biological years per calendar year.',
   introSummaryParagraph:
     'This week, we examine how gut bacteria from 125 human centenarians inspired an engineered probiotic that improved insulin sensitivity and body composition in 82-week-old mice, how intermittent dasatinib plus quercetin restored immune clearance of pre-cancerous senescent liver cells, and how a 30-year study of roughly 219,000 adults linked higher cognitive reserve and slower hippocampal shrinkage to a 13 percent per-decade decline in dementia incidence. Three clear themes unite these five breakthroughs: aging shifts in gut microbes can actually be adaptive levers we can amplify, immune surveillance fails when zombie cells and suppressive immune hubs hijack tissue niches, and protecting the brain across adulthood compounds into measurable structural resilience. At the end of this issue, we pair these discoveries with one Protocol of the Week and one Modality of the Week so you can immediately apply gut-barrier reinforcement and intermittent senolytic clearance to slow your personal pace of aging.',
   themes: [

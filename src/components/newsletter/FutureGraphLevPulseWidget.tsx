@@ -87,51 +87,51 @@ interface LiveFutureGraphData {
 }
 
 const FALLBACK_BASELINE: LiveFutureGraphData = {
-    aggregate99thFormatted: 'March 2036',
-    aggregate80thFormatted: 'August 2041',
-    marketAggregate99thYear: 2037.6,
-    expertAggregate99thYear: 2035.8,
-    trajectoryIntercept99thYear: 2034.6,
+    aggregate99thFormatted: 'April 2036',
+    aggregate80thFormatted: 'November 2041',
+    marketAggregate99thYear: 2037.57,
+    expertAggregate99thYear: 2035.81,
+    trajectoryIntercept99thYear: 2035.75,
     cone99th: {
-        p10Formatted: 'Nov 2029',
-        p25Formatted: 'Oct 2032',
-        p50Formatted: 'Mar 2036',
-        p75Formatted: 'May 2040',
-        p90Formatted: 'Oct 2044',
+        p10Formatted: 'Jan 2030',
+        p25Formatted: 'Nov 2032',
+        p50Formatted: 'Apr 2036',
+        p75Formatted: 'Jul 2040',
+        p90Formatted: 'Nov 2044',
     },
     cone80th: {
-        p10Formatted: 'Oct 2034',
-        p25Formatted: 'Oct 2037',
-        p50Formatted: 'Aug 2041',
-        p75Formatted: 'Apr 2046',
-        p90Formatted: 'Mar 2051',
+        p10Formatted: 'Feb 2035',
+        p25Formatted: 'Feb 2038',
+        p50Formatted: 'Nov 2041',
+        p75Formatted: 'Aug 2046',
+        p90Formatted: 'Jun 2051',
     },
     cohorts: {
         p99: {
-            intrinsicPaceOfAging: 0.658,
-            biotechRejuvenationOffset: 0.151,
-            netEffectivePaceOfAging: 0.507,
-            bioMonthsPerYear: 7.9,
-            daysGainedPerYear: 125,
-            levInterceptYear: 2036.2,
-            levInterceptFormatted: 'March 2036',
-            yearsToLev: 9.3,
+            intrinsicPaceOfAging: 0.65,
+            biotechRejuvenationOffset: 0.123,
+            netEffectivePaceOfAging: 0.527,
+            bioMonthsPerYear: 7.8,
+            daysGainedPerYear: 128,
+            levInterceptYear: 2036.31,
+            levInterceptFormatted: 'April 2036',
+            yearsToLev: 9.4,
             biologicalAgeAtLev: 32.5,
-            poaP25: 0.613,
-            poaP75: 0.708,
+            poaP25: 0.605,
+            poaP75: 0.7,
         },
         p80: {
-            intrinsicPaceOfAging: 0.837,
-            biotechRejuvenationOffset: 0.05,
-            netEffectivePaceOfAging: 0.787,
+            intrinsicPaceOfAging: 0.832,
+            biotechRejuvenationOffset: 0.051,
+            netEffectivePaceOfAging: 0.781,
             bioMonthsPerYear: 10.0,
-            daysGainedPerYear: 60,
-            levInterceptYear: 2041.6,
-            levInterceptFormatted: 'August 2041',
-            yearsToLev: 14.7,
-            biologicalAgeAtLev: 36.0,
-            poaP25: 0.79,
-            poaP75: 0.89,
+            daysGainedPerYear: 61,
+            levInterceptYear: 2041.89,
+            levInterceptFormatted: 'November 2041',
+            yearsToLev: 15.0,
+            biologicalAgeAtLev: 36.1,
+            poaP25: 0.785,
+            poaP75: 0.885,
         },
     },
     kpiVelocityEngine: {
@@ -289,7 +289,7 @@ const FALLBACK_BASELINE: LiveFutureGraphData = {
             'Centenarian Microbiome Enzymes Restore Aged Metabolism, Senolytics Block Liver Tumors, and HypoAD Maps 614,403 Aging Brain Cells',
         newsletterUrl: 'https://www.levlhealth.com/newsletter/edition-3',
         predictionMarketsSummary:
-            'Metaculus #6592 held near mid-2053 while Manifold LEV markets priced 33.8% by 2036 and 47.8% for a living human; five peer-reviewed breakthroughs pulled our Optimal Protocol LEV estimate 20 days closer to March 2036.',
+            'Metaculus #6592 held near mid-2053 while Manifold LEV markets priced 33.8% by 2036 and 47.8% for a living human; five peer-reviewed breakthroughs pulled our Optimal Protocol LEV estimate 20 days closer to April 2036 (and 13 days closer to November 2041 for Active Health adopters).',
         expertConsensusSummary:
             'Geroscience teams converged on cross-organ coordination this week, showing that microbiome bile-acid remodeling, senolytic liver surveillance, CD8 T-cell chromatin resilience, and hypothalamic circadian circuits govern organ aging.',
         breakthroughsSummary:
@@ -516,6 +516,63 @@ interface FutureGraphLevPulseWidgetProps {
 
 const DECADE_AGES = [30, 40, 50, 60, 70] as const;
 
+function parseShiftDays(shiftText?: string, fallback = -20): number {
+    if (!shiftText) return fallback;
+    const m = shiftText.match(/(\d+)\s*days?\s*(closer|further)/i);
+    if (!m) return fallback;
+    const days = parseInt(m[1], 10);
+    return m[2].toLowerCase() === 'further' ? days : -days;
+}
+
+function parseShiftPoa(shiftText?: string, fallback = -0.0027): number {
+    if (!shiftText) return fallback;
+    const m = shiftText.match(/(-?\d+(?:\.\d+)?)/);
+    return m ? parseFloat(m[1]) : fallback;
+}
+
+function buildInitialDataForIssue(issue?: OutpaceAgingIssue): LiveFutureGraphData {
+    const snap = issue?.levSnapshot;
+    if (!snap) return FALLBACK_BASELINE;
+    const poa99 = parseFloat(snap.poaOptimal);
+    const poa80 = parseFloat(snap.poaActive);
+    const validPoa99 = Number.isFinite(poa99) ? poa99 : FALLBACK_BASELINE.cohorts.p99.intrinsicPaceOfAging;
+    const validPoa80 = Number.isFinite(poa80) ? poa80 : FALLBACK_BASELINE.cohorts.p80.intrinsicPaceOfAging;
+    return {
+        ...FALLBACK_BASELINE,
+        aggregate99thFormatted: snap.optimalDate || FALLBACK_BASELINE.aggregate99thFormatted,
+        aggregate80thFormatted: snap.activeDate || FALLBACK_BASELINE.aggregate80thFormatted,
+        cohorts: {
+            p99: {
+                ...FALLBACK_BASELINE.cohorts.p99,
+                intrinsicPaceOfAging: validPoa99,
+                levInterceptFormatted: snap.optimalDate || FALLBACK_BASELINE.cohorts.p99.levInterceptFormatted,
+                poaP25: Math.round((validPoa99 - 0.045) * 1000) / 1000,
+                poaP75: Math.round((validPoa99 + 0.05) * 1000) / 1000,
+            },
+            p80: {
+                ...FALLBACK_BASELINE.cohorts.p80,
+                intrinsicPaceOfAging: validPoa80,
+                levInterceptFormatted: snap.activeDate || FALLBACK_BASELINE.cohorts.p80.levInterceptFormatted,
+                poaP25: Math.round((validPoa80 - 0.047) * 1000) / 1000,
+                poaP75: Math.round((validPoa80 + 0.053) * 1000) / 1000,
+            },
+        },
+        latestPulse: {
+            ...FALLBACK_BASELINE.latestPulse,
+            weekOf: issue?.isoDate || FALLBACK_BASELINE.latestPulse.weekOf,
+            issueLabel: issue
+                ? `Outpace Aging • Edition #${issue.issueNumber} (${issue.dateLabel})`
+                : FALLBACK_BASELINE.latestPulse.issueLabel,
+            netWeeklyDelta: {
+                days99thLevShift: parseShiftDays(snap.optimalShiftText, FALLBACK_BASELINE.latestPulse.netWeeklyDelta.days99thLevShift),
+                days80thLevShift: parseShiftDays(snap.activeShiftText, FALLBACK_BASELINE.latestPulse.netWeeklyDelta.days80thLevShift),
+                poa99thShift: parseShiftPoa(snap.poaShiftText, FALLBACK_BASELINE.latestPulse.netWeeklyDelta.poa99thShift),
+                poa80thShift: FALLBACK_BASELINE.latestPulse.netWeeklyDelta.poa80thShift,
+            },
+        },
+    };
+}
+
 export default function FutureGraphLevPulseWidget({
     issue,
     isLightMode = false,
@@ -523,16 +580,23 @@ export default function FutureGraphLevPulseWidget({
     hideExpandControls = false,
 }: FutureGraphLevPulseWidgetProps) {
     const [age, setAge] = useState<number>(30);
-    const [data, setData] = useState<LiveFutureGraphData>(FALLBACK_BASELINE);
+    const [data, setData] = useState<LiveFutureGraphData>(() => buildInitialDataForIssue(issue));
     const [poaCohortToggle, setPoaCohortToggle] = useState<'p99' | 'p80'>('p99');
     // Both detail sections are collapsed by default so only the ultra-compact KPIs show
     const [showPulseDigest, setShowPulseDigest] = useState<boolean>(false);
     const [showVelocityMatrix, setShowVelocityMatrix] = useState<boolean>(false);
 
-    const fetchLivePulse = useCallback(async (targetAge: number) => {
+    const scopedPulseId = issue
+        ? `pulse-${(issue.isoDate || '2026').slice(0, 4)}-outpace-${String(issue.issueNumber).padStart(2, '0')}`
+        : undefined;
+
+    const fetchLivePulse = useCallback(async (targetAge: number, pulseId?: string) => {
         try {
+            const query = pulseId
+                ? `?age=${targetAge}&mode=conservative&pulseId=${encodeURIComponent(pulseId)}`
+                : `?age=${targetAge}&mode=conservative`;
             const res = await fetch(
-                `${FUTUREGRAPH_WEEKLY_PULSE_API}?age=${targetAge}&mode=moderate`,
+                `${FUTUREGRAPH_WEEKLY_PULSE_API}${query}`,
                 { cache: 'no-store' }
             );
             if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -629,8 +693,8 @@ export default function FutureGraphLevPulseWidget({
     }, []);
 
     useEffect(() => {
-        fetchLivePulse(age);
-    }, [age, fetchLivePulse]);
+        fetchLivePulse(age, scopedPulseId);
+    }, [age, scopedPulseId, fetchLivePulse]);
 
     const days99Shift = data.latestPulse.netWeeklyDelta.days99thLevShift;
     const days80Shift = data.latestPulse.netWeeklyDelta.days80thLevShift;
