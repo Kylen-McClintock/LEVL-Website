@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import type { OutpaceAgingIssue } from '@/lib/data/outpaceAgingIssues';
 
-const FUTUREGRAPH_WEEKLY_PULSE_API = 'https://futuregraph-beta.vercel.app/api/v1/lev/weekly-pulse';
+const FUTUREGRAPH_WEEKLY_PULSE_API = 'https://www.agifutures.org/futuregraph/api/v1/lev/weekly-pulse';
 const FUTUREGRAPH_LEV_URL = 'https://www.agifutures.org/futuregraph/lev';
 const LEVL_TRAJECTORY_URL = 'https://www.levlhealth.com/LEVTrajectory/';
 
