@@ -11,6 +11,7 @@ const navLinks = [
     { name: "LEV Trajectory", href: "/LEVTrajectory/" },
     { name: "About", href: "/about" },
     { name: "Learn", href: "/learn/" },
+    { name: "Newsletter", href: "/newsletter/" },
 ];
 
 export function Footer({

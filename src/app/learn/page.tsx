@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { Navbar } from "@/components/sections/Navbar";
 import { Footer } from "@/components/sections/Footer";
 import { PeriodicTable } from "@/components/sections/PeriodicTable";
+import { NewsletterCtaCard } from "@/components/newsletter/NewsletterCtaCard";
 
 export default function LearnPage() {
     return (
@@ -43,6 +44,16 @@ export default function LearnPage() {
                     {/* Desktop Visualization */}
                     <div className="hidden md:block">
                         <PeriodicTable />
+                    </div>
+
+                    {/* Outpace Aging Newsletter CTA */}
+                    <div className="pt-8">
+                        <NewsletterCtaCard
+                            source="learn_page_cta"
+                            headingLevel="h2"
+                            heading="Stay Ahead of Every Longevity Molecule Breakthrough"
+                            description="Every Thursday, Outpace Aging breaks down the 5 highest-signal peer-reviewed longevity studies—plus 1 evidence-backed protocol and 1 actionable modality."
+                        />
                     </div>
 
                 </Container>

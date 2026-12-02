@@ -349,3 +349,59 @@ input.quiz-email-input:user-valid,
 input.quiz-email-input.user-valid-fallback {
   border-color: #34d399;
 }
+
+/* ======================================================== */
+/* Adaptive Newsletter CTA Card (@container + accessible)   */
+/* ======================================================== */
+.newsletter-cta-card {
+  container-type: inline-size;
+  container-name: newsletter-cta;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.newsletter-cta-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.newsletter-cta-card__input {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+}
+
+.newsletter-cta-card__btn {
+  min-block-size: 48px;
+}
+
+@media (pointer: coarse) {
+  .newsletter-cta-card__input,
+  .newsletter-cta-card__btn {
+    min-block-size: 52px;
+  }
+}
+
+@container newsletter-cta (min-width: 44rem) {
+  .newsletter-cta-card {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2.5rem;
+    row-gap: 0.75rem;
+  }
+
+  .newsletter-cta-card > header {
+    grid-column: 1;
+  }
+
+  .newsletter-cta-card > p {
+    grid-column: 1;
+  }
+
+  .newsletter-cta-card > footer {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}

@@ -14,7 +14,33 @@ const SUPABASE_KEY =
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+const ALLOWED_ORIGINS = new Set([
+  'https://www.levlhealth.com',
+  'https://levlhealth.com',
+  'https://research-hub.levlhealth.com',
+  'http://localhost:3000',
+  'http://localhost:5173'
+])
+
+function buildCorsHeaders(req: NextRequest): Record<string, string> {
+  const origin = req.headers.get('origin') || ''
+  const headers: Record<string, string> = {
+    Vary: 'Origin',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type'
+  }
+  if (ALLOWED_ORIGINS.has(origin)) {
+    headers['Access-Control-Allow-Origin'] = origin
+  }
+  return headers
+}
+
+export async function OPTIONS(req: NextRequest) {
+  return new NextResponse(null, { status: 204, headers: buildCorsHeaders(req) })
+}
+
 export async function POST(req: NextRequest) {
+  const corsHeaders = buildCorsHeaders(req)
   try {
     let email = ''
     let source = 'newsletter_web'
@@ -38,7 +64,7 @@ export async function POST(req: NextRequest) {
     if (!email || !EMAIL_REGEX.test(email)) {
       return NextResponse.json(
         { ok: false, message: 'Please enter a valid email address.' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       )
     }
 
@@ -152,17 +178,20 @@ export async function POST(req: NextRequest) {
           message:
             'Subscription service is temporarily unavailable. Please try again in a moment.'
         },
-        { status: 503 }
+        { status: 503, headers: corsHeaders }
       )
     }
 
-    return NextResponse.json({
-      ok: true,
-      email,
-      syncedChannels,
-      message:
-        "You're subscribed to Outpace Aging! Check your inbox for your welcome email. New editions arrive every Thursday."
-    })
+    return NextResponse.json(
+      {
+        ok: true,
+        email,
+        syncedChannels,
+        message:
+          "You're subscribed to Outpace Aging! Check your inbox for your welcome email. New editions arrive every Thursday."
+      },
+      { headers: corsHeaders }
+    )
   } catch (err: unknown) {
     return NextResponse.json(
       {
@@ -172,7 +201,7 @@ export async function POST(req: NextRequest) {
             ? err.message
             : 'Unable to subscribe right now. Please try again.'
       },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     )
   }
 }
