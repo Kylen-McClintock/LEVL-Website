@@ -1,17 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
 
-const RESEND_API_KEY = process.env.RESEND_API_KEY || ''
-const RESEND_AUDIENCE_ID =
-  process.env.RESEND_AUDIENCE_ID || '442c6812-7d1d-44c2-866f-922b4d8f5349'
-
-const SUPABASE_URL =
-  process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  'https://allzcxnbvabahocbgbmt.supabase.co'
-const SUPABASE_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY ||
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  ''
-
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 const ALLOWED_ORIGINS = new Set([
@@ -69,17 +57,30 @@ export async function POST(req: NextRequest) {
     }
 
     const syncedChannels: string[] = []
+    const supabaseUrl = (
+      process.env.NEXT_PUBLIC_SUPABASE_URL ||
+      'https://allzcxnbvabahocbgbmt.supabase.co'
+    ).trim()
+    const supabaseKey = (
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      ''
+    ).trim()
+    const resendApiKey = (process.env.RESEND_API_KEY || '').trim()
+    const resendAudienceId = (
+      process.env.RESEND_AUDIENCE_ID || '442c6812-7d1d-44c2-866f-922b4d8f5349'
+    ).trim()
 
     // 1. Save to Supabase (`newsletter_subscribers` table) if configured
-    if (SUPABASE_URL && SUPABASE_KEY) {
+    if (supabaseUrl && supabaseKey) {
       try {
         const sbRes = await fetch(
-          `${SUPABASE_URL}/rest/v1/newsletter_subscribers?on_conflict=email`,
+          `${supabaseUrl}/rest/v1/newsletter_subscribers?on_conflict=email`,
           {
             method: 'POST',
             headers: {
-              apikey: SUPABASE_KEY,
-              Authorization: `Bearer ${SUPABASE_KEY}`,
+              apikey: supabaseKey,
+              Authorization: `Bearer ${supabaseKey}`,
               'Content-Type': 'application/json',
               Prefer: 'resolution=merge-duplicates,return=minimal'
             },
@@ -94,21 +95,23 @@ export async function POST(req: NextRequest) {
         )
         if (sbRes.ok) {
           syncedChannels.push('supabase')
+        } else {
+          console.error('[newsletter/subscribe] Supabase status:', sbRes.status)
         }
-      } catch {
-        // Continue to Resend & Beehiiv even if table isn't created yet
+      } catch (err) {
+        console.error('[newsletter/subscribe] Supabase error:', err)
       }
     }
 
     // 2. Save to Resend Contacts Audience (same audience used across levlhealth.com)
-    if (RESEND_API_KEY && RESEND_AUDIENCE_ID) {
+    if (resendApiKey && resendAudienceId) {
       try {
         const resendContactRes = await fetch(
-          `https://api.resend.com/audiences/${RESEND_AUDIENCE_ID}/contacts`,
+          `https://api.resend.com/audiences/${resendAudienceId}/contacts`,
           {
             method: 'POST',
             headers: {
-              Authorization: `Bearer ${RESEND_API_KEY}`,
+              Authorization: `Bearer ${resendApiKey}`,
               'Content-Type': 'application/json'
             },
             body: JSON.stringify({
@@ -119,13 +122,15 @@ export async function POST(req: NextRequest) {
         )
         if (resendContactRes.ok) {
           syncedChannels.push('resend_audience')
+        } else {
+          console.error('[newsletter/subscribe] Resend status:', resendContactRes.status)
         }
 
         // Send notification email
         await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
-            Authorization: `Bearer ${RESEND_API_KEY}`,
+            Authorization: `Bearer ${resendApiKey}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -135,8 +140,8 @@ export async function POST(req: NextRequest) {
             text: `New newsletter signup: ${email}\nSource: ${source} (${issueSlug})\nSynced channels: ${syncedChannels.join(', ') || 'resend'}`
           })
         }).catch(() => {})
-      } catch {
-        // Non-blocking
+      } catch (err) {
+        console.error('[newsletter/subscribe] Resend error:', err)
       }
     }
 
@@ -165,9 +170,11 @@ export async function POST(req: NextRequest) {
         )
         if (bhRes.ok) {
           syncedChannels.push('beehiiv')
+        } else {
+          console.error('[newsletter/subscribe] Beehiiv status:', bhRes.status)
         }
-      } catch {
-        // Non-blocking
+      } catch (err) {
+        console.error('[newsletter/subscribe] Beehiiv error:', err)
       }
     }
 

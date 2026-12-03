@@ -1218,16 +1218,16 @@ function ActionableProtocolModalitySection({
             }`}
           >
             <div className="flex flex-wrap items-center gap-2">
-              <Link
-                href={item.exploreDeepLink}
+              <a
+                href={`/app${item.exploreDeepLink}`}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity shadow-md"
               >
                 <Compass className="w-4 h-4" />
                 Open Interactive Card in LEVL Discovery
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-              <Link
-                href="/today"
+              </a>
+              <a
+                href="/app/today"
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
                   isLightMode
                     ? 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-300'
@@ -1236,7 +1236,7 @@ function ActionableProtocolModalitySection({
               >
                 <Calendar className={`w-4 h-4 ${isLightMode ? 'text-cyan-700' : 'text-cyan-400'}`} />
                 Go to Today Timeline
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -2269,15 +2269,15 @@ ${html}
                 <LayoutGrid className="w-4 h-4" />
                 Browse All Newsletter Editions
               </Link>
-              <Link
-                href="/explore?mode=discover"
+              <a
+                href="/app/explore?mode=discover"
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity"
               >
                 <Compass className="w-4 h-4" />
                 Explore Discovery Feed
-              </Link>
-              <Link
-                href="/today"
+              </a>
+              <a
+                href="/app/today"
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${
                   isLightMode
                     ? 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-300'
@@ -2286,7 +2286,7 @@ ${html}
               >
                 <Calendar className={`w-4 h-4 ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`} />
                 Open My Today Routine
-              </Link>
+              </a>
             </div>
           </div>
         </section>

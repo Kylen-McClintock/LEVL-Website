@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo, useCallback, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import {
-  ArrowLeft,
   ArrowRight,
   Sparkles,
   Search,
@@ -162,16 +162,25 @@ export default function OutpaceAgingCatalogPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <Link
-              href="/explore?mode=discover"
-              className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-colors ${
-                isLightMode
-                  ? 'text-slate-700 hover:text-slate-950 bg-slate-100 border-slate-300'
-                  : 'text-slate-300 hover:text-white bg-white/5 border-white/10'
-              }`}
+              href="/"
+              aria-label="LEVL Health Home"
+              className="inline-flex items-center shrink-0 hover:opacity-85 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-levl-cyan)] rounded"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              LEVL App
+              <Image
+                src="/images/levl-logo.png"
+                alt="LEVL"
+                width={88}
+                height={24}
+                className="h-5 sm:h-6 w-auto object-contain"
+                priority
+              />
             </Link>
+            <span
+              aria-hidden="true"
+              className={`h-4 w-px shrink-0 ${
+                isLightMode ? 'bg-slate-300' : 'bg-white/15'
+              }`}
+            />
             <div className="flex items-center gap-2">
               <span
                 className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${
@@ -925,8 +934,8 @@ export default function OutpaceAgingCatalogPage() {
                                 >
                                   View Full Blueprint in Issue #{issue.issueNumber} →
                                 </Link>
-                                <Link
-                                  href={item.exploreDeepLink}
+                                <a
+                                  href={`/app${item.exploreDeepLink}`}
                                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
                                     isLightMode
                                       ? 'bg-slate-100 text-cyan-800 hover:bg-slate-200 border-slate-300'
@@ -935,7 +944,7 @@ export default function OutpaceAgingCatalogPage() {
                                 >
                                   <Compass className="w-3.5 h-3.5" />
                                   Open in LEVL Discovery
-                                </Link>
+                                </a>
                               </div>
                             </div>
                           )
@@ -1144,8 +1153,8 @@ export default function OutpaceAgingCatalogPage() {
                   >
                     Interactive Dosing & Telemetry →
                   </Link>
-                  <Link
-                    href={item.exploreDeepLink}
+                  <a
+                    href={`/app${item.exploreDeepLink}`}
                     className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border ${
                       isLightMode
                         ? 'bg-white text-cyan-800 hover:bg-slate-100 border-slate-300'
@@ -1154,7 +1163,7 @@ export default function OutpaceAgingCatalogPage() {
                   >
                     <Compass className="w-3.5 h-3.5" />
                     Try in LEVL Discovery
-                  </Link>
+                  </a>
                 </div>
               </div>
             ))}
