@@ -4137,7 +4137,1325 @@ export const OUTPACE_AGING_ISSUE_03: OutpaceAgingIssue = {
     'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
 }
 
+export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
+  issueNumber: 4,
+  shortSlug: 'edition-4',
+  slug: 'issue-04-exercise-acidification-talhesin-rabit-proteome',
+  title: 'Outpace Aging: LEVL Weekly Longevity Roundup',
+  catalogHeadline:
+    'Exercise Acidification & Multi-Organ Senescence, Artificial Egg Cohesin (74.1%), 1.48M-Patient AI Proteomes, Canine NMN vs. Rapamycin & Bone Telomere Gene Therapy',
+  subtitle:
+    'Exercise Thresholds, Reproductive Chromosome Cohesion, AI Proteomic Clocks, Cross-Species Geroprotectors & Daily Protocols for Longevity Escape Velocity',
+  dateLabel: 'December 3, 2026',
+  isoDate: '2026-12-03',
+  readTimeLabel: '7 min read',
+  levSnapshot: {
+    optimalDate: 'March 2036',
+    optimalShiftText: '22 days closer this week',
+    activeDate: 'November 2041',
+    activeShiftText: '14 days closer this week',
+    poaOptimal: '0.648',
+    poaActive: '0.83',
+    poaShiftText: '-0.0026 yr/yr this week'
+  },
+  levStateOfPlayParagraph:
+    'Geroscience is rapidly sharpening its precision: rather than treating aging as vague wear and tear, researchers are identifying exact physical thresholds, artificial chromosome repairs, and population-scale AI blood estimators that turn biological maintenance into measurable engineering. Over the past ten days, five peer-reviewed breakthroughs in Cell Metabolism, Science, Science Translational Medicine, Aging Cell, and Advanced Science mapped how muscle pH, egg chromosome tethers, routine electronic health records, large-animal geroprotectors, and osteocyte telomeres govern healthspan across organs.',
+  levStateOfPlayExpandedNote:
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (152 forecasters) held steady near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036, 47.8 percent odds that at least one person alive today crosses it, and 10.6 percent odds before 2030. Combined with five peer-reviewed studies spanning exercise acidification thresholds, TALhesin egg cohesion rescue, and 1.48M-patient proteomic AI inference, our conservative Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept moved 22 days closer to March 2036 (and 14 days closer to November 2041 for Active Health 80th-percentile adopters), improving the Optimal Pace of Aging benchmark by 0.0026 to 0.648 biological years per calendar year (and 0.830 for Active Health adopters).',
+  introSummaryParagraph:
+    'This week, we examine why moderate exercise decelerates aging whereas excessive muscle acidification sends a secreted protein signal that stresses distant skin, lung, and heart cells, how an engineered molecular glue called TALhesin restored chromosome accuracy in aged mouse eggs from 46.7 percent back to 74.1 percent, and how Stanford researchers inferred plasma proteomes from routine electronic health records across more than 1.48 million patients to capture organ-specific aging. We also compare stem cells, NMN, and rapamycin head to head in 18 aged retired police dogs and uncover how mechanical bone loading protects osteocyte telomeres. At the end of this issue, we translate those mechanisms into our Protocol of the Week (LIFTMOR Osteogenic Loading) and Modality of the Week (Zone 2 Steady-State Cardio) so you can capture mitochondrial and skeletal longevity without overtraining.',
+  themes: [
+    {
+      id: 'theme-dose-calibrated-stress',
+      title: '1. Calibrated Mechanical & Metabolic Stress Slows Aging',
+      summary:
+        'Staying below the muscle-acidifying EPDR1 threshold and loading bone above 1,500 microstrain preserves mitochondria and osteocyte telomeres.'
+    },
+    {
+      id: 'theme-precision-structural-repair',
+      title: '2. Engineered Molecular Tethers & Targeted Gene Rescue',
+      summary:
+        'Separase-cleavable TALhesin rescues aged egg chromosome separation while bone-targeted AAV-DSS-Macf1 protects osteocyte TERT transcription.'
+    },
+    {
+      id: 'theme-population-ai-and-canines',
+      title: '3. AI Proteomic Clocks & Large-Animal Validation',
+      summary:
+        'RABIT brings plasma-level risk prediction to 1.48M clinical records while an 18-dog trial proves cMSCs, NMN, and rapamycin share anti-inflammatory convergence.'
+    }
+  ],
+  studies: [
+    // =========================================================================
+    // STUDY 1: Cell Metabolism — Muscle Acidification & EPDR1-LRP1 Senescence
+    // =========================================================================
+    {
+      number: 1,
+      id: 'study-1-exercise-acidification-epdr1',
+      journal: 'Cell Metabolism',
+      publishDate: 'December 2, 2026',
+      headline:
+        'Population data in ~456,000 adults reveals how excessive muscle acidification triggers EPDR1-driven multi-organ senescence',
+      keyStatBadge: '~456k Cohort • J-Shaped Curve',
+      themeTag: 'Exercise Threshold Biology',
+      accentColor: 'emerald',
+      paragraphs: [
+        'Regular physical activity is one of the strongest known protectors of human healthspan, yet clinicians have long wondered whether pushing endurance volume past recovery capacity can backfire. Publishing in Cell Metabolism, researchers at Central South University, the Chinese Academy of Sciences, and Naval Medical University analyzed two large human cohorts, The Human Phenome Atlas (THPA, 578 participants) and the UK Biobank (roughly 456,000 participants), alongside a dedicated marathon runner cohort and mouse exercise models.',
+        'Across both human populations, the team found a nonlinear, J-shaped relationship between exercise volume and biological aging traits, with facial skin aging serving as a visible readout. Moderate training consistently slowed aging phenotypes, whereas excessive strenuous training was linked to accelerated multi-organ senescence (a state where stressed cells stop dividing cleanly and release inflammatory signals). In the marathon cohort, circulating levels of a muscle-secreted protein called EPDR1 (Ependymin-related protein 1) rose alongside signs of accelerated skin aging.',
+        'Tracing the mechanism in mice and cultured cells, the authors showed that excessive exercise drives anaerobic glycolysis and lowers pH inside skeletal muscle. This tissue acidification triggers liquid-liquid phase separation (the spontaneous formation of concentrated protein droplets inside a cell) of the RNA-binding protein YBX1, which teams up with eIF4E to boost EPDR1 translation. Secreted EPDR1 then travels through the bloodstream and binds LRP1 receptors on fibroblasts in skin, lung, and heart tissue, impairing mitochondria and inducing cellular senescence. Crucially, buffering muscle acidification with oral sodium bicarbonate suppressed this cascade and prevented multi-organ aging phenotypes in mice.'
+      ],
+      limits:
+        'Human cohort associations in THPA, the UK Biobank, and the marathon group are observational and cannot isolate exact individual overtraining thresholds across different fitness levels. Oral sodium bicarbonate rescue was demonstrated in mouse models of excessive exercise rather than in a randomized human longevity trial.',
+      futureImplications:
+        'Identifying the pH-dependent YBX1-EPDR1-LRP1 signaling axis turns exercise prescription into precision dosing rather than a blind more-is-better race. Measuring circulating EPDR1 or training primarily below the lactate acidification ceiling can help athletes capture mitochondrial gains while preventing multi-organ stress.',
+      studyUrl: 'https://doi.org/10.1016/j.cmet.2026.11.005',
+      doiLabel: 'Cell Metabolism • 10.1016/j.cmet.2026.11.005',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'J-Shaped Exercise Aging Curve: Moderate Zone 2 vs. Acidifying Overtraining',
+        chartSubtitle: 'THPA (n = 578), UK Biobank (~456,000), Marathon Cohort & Mouse Sodium Bicarbonate Rescue',
+        sourceFigureBadge: 'SOURCE: Cell Metabolism (Dec 2, 2026) • DOI: 10.1016/j.cmet.2026.11.005 • PMID: 43126135',
+        curveSpec: {
+          id: 'study1_exercise_epdr1_curve',
+          tabLabel: '🏃 J-Shaped Aging Curve',
+          title: 'Exercise Volume vs. Multi-Organ Senescence & EPDR1 Signaling',
+          subtitle: 'Moderate Aerobic Output vs. Acidifying Overtraining & Bicarbonate Buffering',
+          yAxisLabel: 'Senescence & EPDR1',
+          yAxisTicks: ['Elevated EPDR1', 'Baseline Risk', 'Protected Zone'],
+          xAxisLabels: ['Sedentary', 'Light Walk', 'Optimal Zone 2', 'High Threshold', 'Excessive Load', 'Bicarbonate Rescue'],
+          colorScheme: 'emerald_teal',
+          phaseZones: [
+            { x: 52, width: 175, label: 'OPTIMAL ADAPTATION', tint: 'emerald' },
+            { x: 227, width: 155, label: 'LACTATE & pH DROP', tint: 'amber' },
+            { x: 382, width: 143, label: 'EPDR1-LRP1 / BUFFERING', tint: 'cyan' }
+          ],
+          solidCurve: {
+            label: 'Unbuffered Exercise Aging Trajectory (Optimal Protection Followed by J-Curve Upturn)',
+            path: 'M 52,92 C 115,126 175,150 235,146 C 305,140 365,92 435,44 L 525,36',
+            areaPath:
+              'M 52,92 C 115,126 175,150 235,146 C 305,140 365,92 435,44 L 525,36 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 115,126 C 175,150 235,146 285,134'
+          },
+          secondaryCurve: {
+            label: 'Oral Sodium Bicarbonate / Buffered Acidosis (Blocks YBX1-EPDR1 Senescence)',
+            path: 'M 235,146 C 310,144 405,140 525,136',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 205,
+              y: 148,
+              curve: 'solid',
+              badge: '💚 Optimal Sweet Spot',
+              valueTag: 'Lowest Aging Phenotypes',
+              mechanismDetail:
+                'Moderate aerobic exercise in UK Biobank (~456,000) and THPA (n = 578) minimizes multi-organ and skin aging phenotypes without muscle acidification.'
+            },
+            {
+              x: 425,
+              y: 50,
+              curve: 'solid',
+              badge: '⚠️ Acidification Trigger',
+              valueTag: 'YBX1 LLPS → EPDR1 ↑',
+              mechanismDetail:
+                'Low muscle pH triggers YBX1 liquid-liquid phase separation, increasing EPDR1 secretion that acts on LRP1 receptors in skin, lung, and heart fibroblasts.'
+            },
+            {
+              x: 525,
+              y: 136,
+              curve: 'secondary',
+              badge: '🛡️ Bicarbonate Blockade',
+              valueTag: 'Multi-Organ Rescue',
+              mechanismDetail:
+                'Oral sodium bicarbonate neutralizes muscle acidification in mice, suppressing EPDR1 release and preventing systemic senescence.'
+            }
+          ],
+          citation: {
+            study: 'Guo, Huang, Wang, Zheng et al., Cell Metabolism (2026)',
+            pmid: '43126135',
+            url: 'https://doi.org/10.1016/j.cmet.2026.11.005',
+            keyMetric: 'J-Shaped Exercise Aging Curve Mediated by Muscle pH → YBX1 → EPDR1 → LRP1'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'UK Biobank & THPA Human Exercise-Aging Validation',
+            deltaText: '~456,000 + 578 Adults',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Circulating EPDR1 Link to Skin Aging in Marathon Cohort',
+            deltaText: 'Positive Biomarker Link',
+            percentWidth: 84,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-orange-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Multi-Organ Senescence Prevention via Oral Sodium Bicarbonate (Mice)',
+            deltaText: 'Axis Suppressed',
+            percentWidth: 90,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Excessive Glycolytic Acidification',
+            detail:
+              'Over-threshold intense exercise drops skeletal muscle pH via sustained anaerobic glycolysis.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'YBX1 Phase Separation',
+            detail:
+              'Acidic pH triggers YBX1 liquid-liquid phase separation and YBX1-eIF4E assembly to boost Epdr1 translation.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: 'EPDR1-LRP1 Distant Signaling',
+            detail:
+              'Secreted EPDR1 binds LRP1 receptors on skin, lung, and heart fibroblasts, impairing mitochondria and driving senescence.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Bicarbonate pH Neutralization',
+            detail:
+              'Oral sodium bicarbonate buffers muscle pH, halts EPDR1 surge, and prevents multi-organ aging phenotypes in mice.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #1 Exercise Dose-Response & Mechanistic Cohorts (Cell Metabolism, Dec 2, 2026)',
+          headers: ['Study Layer', 'Model / Cohort', 'Observed Outcome'],
+          rows: [
+            {
+              col1: 'Population Epidemiology',
+              col2: 'THPA (578) & UK Biobank (~456k)',
+              col3: 'Nonlinear J-shaped aging association',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Endurance Biomarker',
+              col2: 'Human marathon cohort',
+              col3: 'Serum EPDR1 tracks skin-aging phenotypes',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'Preclinical Rescue',
+              col2: 'Oral sodium bicarbonate in mice',
+              col3: 'Blocks YBX1-EPDR1-LRP1 & organ senescence',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 2: Science — TALhesin Artificial Cohesin Restores Aged Eggs
+    // =========================================================================
+    {
+      number: 2,
+      id: 'study-2-talhesin-aged-egg-cohesion',
+      journal: 'Science',
+      publishDate: 'November 26, 2026',
+      headline:
+        'Engineered TALhesin molecular glue restores aged mouse egg chromosome cohesion from 46.7 percent back to 74.1 percent',
+      keyStatBadge: '46.7% → 74.1% Cohesion',
+      themeTag: 'Reproductive Rejuvenation',
+      accentColor: 'cyan',
+      paragraphs: [
+        'Female reproductive aging is one of the earliest biological clocks to tick in humans, with fertility declining steeply from roughly age 35 onward. The main culprit is not a shortage of energy alone, but structural chromosome fragility: eggs progressively lose cohesin (the ring-shaped protein complex that holds sister chromatids, the two identical DNA copies of a chromosome, together until fertilization). Without enough cohesin, sister chromatids split apart too early, creating eggs with incorrect chromosome numbers (aneuploidy).',
+        'In Science, Alexandre Webster, Melina Schuh, and colleagues at the Max Planck Institute for Multidisciplinary Sciences engineered an artificial cohesion replacement system called TALhesin. Built using DNA-binding TAL effector proteins, TALhesin acts like a programmable molecular tether that physically links sister chromatids together inside aged eggs. Crucially, the team built a separase-cleavable sequence directly into the tether so the cell\'s own natural division enzyme, separase, cuts the artificial bond right on schedule during anaphase.',
+        'In aged mouse eggs, untreated controls showed only 46.7 percent normal chromatid cohesion without premature separation. Introducing TALhesin lifted intact cohesion to 74.1 percent, virtually matching the 74.7 percent baseline observed in young mouse eggs. Moving toward clinical relevance, the researchers also demonstrated that the engineered cohesion tether can bind and link chromosomes in donated unfertilized human eggs.'
+      ],
+      limits:
+        'Functional rescue of premature sister chromatid separation was quantified in aged mouse oocytes, whereas human testing was limited to chromosome-tethering proof of principle in donated unfertilized eggs rather than live embryo development or clinical IVF birth outcomes. Long-term developmental safety and delivery protocols must be validated before clinical use.',
+      futureImplications:
+        'Proving that age-depleted structural protein complexes inside human oocytes can be replaced by cleavable synthetic tethers opens an entirely new engineering avenue for reproductive longevity. Future refinement of TALhesin delivery could dramatically cut age-related aneuploidy and miscarriage rates in women pursuing motherhood later in life.',
+      studyUrl: 'https://doi.org/10.1126/science.aei5852',
+      doiLabel: 'Science • 10.1126/science.aei5852',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'TALhesin Artificial Cohesion System: Aged Mouse Egg Restoration vs. Young Baseline',
+        chartSubtitle: 'Percent of Mammalian Oocytes Without Premature Sister Chromatid Separation (PSSC)',
+        sourceFigureBadge: 'SOURCE: Science (Nov 26, 2026) • DOI: 10.1126/science.aei5852 • PMID: 43097647',
+        curveSpec: {
+          id: 'study2_talhesin_cohesion_curve',
+          tabLabel: '🧬 Chromatid Cohesion Reset',
+          title: 'Scheduled Chromatid Tethering & Separase Cleavage Across Meiosis',
+          subtitle: 'Aged Untreated Oocytes vs. TALhesin-Rescued Aged & Young Baseline Oocytes',
+          yAxisLabel: 'Intact Cohesion (%)',
+          yAxisTicks: ['75% (Young)', '60%', '45% (Aged)'],
+          xAxisLabels: ['GV Arrest', 'NEBD', 'Metaphase I', 'Anaphase I (Cleavage)', 'Metaphase II', 'Egg Accuracy'],
+          colorScheme: 'cyan_emerald',
+          phaseZones: [
+            { x: 52, width: 175, label: 'TALHESIN CHROMOSOME TETHER', tint: 'cyan' },
+            { x: 227, width: 145, label: 'SEPARASE CLEAVAGE', tint: 'purple' },
+            { x: 372, width: 153, label: '74.1% INTACT COHESION', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'TALhesin-Treated Aged Mouse Eggs (74.1% Intact Cohesion, Matching 74.7% Young)',
+            path: 'M 52,42 C 145,42 255,44 355,44 C 425,44 475,45 525,45',
+            areaPath:
+              'M 52,42 C 145,42 255,44 355,44 C 425,44 475,45 525,45 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 255,44 C 355,44 445,45 525,45'
+          },
+          secondaryCurve: {
+            label: 'Untreated Aged Mouse Eggs (Cohesin Loss Drives 46.7% Intact Cohesion)',
+            path: 'M 52,46 C 145,68 235,106 345,134 C 425,146 475,152 525,154',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 150,
+              y: 43,
+              curve: 'solid',
+              badge: '🔗 Synthetic Glue Lock',
+              valueTag: 'TAL Effector Tether',
+              mechanismDetail:
+                'TALhesin physically bridges sister chromatids to compensate for age-related loss of endogenous cohesin rings.'
+            },
+            {
+              x: 300,
+              y: 44,
+              curve: 'solid',
+              badge: '✂️ Scheduled Release',
+              valueTag: 'Separase Cleavable',
+              mechanismDetail:
+                'An engineered separase cleavage motif lets the cell deactivate TALhesin cleanly at anaphase onset without locking chromosomes.'
+            },
+            {
+              x: 525,
+              y: 45,
+              curve: 'solid',
+              badge: '🎯 Youthful Parity',
+              valueTag: '74.1% vs 74.7% Young',
+              mechanismDetail:
+                'Aged mouse eggs rose from 46.7% to 74.1% error-free cohesion, matching young control eggs (74.7%) and translating to human oocyte tethering.'
+            }
+          ],
+          citation: {
+            study: 'Webster, Schuh et al., Science (2026)',
+            pmid: '43097647',
+            url: 'https://doi.org/10.1126/science.aei5852',
+            keyMetric: 'Intact Sister Chromatid Cohesion Restored From 46.7% to 74.1% in Aged Eggs'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Young Control Mouse Eggs (Normal Chromatid Cohesion Baseline)',
+            deltaText: '74.7% Intact',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Aged Mouse Eggs + TALhesin Engineered Cohesion System',
+            deltaText: '74.1% Intact',
+            percentWidth: 93,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Untreated Aged Mouse Eggs (Premature Separation Vulnerability)',
+            deltaText: '46.7% Intact',
+            percentWidth: 59,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-500',
+            textColorClass: 'text-rose-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Age-Driven Cohesin Depletion',
+            detail:
+              'After roughly age 35 in humans, oocyte cohesin degrades, raising premature sister chromatid separation (PSSC).',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 2,
+            title: 'TALhesin Artificial Tethering',
+            detail:
+              'DNA-binding TAL effector dimers physically clamp sister chromatids together across meiotic maturation.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Separase-Timed Deactivation',
+            detail:
+              'An engineered separase-cleavable linker ensures clean separation on cue during anaphase without entangling chromosomes.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: '74.1% Cohesion & Human Proof',
+            detail:
+              'Aged mouse egg accuracy jumps from 46.7% to 74.1% (young baseline 74.7%) with successful human chromosome tethering.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #2 Oocyte Chromosome Cohesion Benchmark (Science, Nov 26, 2026)',
+          headers: ['Oocyte Cohort', 'Intervention', 'Intact Cohesion Rate'],
+          rows: [
+            {
+              col1: 'Untreated Aged Mouse Eggs',
+              col2: 'Endogenous depleted cohesin',
+              col3: '46.7% intact cohesion',
+              col3ColorClass: 'text-rose-300 font-semibold'
+            },
+            {
+              col1: 'TALhesin Aged Mouse Eggs',
+              col2: 'Separase-cleavable artificial tether',
+              col3: '74.1% intact cohesion',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'Young Mouse Eggs + Human Proof',
+              col2: 'Young baseline / Human oocyte tether',
+              col3: '74.7% young • Human binding verified',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 3: Science Translational Medicine — RABIT AI EHR Proteomes (1.48M+)
+    // =========================================================================
+    {
+      number: 3,
+      id: 'study-3-rabit-ehr-proteome-aging',
+      journal: 'Science Translational Medicine',
+      publishDate: 'November 25, 2026',
+      headline:
+        'RABIT AI infers blood proteomes from routine health records across 1.48M+ patients, boosting 5-year disease prediction up to 70.3%',
+      keyStatBadge: '1.48M+ Patients • +70.3% AUPRC',
+      themeTag: 'AI Proteomic Aging Clocks',
+      accentColor: 'purple',
+      paragraphs: [
+        'Measuring thousands of plasma proteins (the proteome, the dynamic collection of proteins circulating in blood) reveals organ-by-organ biological aging years before symptoms appear, yet running high-plex proteomic assays on every hospital patient remains expensive and rare. By contrast, longitudinal electronic health records (EHRs, covering routine labs, diagnoses, medications, and vitals) already exist for millions of people. In Science Translational Medicine, Stanford researchers David Seong, Tony Wyss-Coray, Nima Aghaeepour, and colleagues introduced RABIT (Real-world AI-based Biomarker Inference Technology) to bridge that gap.',
+        'RABIT learns a mapping between longitudinal EHR histories and high-dimensional plasma proteomics from patients who have both measurements, allowing the model to project ordinary clinical records into an inferred proteomic representation space. The authors validated these biologically augmented EHR profiles in an internal cohort of 449,223 individuals and an independent external US health system cohort of 1,038,419 patients.',
+        'Inferred RABIT proteomes closely mirrored directly measured plasma protein patterns and outperformed raw EHR inputs alone. Adding RABIT representations improved 5-year disease onset prediction across 14 conditions by a mean adjusted AUPRC (area under the precision-recall curve, a strict accuracy score for rare clinical events) gain of 33.7 percent in the 449,223-person cohort and 70.3 percent in the 1,038,419-patient external cohort. RABIT also reproduced organ-specific biological aging changes and beat established clinical risk models for chronic kidney disease progression, major adverse cardiovascular events, and lung cancer immunotherapy response.'
+      ],
+      limits:
+        'RABIT infers proteomic representations from clinical patterns recorded in electronic health records, meaning it depends on longitudinal EHR completeness and can miss rare molecular shifts absent from routine clinical history. Prospective randomized deployment is still needed to confirm that RABIT-guided interventions alter long-term outcomes.',
+      futureImplications:
+        'Projecting standard medical records into proteomic aging space lets health systems and longevity clinics screen millions of existing patients for accelerated organ aging at near-zero marginal assay cost. This approach can identify high-risk adults years earlier for targeted preventive trials and follow-up blood-based multi-omic testing.',
+      studyUrl: 'https://doi.org/10.1126/scitranslmed.aeh7963',
+      doiLabel: 'Science Translational Medicine • 10.1126/scitranslmed.aeh7963',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'RABIT EHR-to-Proteome Inference: 5-Year Disease Prediction Across 14 Conditions',
+        chartSubtitle: 'Internal Cohort (n = 449,223) and External Health System Cohort (n = 1,038,419)',
+        sourceFigureBadge: 'SOURCE: Science Translational Medicine (Nov 25, 2026) • DOI: 10.1126/scitranslmed.aeh7963 • PMID: 43084641',
+        curveSpec: {
+          id: 'study3_rabit_proteome_curve',
+          tabLabel: '🧠 AI Proteome Scaling',
+          title: '5-Year Risk Stratification: Standard EHR vs. RABIT Proteome Augmentation',
+          subtitle: 'Mean Adjusted AUPRC Gains Across 14 Diseases & Organ-Specific Aging Readouts',
+          yAxisLabel: 'Predictive Precision',
+          yAxisTicks: ['+70.3% Gain', '+33.7% Gain', 'EHR Baseline'],
+          xAxisLabels: ['Raw EHR', 'Proteome Projection', '14-Disease Panel', 'CKD & MACE', 'Organ Aging', '1.04M External'],
+          colorScheme: 'purple_cyan',
+          phaseZones: [
+            { x: 52, width: 155, label: 'EHR → PROTEOME SPACE', tint: 'cyan' },
+            { x: 207, width: 165, label: '+33.7% INTERNAL (449K)', tint: 'purple' },
+            { x: 372, width: 153, label: '+70.3% EXTERNAL (1.04M)', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'RABIT-Augmented EHR Profiles (Organ Aging + 5-Year Onset Prediction)',
+            path: 'M 52,148 C 125,134 195,104 275,82 C 365,58 445,38 525,26',
+            areaPath:
+              'M 52,148 C 125,134 195,104 275,82 C 365,58 445,38 525,26 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 275,82 C 365,58 445,38 525,26'
+          },
+          secondaryCurve: {
+            label: 'Unaugmented Standard EHR Risk Baseline',
+            path: 'M 52,148 C 155,146 315,142 525,136',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 132,
+              curve: 'solid',
+              badge: '🔬 Paired Training',
+              valueTag: 'EHR + Plasma Olink/Soma',
+              mechanismDetail:
+                'Learns latent plasma proteome geometry from patients with paired longitudinal medical records and measured blood proteomics.'
+            },
+            {
+              x: 275,
+              y: 82,
+              curve: 'solid',
+              badge: '📊 Internal Validation',
+              valueTag: '+33.7% AUPRC (n = 449,223)',
+              mechanismDetail:
+                'Boosted 5-year disease onset prediction across 14 conditions by +33.7% mean adjusted AUPRC while resolving organ-specific aging trajectories.'
+            },
+            {
+              x: 525,
+              y: 26,
+              curve: 'solid',
+              badge: '🏥 External Health System',
+              valueTag: '+70.3% AUPRC (n = 1,038,419)',
+              mechanismDetail:
+                'Generalized to over one million external patients with a +70.3% mean adjusted AUPRC lift across 14 conditions and beat clinical scores for CKD and MACE.'
+            }
+          ],
+          citation: {
+            study: 'Seong, Wyss-Coray, Aghaeepour et al., Sci Transl Med (2026)',
+            pmid: '43084641',
+            url: 'https://doi.org/10.1126/scitranslmed.aeh7963',
+            keyMetric: '+33.7% (449k) and +70.3% (1.04M) Mean Adjusted AUPRC for 5-Yr Disease Onset'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'External Cohort 5-Yr Prediction Gain Across 14 Diseases (n = 1,038,419)',
+            deltaText: '+70.3% Adj. AUPRC',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-indigo-400',
+            textColorClass: 'text-purple-300'
+          },
+          {
+            label: 'Internal Cohort 5-Yr Prediction Gain Across 14 Diseases (n = 449,223)',
+            deltaText: '+33.7% Adj. AUPRC',
+            percentWidth: 82,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Organ Aging, CKD Progression, MACE & Anti-PD-1 Response',
+            deltaText: 'Beats Clinical Models',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Paired EHR + Proteome Learning',
+            detail:
+              'Projects routine longitudinal labs, vitals, and diagnosis histories into high-dimensional plasma proteomic space.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Organ-Specific Aging Reconstruction',
+            detail:
+              'Inferred proteomes closely match measured blood proteins and capture organ-level biological aging signals.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: '14-Disease 5-Year Forecasting',
+            detail:
+              'Delivers +33.7% (n = 449,223) and +70.3% (n = 1,038,419) adjusted AUPRC improvements over unaugmented records.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Small-Cohort Hypothesis Scaling',
+            detail:
+              'Extends discovery signatures, such as CMV immune states in brain tumors, onto million-patient clinical datasets.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #3 RABIT Multi-Cohort Validation (Science Translational Medicine, Nov 25, 2026)',
+          headers: ['Validation Tier', 'Sample Size', 'Measured Performance'],
+          rows: [
+            {
+              col1: 'Internal Paired-EHR Validation',
+              col2: 'n = 449,223 patients',
+              col3: '+33.7% mean adj. AUPRC (14 conditions)',
+              col3ColorClass: 'text-purple-300 font-bold'
+            },
+            {
+              col1: 'External US Health System',
+              col2: 'n = 1,038,419 patients',
+              col3: '+70.3% mean adj. AUPRC (14 conditions)',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Specialty Clinical Endpoints',
+              col2: 'CKD, MACE, NSCLC anti-PD-1',
+              col3: 'Outperforms established clinical models',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 4: Aging Cell — Aged Dog Comparison: cMSCs vs. NMN vs. Rapamycin
+    // =========================================================================
+    {
+      number: 4,
+      id: 'study-4-canine-msc-nmn-rapamycin',
+      journal: 'Aging Cell',
+      publishDate: 'December 1, 2026',
+      headline:
+        'Head-to-head trial in 18 aged dogs shows stem cells, NMN, and rapamycin lower IL-6 and TNF-alpha while converging on immune youthfulness',
+      keyStatBadge: '18 Aged Dogs • 3 Geroprotectors',
+      themeTag: 'Translational Dog Trial',
+      accentColor: 'amber',
+      paragraphs: [
+        'Closing the gap between inbred laboratory mice and free-living humans requires large-animal models that share our environment and complex multi-morbidity patterns. In Aging Cell, researchers conducted a prospective molecular and physiological comparison of three flagship geroprotectors in 18 aged retired police dogs (Belgian Malinois and Chinese Kunming breeds averaging 9 years old, roughly equivalent to 65 human years).',
+        'The dogs were assigned to receive intravenous allogeneic umbilical-cord canine mesenchymal stem cells (cMSCs, 5 x 10^7 cells on Days 1 and 30, n = 6), oral nicotinamide mononucleotide (NMN, 2.5 grams per dog every 48 hours, n = 5), or oral rapamycin (3 milligrams per dog every 48 hours, n = 6), with paired blood sampling before treatment and 15 days after the second cMSC window. All three regimens proved clinically safe and well tolerated.',
+        'Physiologically, every treatment significantly increased heart rate reserve (a measure of cardiovascular autonomic responsiveness), with cMSCs and NMN also reducing mean resting heart rate, and all three significantly lowered blood levels of the aging inflammatory cytokines IL-6 and TNF-alpha. Whole-blood RNA sequencing across 10 paired dogs revealed that although each therapy engaged distinct primary pathways, cell cycle for cMSCs, bioenergetics for NMN, and DNA repair for rapamycin, all three converged on attenuating immunosenescence (age-related immune decline), spotlighting CCRL2, TOX, PYCR1, and NRG2 as shared modifiable biomarkers.'
+      ],
+      limits:
+        'The study enrolled 18 retired working dogs without a parallel untreated control group sampled across identical timepoints, and only 10 dogs yielded paired high-quality RNA sequencing libraries across the three arms. Longer follow-up trials with placebo controls are needed to confirm durability and lifespan impact.',
+      futureImplications:
+        'Demonstrating that three mechanistically different longevity interventions, stem cells, NAD+ precursors, and mTOR inhibition, converge on lower IL-6, lower TNF-alpha, higher heart rate reserve, and shared immune gene remodeling in large mammals strengthens the biological rationale for rational combination geroprotectors in both companion dogs and humans.',
+      studyUrl: 'https://doi.org/10.1111/acel.70868',
+      doiLabel: 'Aging Cell • 10.1111/acel.70868',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Aged Canine Geroprotector Trial: Shared Convergence Across cMSCs, NMN & Rapamycin',
+        chartSubtitle: '18 Retired Police Dogs (~9 Yrs / ~65 Human Yrs Equivalent) Evaluated via ELISA & RNA-Seq',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 1, 2026) • DOI: 10.1111/acel.70868 • PMID: 43116519',
+        curveSpec: {
+          id: 'study4_canine_geroprotectors_curve',
+          tabLabel: '🐕 3-Arm Canine Convergence',
+          title: 'Convergent Attenuation of Immunosenescence & Cytokines Across 3 Interventions',
+          subtitle: 'cMSCs (5×10^7 IV) vs. NMN (2.5 g q48h) vs. Rapamycin (3 mg q48h) in Aged Dogs',
+          yAxisLabel: 'Immune & Cardiac Resilience',
+          yAxisTicks: ['Youthful Shift', 'Aged Baseline', 'Inflammaging'],
+          xAxisLabels: ['Day 0 Baseline', 'Day 10', 'Day 20', 'Day 30 (Dose 2)', 'Day 40', 'Day 45 Readout'],
+          colorScheme: 'amber_cyan',
+          phaseZones: [
+            { x: 52, width: 155, label: 'DIVERGENT PATHWAY ENTRY', tint: 'amber' },
+            { x: 207, width: 165, label: 'IL-6 & TNF-α SUPPRESSION', tint: 'cyan' },
+            { x: 372, width: 153, label: 'IMMUNOSENESCENCE RESET', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Convergent Resilience Index (Heart Rate Reserve ↑, IL-6/TNF-α ↓, TOX ↓, PYCR1 ↑)',
+            path: 'M 52,138 C 125,124 205,94 285,72 C 365,50 445,36 525,28',
+            areaPath:
+              'M 52,138 C 125,124 205,94 285,72 C 365,50 445,36 525,28 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 285,72 C 365,50 445,36 525,28'
+          },
+          secondaryCurve: {
+            label: 'Circulating Pro-Inflammatory Cytokines (IL-6 & TNF-α Trajectory)',
+            path: 'M 52,52 C 125,64 205,92 285,118 C 365,138 445,152 525,160',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 120,
+              curve: 'solid',
+              badge: '🧬 Distinct Upstream Paths',
+              valueTag: 'cMSC / NMN / Rapa',
+              mechanismDetail:
+                'cMSCs activated cell-cycle/hematopoietic pathways, NMN drove bioenergetics, and rapamycin engaged DNA repair.'
+            },
+            {
+              x: 285,
+              y: 72,
+              curve: 'solid',
+              badge: '❤️ Physiological Gain',
+              valueTag: 'Heart Rate Reserve ↑',
+              mechanismDetail:
+                'All 3 cohorts increased heart rate reserve, while cMSCs and NMN also lowered mean heart rate and all 3 cut plasma IL-6 and TNF-alpha.'
+            },
+            {
+              x: 525,
+              y: 28,
+              curve: 'solid',
+              badge: '🛡️ Shared Biomarkers',
+              valueTag: 'CCRL2, TOX, PYCR1, NRG2',
+              mechanismDetail:
+                'Transcriptomic screening across 10 paired dogs identified shared immunosenescence remodeling centered on CCRL2, TOX, PYCR1, and NRG2.'
+            }
+          ],
+          citation: {
+            study: 'Zeng, Wang et al., Aging Cell (2026)',
+            pmid: '43116519',
+            url: 'https://doi.org/10.1111/acel.70868',
+            keyMetric: '18 Aged Dogs: cMSCs, NMN & Rapamycin Lower IL-6/TNF-α & Remodel Immunosenescence'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Heart Rate Reserve Gain Across All 3 Cohorts (18 Aged Police Dogs)',
+            deltaText: 'Significant Increase (3/3 Arms)',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-yellow-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Circulating IL-6 & TNF-alpha Reduction (16 Paired ELISA Samples)',
+            deltaText: 'Significant Drop (3/3 Arms)',
+            percentWidth: 89,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Shared Immunosenescence Gene Remodeling (CCRL2, TOX, PYCR1, NRG2)',
+            deltaText: '4 Key Biomarkers Validated',
+            percentWidth: 86,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'cMSCs (5×10^7 IV, Days 1 & 30)',
+            detail:
+              'Stimulated cell-cycle and hematopoietic programs, lowered resting HR, and regulated NRG2 and TOX.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 2,
+            title: 'NMN (2.5 g Oral q48h)',
+            detail:
+              'Activated bioenergetic and immune pathways, upregulated PYCR1, downregulated TOX and CD160, and lowered resting HR.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Rapamycin (3 mg Oral q48h)',
+            detail:
+              'Engaged immune and DNA-repair transcriptional programs, increased heart rate reserve, and lowered IL-6 and TNF-alpha.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Shared Immune Youthfulness',
+            detail:
+              'All three interventions converged on attenuated immunosenescence across 18 dogs averaging 65 human-equivalent years.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #4 Prospective 3-Arm Canine Trial Design (Aging Cell, Dec 1, 2026)',
+          headers: ['Intervention Arm', 'Dosing & Schedule', 'Primary Transcriptomic & Physiological Signature'],
+          rows: [
+            {
+              col1: 'Allogeneic cMSCs (n = 6)',
+              col2: '5×10^7 cells IV (Days 1 & 30)',
+              col3: 'Cell cycle + NRG2; HR ↓, IL-6/TNF-α ↓',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Oral NMN (n = 5)',
+              col2: '2.5 g/dog every 48h',
+              col3: 'Bioenergetics + PYCR1 ↑ / TOX ↓; HR ↓, IL-6/TNF-α ↓',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'Oral Rapamycin (n = 6)',
+              col2: '3 mg/dog every 48h',
+              col3: 'DNA repair + immune genes; HR reserve ↑, IL-6/TNF-α ↓',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 5: Advanced Science — MACF1-TCF7-TERT Osteocyte Telomere Rescue
+    // =========================================================================
+    {
+      number: 5,
+      id: 'study-5-macf1-osteocyte-telomere-bone',
+      journal: 'Advanced Science',
+      publishDate: 'November 26, 2026',
+      headline:
+        'Mechanical unloading erodes osteocyte telomeres via MACF1 loss, while bone-targeted AAV gene therapy restores TERT and stops bone loss',
+      keyStatBadge: 'MACF1 → TCF7 → TERT Axis',
+      themeTag: 'Skeletal Telomere Defense',
+      accentColor: 'rose',
+      paragraphs: [
+        'Astronauts in microgravity and older adults confined to bed rest lose bone density at an alarming pace, mirroring accelerated skeletal aging. Central to this loss are osteocytes (long-lived bone cells embedded in mineralized bone that act as the skeleton\'s strain sensors). Until now, researchers did not know the exact link connecting physical unloading to premature cellular aging inside osteocytes.',
+        'Publishing in Advanced Science, Zhihao Chen, Airong Qian, and colleagues discovered that mechanical unloading rapidly triggers osteocyte senescence and telomere attrition (shortening of the protective DNA caps at chromosome ends). The missing link is MACF1 (Microtubule Actin Crosslinking Factor 1), a mechanosensitive cytoskeletal scaffolding protein that drops sharply when bones stop bearing weight.',
+        'Mechanistically, MACF1 normally chaperones beta-catenin into the cell nucleus to turn on Transcription Factor 7 (TCF7), which directly drives transcription of TERT (telomerase reverse transcriptase, the enzyme that maintains telomere length). Unloading collapses this MACF1/beta-catenin/TCF7/TERT pathway, leaving osteocytes senescent and fragile. Encouragingly, delivering bone-targeted adeno-associated virus gene therapy (AAV-DSS-Macf1) restored the entire signaling cascade, preserved telomere homeostasis, and prevented unloading-induced bone loss in mice.'
+      ],
+      limits:
+        'The causal rescue experiments using AAV-DSS-Macf1 gene therapy and mechanical unloading models were performed in mice and cultured bone cells rather than human clinical trials. Safe human bone-targeted AAV dosing and durability will require translational toxicology studies.',
+      futureImplications:
+        'Linking physical bone strain directly to telomerase transcription inside osteocytes explains at the molecular level why heavy axial loading protects skeletal youthfulness and why immobility accelerates systemic bone fragility. Bone-homing MACF1 gene therapy offers a targeted blueprint for protecting immobile patients and long-duration space travelers.',
+      studyUrl: 'https://doi.org/10.1002/advs.79017',
+      doiLabel: 'Advanced Science • 10.1002/advs.79017',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Osteocyte Mechanosensing Axis: MACF1 → β-Catenin → TCF7 → TERT Telomere Shield',
+        chartSubtitle: 'Mechanical Unloading Bone Attrition vs. Bone-Targeted AAV-DSS-Macf1 Gene Rescue',
+        sourceFigureBadge: 'SOURCE: Advanced Science (Nov 26, 2026) • DOI: 10.1002/advs.79017 • PMID: 43098989',
+        curveSpec: {
+          id: 'study5_macf1_osteocyte_telomere_curve',
+          tabLabel: '🦴 Osteocyte Telomere Curve',
+          title: 'Osteocyte Telomere Length & Bone Mass Under Unloading vs. AAV-DSS-Macf1',
+          subtitle: 'MACF1/β-Catenin/TCF7/TERT Signaling Preservation Prevents Disuse Osteoporosis',
+          yAxisLabel: 'Telomere & Bone Integrity',
+          yAxisTicks: ['Protected TERT', 'Load Threshold', 'Senescent Loss'],
+          xAxisLabels: ['Baseline Load', 'Unloading', 'MACF1 Drop', 'Telomere Attrition', 'Senescence', 'AAV-Macf1 Rescue'],
+          colorScheme: 'rose_amber',
+          phaseZones: [
+            { x: 52, width: 170, label: 'UNLOADING MACF1 DROP', tint: 'rose' },
+            { x: 222, width: 150, label: 'TERT & TELOMERE LOSS', tint: 'amber' },
+            { x: 372, width: 153, label: 'AAV-DSS-MACF1 RESCUE', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Loaded Bone / AAV-DSS-Macf1 Treated (Intact β-Catenin → TCF7 → TERT Axis)',
+            path: 'M 52,38 C 145,40 235,44 335,42 C 415,40 475,36 525,32',
+            areaPath:
+              'M 52,38 C 145,40 235,44 335,42 C 415,40 475,36 525,32 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 335,42 C 415,40 475,36 525,32'
+          },
+          secondaryCurve: {
+            label: 'Mechanical Unloading (MACF1 Loss → Telomere Attrition → Bone Loss)',
+            path: 'M 52,42 C 135,76 225,118 335,144 C 425,158 475,164 525,168',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 76,
+              curve: 'secondary',
+              badge: '⚠️ Disuse Signal',
+              valueTag: 'MACF1 Downregulated',
+              mechanismDetail:
+                'Loss of mechanical loading suppresses osteocyte MACF1, cutting nuclear translocation of beta-catenin.'
+            },
+            {
+              x: 315,
+              y: 138,
+              curve: 'secondary',
+              badge: '🧬 Telomere Erosion',
+              valueTag: 'TCF7 / TERT Collapse',
+              mechanismDetail:
+                'Reduced TCF7 transcriptional drive lowers TERT expression, accelerating telomere shortening and osteocyte senescence.'
+            },
+            {
+              x: 525,
+              y: 32,
+              curve: 'solid',
+              badge: '💉 Bone-Targeted Gene Therapy',
+              valueTag: 'AAV-DSS-Macf1 Rescue',
+              mechanismDetail:
+                'Bone-homing AAV-DSS-Macf1 restores beta-catenin/TCF7/TERT signaling, protects telomeres, and prevents disuse bone loss.'
+            }
+          ],
+          citation: {
+            study: 'Chen, Qian et al., Advanced Science (2026)',
+            pmid: '43098989',
+            url: 'https://doi.org/10.1002/advs.79017',
+            keyMetric: 'MACF1/β-Catenin/TCF7/TERT Axis Rescued by Bone-Targeted AAV-DSS-Macf1'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Osteocyte MACF1 → β-Catenin Nuclear Translocation Axis',
+            deltaText: 'Mechanosensitive Switch',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: 'TCF7-Driven TERT Transcription & Telomere Preservation',
+            deltaText: 'Prevents Premature Senescence',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Bone-Targeted AAV-DSS-Macf1 Vector Protection Against Bone Loss',
+            deltaText: 'Disuse Bone Loss Blocked',
+            percentWidth: 93,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Mechanical Unloading Drops MACF1',
+            detail:
+              'Lack of physical skeletal strain downregulates MACF1 inside bone-embedded osteocytes.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 2,
+            title: 'β-Catenin Nuclear Entry Stalls',
+            detail:
+              'Without MACF1 scaffolding, beta-catenin fails to enter the nucleus and activate TCF7.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: 'TERT Loss & Osteocyte Senescence',
+            detail:
+              'Suppressed TERT transcription causes telomere attrition, driving premature osteocyte senescence and bone resorption.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'AAV-DSS-Macf1 Bone Rescue',
+            detail:
+              'Bone-targeted AAV-DSS-Macf1 restores TERT-mediated telomere maintenance and blocks unloading bone loss.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #5 Osteocyte Mechano-Telomere Mechanism (Advanced Science, Nov 26, 2026)',
+          headers: ['Condition', 'MACF1 / TCF7 / TERT State', 'Skeletal Outcome'],
+          rows: [
+            {
+              col1: 'Mechanical Unloading',
+              col2: 'MACF1 ↓ → nuclear β-catenin ↓ → TERT ↓',
+              col3: 'Telomere shortening & bone loss',
+              col3ColorClass: 'text-rose-300 font-semibold'
+            },
+            {
+              col1: 'Normal Mechanical Load',
+              col2: 'MACF1 ↑ → TCF7 ↑ → TERT maintained',
+              col3: 'Osteocyte telomere homeostasis',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'Unloading + AAV-DSS-Macf1',
+              col2: 'Bone-homing vector restores axis',
+              col3: 'Prevents senescence & disuse bone loss',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  // ===========================================================================
+  // PROTOCOL OF THE WEEK: Prof. Belinda Beck LIFTMOR Osteogenic Loading Protocol
+  // ===========================================================================
+  protocolOfTheWeek: {
+    kind: 'protocol',
+    id: 'belinda_beck_liftmor_bone_density_protocol',
+    discoverFamilyKey: 'protocol_bone_liftmor',
+    exploreDeepLink: '/explore?mode=discover&tab=protocols&item=belinda_beck_liftmor_bone_density_protocol&type=protocol',
+    name: 'LIFTMOR Osteogenic Loading & Trabecular Bone Protocol',
+    badgeText: '4-Step Skeletal Longevity Stack • Bridges Study #5',
+    stepsAndTimeBadge: '4 Steps • 2× Heavy + Daily Micro-Load',
+    creatorName: 'Dr. Belinda Beck',
+    creatorAffiliation: 'Griffith University & The Bone Clinic',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_bone_mechanostat.jpg',
+    hookStats: [
+      {
+        value: '+2.9%',
+        label: 'Lumbar Spine BMD',
+        sublabel: 'LIFTMOR RCT gained +2.9% lumbar spine density vs. -1.2% loss in controls (JBMR)',
+        accent: 'emerald'
+      },
+      {
+        value: '+1.5%',
+        label: 'Femoral Neck BMD',
+        sublabel: 'High-load axial compound lifts and drops thickened cortical hip architecture',
+        accent: 'cyan'
+      },
+      {
+        value: '-40%',
+        label: 'Calcium Wasting',
+        sublabel: 'Whole-bone MCHA + 6 mg boron cut urinary calcium loss and preserved trabeculae',
+        accent: 'purple'
+      }
+    ],
+    keyBenefits: [
+      'Crosses the >1,500 microstrain mechanical threshold needed to suppress sclerostin and activate osteoblast bone building',
+      'Directly reinforces the osteocyte mechanosensing pathway spotlighted in Study #5 (Advanced Science)',
+      'Delivers +2.9% lumbar spine and +1.5% femoral neck bone mineral density gains in randomized human clinical trials',
+      'Pairs twice-weekly heavy axial resistance with daily 3-minute impact hops and whole-bone mineral matrix support'
+    ],
+    oneLinePromise:
+      'Combine twice-weekly 5×5 heavy axial compound lifts with daily 3-minute impact hops, whole-bone MCHA plus boron, and gentle osteogenic vibration to reverse bone loss and protect osteocyte youthfulness.',
+    whyIncluded:
+      'Study #5 (Advanced Science, November 26, 2026) proved that when bones lack mechanical loading, osteocytes lose MACF1, suffer telomere erosion, and trigger disuse osteoporosis. Prof. Belinda Beck\'s randomized LIFTMOR clinical trial protocol provides the exact human mechanical loading stimulus (>80% 1RM axial compression plus rapid impact strain) that keeps osteocytes mechanosensitive and builds real bone mineral density.',
+    pubmedLinks: [
+      {
+        label: 'Watson & Beck, J Bone Miner Res (PMID: 28975661)',
+        pmid: '28975661',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28975661/'
+      },
+      {
+        label: 'Tucker et al., Am J Health Promot (PMID: 24497475)',
+        pmid: '24497475',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/24497475/'
+      },
+      {
+        label: 'Nielsen et al., FASEB J (PMID: 3678698)',
+        pmid: '3678698',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/3678698/'
+      }
+    ],
+    levlScoreOptimal: '+5.8 LEVL',
+    levlScoreBeginner: '+3.6 LEVL',
+    curveKey: 'bone_mechanostat_liftmor',
+    curveSpec: {
+      id: 'newsletter_protocol_bone_liftmor',
+      tabLabel: '🦴 8-Month DEXA Bone Curve',
+      title: 'LIFTMOR High-Load Mechanostat vs. Low-Load Control Bone Density Trajectory',
+      subtitle: '5×5 @ 80–85% 1RM + Impact Hops + MCHA/Boron Over 8 Months (JBMR RCT)',
+      yAxisLabel: 'Lumbar Spine BMD (%)',
+      yAxisTicks: ['+3.0% Gain', '0% Baseline', '-1.5% Loss'],
+      xAxisLabels: ['Baseline', 'Month 2', 'Month 4', 'Month 6', 'Month 8 (DEXA)', 'Year 1+'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 145, label: '>1,500 MICROSTRAIN LOAD', tint: 'amber' },
+        { x: 197, width: 170, label: 'SCLEROSTIN SUPPRESSION', tint: 'cyan' },
+        { x: 367, width: 158, label: '+2.9% SPINE BMD GAIN', tint: 'emerald' }
+      ],
+      solidCurve: {
+        label: 'LIFTMOR Heavy Axial Loading + Impact Hops (+2.9% Spine BMD, +1.5% Hip BMD)',
+        path: 'M 52,112 C 125,104 205,84 295,62 C 385,44 455,32 525,26',
+        areaPath:
+          'M 52,112 C 125,104 205,84 295,62 C 385,44 455,32 525,26 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 295,62 C 385,44 455,32 525,26'
+      },
+      secondaryCurve: {
+        label: 'Low-Load Stretching / Home Exercise Control (-1.2% Spine BMD Loss)',
+        path: 'M 52,112 C 145,118 255,128 365,138 C 445,146 485,152 525,156',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 135,
+          y: 102,
+          curve: 'solid',
+          badge: '🏋️ Weeks 1 to 6: Technique Lock',
+          valueTag: 'Progressive 5×5 Load',
+          mechanismDetail:
+            'Builds movement mastery on deadlifts, squats, and overhead presses before scaling to 80%–85% 1RM.'
+        },
+        {
+          x: 295,
+          y: 62,
+          curve: 'solid',
+          badge: '🧬 Months 3 to 5: Osteocyte Signal',
+          valueTag: 'Piezo1 + Wnt/β-Catenin',
+          mechanismDetail:
+            'Axial strain >1,500 microstrain opens osteocyte Piezo1 channels, suppresses sclerostin, and drives beta-catenin bone formation.'
+        },
+        {
+          x: 475,
+          y: 30,
+          curve: 'solid',
+          badge: '📈 Month 8: Clinical DEXA Win',
+          valueTag: '+2.9% Spine / +1.5% Hip',
+          mechanismDetail:
+            'In the LIFTMOR RCT, postmenopausal women with low bone mass gained +2.9% lumbar spine BMD and +1.5% femoral neck BMD with zero fractures.'
+        }
+      ],
+      citation: {
+        study: 'Watson, Beck et al., J Bone Miner Res (2018)',
+        pmid: '28975661',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28975661/',
+        keyMetric: '+2.9% Lumbar Spine BMD & +1.5% Femoral Neck BMD With Zero Fracture Events'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Neuromuscular & Form Base',
+        window: 'Weeks 1 to 4',
+        detail:
+          'Master hip-hinge, squat, and overhead press alignment at light loads alongside 25 to 50 gentle vertical hops.'
+      },
+      {
+        phase: 'Phase 2: Osteogenic Microstrain Threshold',
+        window: 'Months 2 to 4',
+        detail:
+          'Reach 80% to 85% 1RM for 5×5 working sets twice weekly, suppressing sclerostin and boosting bone formation markers.'
+      },
+      {
+        phase: 'Phase 3: Trabecular & Cortical Accretion',
+        window: 'Months 6 to 8+',
+        detail:
+          'Measurable gains appear on follow-up DEXA scans across lumbar spine (+2.9%) and femoral neck (+1.5%).'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Bone Density', score: 98, effectStat: '+2.9% Spine BMD & +1.5% Hip BMD', color: '#10b981' },
+      { vectorName: 'Testosterone', score: 85, effectStat: '+15%–20% Acute Anabolic Pulse', color: '#06b6d4' },
+      { vectorName: 'Metabolic Health', score: 82, effectStat: 'GLUT4 Glycogen & Insulin Sensitivity', color: '#38bdf8' },
+      { vectorName: 'Cellular Longevity', score: 72, effectStat: 'Protects Osteocyte & Satellite Pools', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Heavy Axial Compound Loading (LIFTMOR 5×5)',
+        timingAndFrequency: 'Morning or Midday (≥60m Post-Wake) • 2×/Week (≥72h Rest)',
+        optimalDoseBadge: '5×5 @ 80%–85% 1RM (40–45 min)',
+        beginnerDoseBadge: '3×5 Trap-Bar & Goblet Squat @ 65%–70%',
+        optimalInstruction:
+          'Wait at least 60 minutes after waking so spinal discs re-equilibrate, warm up progressively, and perform 5 sets of 5 reps at 80% to 85% of your 1-rep max on deadlifts, squats, and overhead presses twice weekly with 2 to 3 minutes rest.',
+        beginnerInstruction:
+          'Spend 4 weeks mastering trap-bar deadlifts, goblet squats, and dumbbell overhead presses at moderate weight (65% to 70% effort) before scaling load.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Stiff-Legged Multi-Directional Impact Hops',
+        timingAndFrequency: 'Morning Upon Waking or Pre-Session • Daily',
+        optimalDoseBadge: '50 Vertical Hops/Day (2×25, 30s Rest)',
+        beginnerDoseBadge: '20 Gentle Heel Drops/Day',
+        optimalInstruction:
+          'On a solid floor, perform 2 sets of 25 low-height vertical hops (2 to 3 inches high), landing firmly through the heels with soft-locked knees to send osteogenic shear pulses up the tibia and femoral neck.',
+        beginnerInstruction:
+          'Start with 2 sets of 10 low-impact heel drops from tip-toes onto a thin mat until your ankles and Achilles tendons adapt.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Whole-Bone MCHA Calcium + Boron Fructoborate',
+        timingAndFrequency: 'With Dinner • Daily',
+        optimalDoseBadge: '1,000 mg Ca (MCHA) + 6 mg Boron',
+        beginnerDoseBadge: '500 mg Ca (MCHA) + 3 mg Boron',
+        optimalInstruction:
+          'Take 1,000 mg elemental calcium from whole-bone microcrystalline hydroxyapatite (MCHA, providing a natural 2:1 calcium-to-phosphorus collagen matrix) alongside 6 mg boron fructoborate with your evening meal.',
+        beginnerInstruction:
+          'Start with 500 mg MCHA calcium plus 3 mg boron with dinner while verifying dietary calcium and vitamin D3/K2 status.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Low-Intensity Osteogenic Vibration (LIOV)',
+        timingAndFrequency: 'Morning or Midday Standing Break • Daily',
+        optimalDoseBadge: '10–15 min @ 0.3g / 30–34 Hz',
+        beginnerDoseBadge: '10 min Standing Micro-Bend Break',
+        optimalInstruction:
+          'Stand with slightly unlocked knees for 10 to 15 minutes on a calibrated 0.3g, 30 to 34 Hz low-intensity vibration plate to bias bone marrow stem cells toward osteoblast bone formation.',
+        beginnerInstruction:
+          'If a calibrated 0.3g plate is unavailable, pair your daily 50 impact hops with brisk stair climbing or weighted walking breaks.'
+      }
+    ],
+    beginnerScalingNote:
+      'Never jump straight to 85% 1RM barbells without coaching; spend 4 weeks building hinge and brace mechanics with a trap bar or goblet squat, and progress loads by 2.5% to 5% only when every rep stays crisp.',
+    cautions:
+      'Individuals with unstable vertebral fractures, acute disc herniation with nerve compression, severe untreated osteoporosis, or hypercalcemia should obtain physician and physiotherapist clearance before axial loading or impact hops.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  // ===========================================================================
+  // MODALITY OF THE WEEK: Zone 2 Steady-State Aerobic Base
+  // ===========================================================================
+  modalityOfTheWeek: {
+    kind: 'modality',
+    id: 'zone_2_cardio',
+    discoverFamilyKey: 'zone_2_cardio',
+    exploreDeepLink: '/explore?mode=discover&tab=modalities&item=zone_2_cardio&type=modality',
+    name: 'Zone 2 Steady-State Cardio (<2.0 mmol/L Lactate)',
+    badgeText: '3–4 Hrs/Week Aerobic Base • Bridges Study #1',
+    stepsAndTimeBadge: '4 Steps • 45–60 min × 3–4/Wk',
+    creatorName: 'Dr. Iñigo San-Millán & Dr. Peter Attia',
+    creatorAffiliation: 'University of Colorado School of Medicine',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_zone_2_cardio.jpg',
+    hookStats: [
+      {
+        value: '+40%',
+        label: 'Mito Density',
+        sublabel: 'Expands slow-twitch Type I fiber mitochondrial reticulum and cristae area',
+        accent: 'emerald'
+      },
+      {
+        value: '<2.0',
+        label: 'Lactate Ceiling',
+        sublabel: 'Keeps blood lactate at 1.7–1.9 mmol/L so muscle avoids acidifying EPDR1 stress',
+        accent: 'cyan'
+      },
+      {
+        value: '-24%',
+        label: 'HOMA-IR Drop',
+        sublabel: 'Improves MCT1 lactate clearance, fat oxidation (FATmax), and insulin sensitivity',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Captures the protective bottom of Study #1\'s J-shaped exercise curve without triggering glycolytic muscle acidification',
+      'Expands Type I slow-twitch mitochondrial density by up to 40 percent and boosts capillary perfusion',
+      'Upregulates MCT1 transporters to clear blood lactate rapidly and lower fasting insulin resistance (HOMA-IR)',
+      'Sustainable 3 to 4 times weekly with minimal systemic cortisol or joint recovery debt'
+    ],
+    oneLinePromise:
+      'Train 45 to 60 minutes just below the 2.0 mmol/L blood lactate ceiling using the nasal or talk-test guardrail to maximize mitochondrial biogenesis without triggering overtraining acidification.',
+    whyIncluded:
+      'Study #1 (Cell Metabolism, December 2, 2026) analyzed ~456,000 UK Biobank participants to show that moderate exercise delays multi-organ aging whereas excessive muscle acidification triggers YBX1 phase separation and EPDR1-LRP1 senescence. Dr. Iñigo San-Millán\'s Zone 2 protocol keeps you locked in the 1.7 to 1.9 mmol/L aerobic sweet spot where mitochondrial density surges and muscle pH stays cleanly buffered.',
+    pubmedLinks: [
+      {
+        label: 'San-Millán & Brooks, Sports Med (PMID: 28623613)',
+        pmid: '28623613',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/'
+      },
+      {
+        label: 'San-Millán & Brooks, J Sport Health Sci (PMID: 28708630)',
+        pmid: '28708630',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28708630/'
+      }
+    ],
+    levlScoreOptimal: '+5.5 LEVL',
+    levlScoreBeginner: '+3.8 LEVL',
+    curveKey: 'zone_2_lactate_crossover',
+    curveSpec: {
+      id: 'newsletter_modality_zone2_lactate',
+      tabLabel: '⚡ Lactate & FATmax Curve',
+      title: 'Zone 2 Lactate Crossover: Peak Fat Oxidation vs. Acidifying Glycolytic Spillover',
+      subtitle: 'Staying at 1.7–1.9 mmol/L Lactate Maximizes Mitochondria Without EPDR1 Acidification',
+      yAxisLabel: 'Mitochondrial Fat Ox',
+      yAxisTicks: ['Peak FATmax', 'Moderate Output', 'Glycolytic Spike'],
+      xAxisLabels: ['Zone 1 (<1.2)', 'Zone 2 Entry', '1.7–1.9 mmol/L', '2.0 Crossover', 'Zone 3 (>2.5)', 'All-Out Acidosis'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 135, label: 'ZONE 1 WARMUP', tint: 'cyan' },
+        { x: 187, width: 175, label: 'ZONE 2 SWEET SPOT (<2.0)', tint: 'emerald' },
+        { x: 362, width: 163, label: 'LACTATE & ACIDOSIS SPILL', tint: 'amber' }
+      ],
+      solidCurve: {
+        label: 'Mitochondrial Fat Oxidation & Type I Biogenesis (Peaks at 1.7–1.9 mmol/L)',
+        path: 'M 52,132 C 115,105 185,48 275,32 C 345,30 405,78 465,126 L 525,156',
+        areaPath:
+          'M 52,132 C 115,105 185,48 275,32 C 345,30 405,78 465,126 L 525,156 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 185,48 C 235,36 295,30 345,36'
+      },
+      secondaryCurve: {
+        label: 'Blood Lactate & Muscle Acidification Trajectory (Rises Past 2.0 mmol/L)',
+        path: 'M 52,158 C 145,154 245,148 335,134 C 415,102 475,52 525,24',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 275,
+          y: 32,
+          curve: 'solid',
+          badge: '🔥 Peak FATmax Zone',
+          valueTag: '1.7–1.9 mmol/L',
+          mechanismDetail:
+            'Recruits oxidative Type I slow-twitch fibers at maximal fat oxidation (0.5–0.8 g/min) while driving +40% mitochondrial cristae density.'
+        },
+        {
+          x: 350,
+          y: 128,
+          curve: 'secondary',
+          badge: '🚧 2.0 mmol/L Ceiling',
+          valueTag: 'Talk-Test Guardrail',
+          mechanismDetail:
+            'Crossing 2.0 mmol/L lactate activates adipocyte GPR81 to blunt lipolysis and begins shifting toward glycolytic acidification.'
+        },
+        {
+          x: 495,
+          y: 42,
+          curve: 'secondary',
+          badge: '⚠️ Excess Glycolysis',
+          valueTag: 'Acidification Zone',
+          mechanismDetail:
+            'Chronic excessive training above recovery capacity elevates muscle acidification and EPDR1 signaling unless properly polarized and buffered.'
+        }
+      ],
+      citation: {
+        study: 'San-Millán & Brooks, Sports Med (2018)',
+        pmid: '28623613',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/',
+        keyMetric: '1.7–1.9 mmol/L Zone 2 Maximizes Mitochondrial Density (+40%) & Lactate Clearance'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Glycemic & Autonomic Calm',
+        window: 'Weeks 1 to 2',
+        detail:
+          'Insulin sensitivity improves by roughly 18 percent as contracting Type I fibers clear post-meal glucose.'
+      },
+      {
+        phase: 'Phase 2: MCT1 Lactate Clearance Gain',
+        window: 'Weeks 4 to 6',
+        detail:
+          'Muscle MCT1 transporters upregulate by roughly 30 to 35 percent, raising sustainable Zone 2 power at the same heart rate.'
+      },
+      {
+        phase: 'Phase 3: Mitochondrial Reticulum Expansion',
+        window: 'Weeks 8 to 12+',
+        detail:
+          'Slow-twitch mitochondrial density climbs up to 40 percent while resting heart rate drops 4 to 8 beats per minute.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Metabolic Health', score: 96, effectStat: '+40% Mito Density & -24% HOMA-IR', color: '#10b981' },
+      { vectorName: 'Heart Health', score: 94, effectStat: '-4 to -8 BPM Resting HR & Capillary Growth', color: '#06b6d4' },
+      { vectorName: 'Cellular Longevity', score: 90, effectStat: 'PGC-1α & Mitofusin-2 Remodeling', color: '#38bdf8' },
+      { vectorName: 'Brain Longevity', score: 80, effectStat: 'Cerebrovascular Perfusion & BDNF Tone', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Lock Intensity Below the 2.0 mmol/L Ceiling',
+        timingAndFrequency: 'Morning or Afternoon • 3–4×/Week',
+        optimalDoseBadge: '65%–75% HRmax (1.7–1.9 mmol/L)',
+        beginnerDoseBadge: 'Conversational Talk-Test Pace',
+        optimalInstruction:
+          'Choose a steady-state modality (cycling ergometer, incline treadmill walk, rowing, or smooth running) and hold output right at the upper limit where you can still speak full 8-to-12-word sentences comfortably (typically 65% to 75% of max heart rate or 1.7 to 1.9 mmol/L blood lactate).',
+        beginnerInstruction:
+          'Use strict nasal breathing or the talk test: if you can only speak 3 or 4 words at a time, slow down immediately until full sentences feel sustainable.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Sustain 45 to 60 Continuous Minutes',
+        timingAndFrequency: 'Continuous Steady Output • Per Session',
+        optimalDoseBadge: '45–60 min Continuous (3–4 Hrs/Wk)',
+        beginnerDoseBadge: '25–30 min Continuous Ramp',
+        optimalInstruction:
+          'Stay continuously in Zone 2 for 45 to 60 minutes per session (totaling 180 to 240 minutes weekly) because the first 20 minutes still burn substantial glycogen before minutes 25 to 60 maximize CPT1 fatty-acid oxidation.',
+        beginnerInstruction:
+          'Start with 25 to 30 minutes three times per week and add 5 minutes per session each week until reaching 45 minutes smoothly.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Guard Against Zone 3 ("Gray Zone") Drift',
+        timingAndFrequency: 'Minutes 25–60 • Cardiac Drift Check',
+        optimalDoseBadge: 'Adjust Power Down 3%–5% Late',
+        beginnerDoseBadge: 'Drop Pace If Breathing Mouth-Only',
+        optimalInstruction:
+          'As core temperature rises after minute 25, reduce wattage or treadmill grade slightly so heart rate does not creep past your Zone 2 ceiling into acidifying Zone 3 glycolysis.',
+        beginnerInstruction:
+          'Check your heart rate every 10 minutes and back off slightly on hills or late in the session if breathing turns ragged.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Polarize With 80/20 Recovery Spacing',
+        timingAndFrequency: 'Weekly Training Balance • Ongoing',
+        optimalDoseBadge: '80% Zone 2 / ≤20% High Intensity',
+        beginnerDoseBadge: 'Pure Zone 2 Base for 6 Weeks',
+        optimalInstruction:
+          'Keep roughly 80 percent of weekly endurance minutes in low-acidification Zone 2 and cap intense intervals at one focused weekly session, preserving recovery sleep and avoiding chronic EPDR1 elevation.',
+        beginnerInstruction:
+          'Focus exclusively on 3 weekly Zone 2 sessions for your first 6 weeks before adding any high-intensity interval work.'
+      }
+    ],
+    beginnerScalingNote:
+      'Begin with 3 sessions of 25 to 30 minutes per week on a stationary bike or brisk 5% to 8% incline treadmill walk using strict nasal breathing, adding 5 minutes each week toward the 45-to-60-minute sweet spot.',
+    cautions:
+      'Individuals with unstable angina, uncontrolled arrhythmias, or recent cardiac events should obtain physician clearance and target heart-rate zones before beginning structured endurance training.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  closingParagraph:
+    'From population data across roughly 456,000 adults showing how excessive exercise acidifies muscle and triggers EPDR1-driven multi-organ senescence, and engineered TALhesin raising aged egg chromosome cohesion from 46.7 percent back to 74.1 percent, to RABIT inferring plasma proteomes across 1.48 million medical records, three distinct geroprotectors converging in 18 aged dogs, and bone-targeted AAV gene therapy protecting osteocyte telomeres, longevity science is converging on calibrated precision. By pairing twice-weekly LIFTMOR heavy axial bone loading with steady Zone 2 aerobic sessions below the lactate acidification ceiling, you can build structural resilience and mitochondrial capacity today while clinical rejuvenation therapies race closer.',
+  aboutLevlParagraph:
+    'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
+}
+
 export const OUTPACE_AGING_ISSUES: OutpaceAgingIssue[] = [
+  OUTPACE_AGING_ISSUE_04,
   OUTPACE_AGING_ISSUE_03,
   OUTPACE_AGING_ISSUE_02,
   OUTPACE_AGING_ISSUE_01
@@ -4181,6 +5499,15 @@ export function getOutpaceAgingIssueBySlug(rawSlug?: string | null): OutpaceAgin
  */
 export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
   const canonicalIssueUrl = `https://levlhealth.com/newsletter/${issue.shortSlug}`
+  const levSnap = issue.levSnapshot || {
+    optimalDate: 'October 2036',
+    optimalShiftText: '26 days closer this week',
+    activeDate: 'February 2042',
+    activeShiftText: '16 days closer this week',
+    poaOptimal: '0.67',
+    poaActive: '0.84',
+    poaShiftText: '-0.0035 yr/yr this week'
+  }
   const htmlParts: string[] = []
   const textParts: string[] = []
 
@@ -4194,18 +5521,18 @@ export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
       <tr>
         <td width="33%" valign="top" style="padding: 12px 14px; border: 1px solid #10b981; border-radius: 12px; background-color: #0b1322; color: #f8fafc;">
           <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #34d399;">Estimated LEV Date • Optimal (Top 1%)</div>
-          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">October 2036</div>
-          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #6ee7b7;">26 days closer this week</div>
+          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">${levSnap.optimalDate}</div>
+          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #6ee7b7;">${levSnap.optimalShiftText}</div>
         </td>
         <td width="33%" valign="top" style="padding: 12px 14px; border: 1px solid #06b6d4; border-radius: 12px; background-color: #0b1322; color: #f8fafc;">
           <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #22d3ee;">Estimated LEV Date • Active (Top 20%)</div>
-          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">February 2042</div>
-          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #67e8f9;">16 days closer this week</div>
+          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">${levSnap.activeDate}</div>
+          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #67e8f9;">${levSnap.activeShiftText}</div>
         </td>
         <td width="33%" valign="top" style="padding: 12px 14px; border: 1px solid #a855f7; border-radius: 12px; background-color: #0b1322; color: #f8fafc;">
           <div style="font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: #c084fc;">Current Pace of Aging (bio-yrs/yr)</div>
-          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">0.67 <span style="font-size: 12px; font-weight: 600; color: #94a3b8;">Optimal vs 0.84 Active</span></div>
-          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #d8b4fe;">-0.0035 yr/yr this week</div>
+          <div style="font-size: 20px; font-weight: 900; margin-top: 6px; color: #ffffff;">${levSnap.poaOptimal} <span style="font-size: 12px; font-weight: 600; color: #94a3b8;">Optimal vs ${levSnap.poaActive} Active</span></div>
+          <div style="font-size: 11px; font-weight: 600; margin-top: 2px; color: #d8b4fe;">${levSnap.poaShiftText}</div>
         </td>
       </tr>
     </table>`
@@ -4219,7 +5546,7 @@ export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
   )
   textParts.push(`${issue.levStateOfPlayParagraph}\n`)
   textParts.push(
-    `• Estimated LEV Date • Optimal (Top 1%): October 2036 (26 days closer this week)\n• Estimated LEV Date • Active (Top 20%): February 2042 (16 days closer this week)\n• Current Pace of Aging: 0.67 Optimal vs 0.84 Active bio-yrs/yr (-0.0035 yr/yr this week)\n`
+    `• Estimated LEV Date • Optimal (Top 1%): ${levSnap.optimalDate} (${levSnap.optimalShiftText})\n• Estimated LEV Date • Active (Top 20%): ${levSnap.activeDate} (${levSnap.activeShiftText})\n• Current Pace of Aging: ${levSnap.poaOptimal} Optimal vs ${levSnap.poaActive} Active bio-yrs/yr (${levSnap.poaShiftText})\n`
   )
   textParts.push(`${issue.introSummaryParagraph}\n`)
   textParts.push(`------------------------------------------------------------\n`)
