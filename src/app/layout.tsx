@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Outfit } from "next/font/google";
+import { Outfit, Newsreader } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { FounderProvider } from "@/context/FounderContext";
@@ -7,6 +7,14 @@ import { FounderProvider } from "@/context/FounderContext";
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-editorial-serif",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -46,7 +54,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark">
       <body
-        className={`${outfit.variable} antialiased bg-brand-dark text-white`}
+        className={`${outfit.variable} ${newsreader.variable} antialiased bg-brand-dark text-white`}
       >
         <FounderProvider>
           {children}

@@ -358,32 +358,47 @@ function ProbabilityDistributionCurve({
     accentColor: string;
     isLightMode: boolean;
 }) {
+    const lightStroke = accentColor === '#06b6d4' ? '#475569' : '#059669';
+    const effectiveStroke = isLightMode ? lightStroke : accentColor;
+
     return (
         <div
             className={`mt-2.5 pt-2 border-t ${
-                isLightMode ? 'border-slate-200' : 'border-white/10'
+                isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
             }`}
         >
             <div className="flex flex-wrap items-center justify-between gap-1 text-[10px] font-mono mb-1">
-                <span className={isLightMode ? 'text-emerald-700' : 'text-emerald-300'}>
+                <span className={isLightMode ? 'text-[#047857]' : 'text-emerald-300'}>
                     P25: <strong>{p25Label}</strong>
                 </span>
-                <span className={`font-bold ${isLightMode ? 'text-slate-900' : 'text-white'}`}>
+                <span className={`font-bold ${isLightMode ? 'text-[#111827]' : 'text-white'}`}>
                     P50: {p50Label}
                 </span>
-                <span className={isLightMode ? 'text-amber-700' : 'text-amber-300'}>
+                <span className={isLightMode ? 'text-[#6B7280]' : 'text-amber-300'}>
                     P75: <strong>{p75Label}</strong>
                 </span>
             </div>
             <svg viewBox="0 0 240 58" className="w-full h-13 overflow-visible">
                 <defs>
                     <linearGradient id={`nl-iqr-${idSuffix}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={accentColor} stopOpacity="0.45" />
-                        <stop offset="100%" stopColor={accentColor} stopOpacity="0.06" />
+                        <stop
+                            offset="0%"
+                            stopColor={effectiveStroke}
+                            stopOpacity={isLightMode ? '0.22' : '0.45'}
+                        />
+                        <stop
+                            offset="100%"
+                            stopColor={effectiveStroke}
+                            stopOpacity={isLightMode ? '0.03' : '0.06'}
+                        />
                     </linearGradient>
                     <linearGradient id={`nl-tail-${idSuffix}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor={accentColor} stopOpacity="0.16" />
-                        <stop offset="100%" stopColor={accentColor} stopOpacity="0.01" />
+                        <stop
+                            offset="0%"
+                            stopColor={effectiveStroke}
+                            stopOpacity={isLightMode ? '0.08' : '0.16'}
+                        />
+                        <stop offset="100%" stopColor={effectiveStroke} stopOpacity="0.01" />
                     </linearGradient>
                 </defs>
 
@@ -393,7 +408,7 @@ function ProbabilityDistributionCurve({
                     y1="46"
                     x2="232"
                     y2="46"
-                    stroke={isLightMode ? 'rgba(15,23,42,0.2)' : 'rgba(255,255,255,0.18)'}
+                    stroke={isLightMode ? '#D8DCD6' : 'rgba(255,255,255,0.18)'}
                     strokeWidth="1"
                 />
 
@@ -413,7 +428,7 @@ function ProbabilityDistributionCurve({
                 <path
                     d="M 8,46 C 34,45 56,37 82,21 C 96,11 106,6 116,6 C 128,6 142,14 158,26 C 182,39 206,45 232,46"
                     fill="none"
-                    stroke={accentColor}
+                    stroke={effectiveStroke}
                     strokeWidth="1.8"
                 />
 
@@ -423,11 +438,18 @@ function ProbabilityDistributionCurve({
                     y1="20"
                     x2="84"
                     y2="46"
-                    stroke="#10b981"
+                    stroke={isLightMode ? '#059669' : '#10b981'}
                     strokeWidth="1.1"
                     strokeDasharray="2 2"
                 />
-                <circle cx="84" cy="20" r="2.3" fill="#10b981" />
+                <circle
+                    cx="84"
+                    cy="20"
+                    r={isLightMode ? '2.5' : '2.3'}
+                    fill={isLightMode ? '#FFFFFF' : '#10b981'}
+                    stroke={isLightMode ? '#059669' : 'none'}
+                    strokeWidth={isLightMode ? '1.5' : '0'}
+                />
 
                 {/* P50 Median Prominent Marker */}
                 <line
@@ -435,15 +457,15 @@ function ProbabilityDistributionCurve({
                     y1="6"
                     x2="116"
                     y2="46"
-                    stroke={isLightMode ? '#0f172a' : '#ffffff'}
-                    strokeWidth="1.8"
+                    stroke={isLightMode ? '#111827' : '#ffffff'}
+                    strokeWidth={isLightMode ? '1.4' : '1.8'}
                 />
                 <circle
                     cx="116"
                     cy="6"
-                    r="3.4"
-                    fill={isLightMode ? '#0f172a' : '#ffffff'}
-                    stroke={accentColor}
+                    r={isLightMode ? '3.6' : '3.4'}
+                    fill={isLightMode ? effectiveStroke : '#ffffff'}
+                    stroke={isLightMode ? '#FFFFFF' : accentColor}
                     strokeWidth="1.8"
                 />
 
@@ -453,11 +475,18 @@ function ProbabilityDistributionCurve({
                     y1="25"
                     x2="156"
                     y2="46"
-                    stroke="#f59e0b"
+                    stroke={isLightMode ? '#6B7280' : '#f59e0b'}
                     strokeWidth="1.1"
                     strokeDasharray="2 2"
                 />
-                <circle cx="156" cy="25" r="2.3" fill="#f59e0b" />
+                <circle
+                    cx="156"
+                    cy="25"
+                    r={isLightMode ? '2.5' : '2.3'}
+                    fill={isLightMode ? '#FFFFFF' : '#f59e0b'}
+                    stroke={isLightMode ? '#6B7280' : 'none'}
+                    strokeWidth={isLightMode ? '1.5' : '0'}
+                />
 
                 {/* Labels below axis */}
                 <text
@@ -474,7 +503,7 @@ function ProbabilityDistributionCurve({
                     x="116"
                     y="55"
                     textAnchor="middle"
-                    fill={isLightMode ? '#0f172a' : '#ffffff'}
+                    fill={isLightMode ? '#111827' : '#ffffff'}
                     fontSize="8"
                     fontWeight="bold"
                     className="font-mono"
@@ -485,7 +514,7 @@ function ProbabilityDistributionCurve({
                     x="156"
                     y="55"
                     textAnchor="middle"
-                    fill={isLightMode ? '#b45309' : '#fcd34d'}
+                    fill={isLightMode ? '#6B7280' : '#fcd34d'}
                     fontSize="7.5"
                     className="font-mono"
                 >
@@ -495,7 +524,7 @@ function ProbabilityDistributionCurve({
             {tailRangeLabel && (
                 <div
                     className={`text-[10px] font-mono text-center mt-0.5 ${
-                        isLightMode ? 'text-slate-500' : 'text-slate-400'
+                        isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                     }`}
                 >
                     {tailRangeLabel}
@@ -722,10 +751,10 @@ export default function FutureGraphLevPulseWidget({
             className={
                 embeddedInIntro
                     ? 'space-y-2'
-                    : `rounded-2xl border p-4 shadow-lg transition-colors space-y-2.5 ${
+                    : `rounded-2xl border p-4 transition-colors space-y-2.5 ${
                           isLightMode
-                              ? 'border-emerald-200 bg-white text-slate-900'
-                              : 'border-emerald-500/25 bg-[#0B1220] text-slate-100'
+                              ? 'border-[#E5E7E3] bg-white text-[#111827] shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+                              : 'border-emerald-500/25 bg-[#0B1220] text-slate-100 shadow-lg'
                       }`
             }
         >
@@ -738,23 +767,23 @@ export default function FutureGraphLevPulseWidget({
                         !hideExpandControls ? 'cursor-pointer' : ''
                     } ${
                         isLightMode
-                            ? 'border-emerald-200 bg-white hover:border-emerald-300 shadow-2xs'
+                            ? 'border-[#E5E7E3] bg-white hover:border-[#059669]/40 shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                             : 'border-emerald-500/30 bg-slate-950/75 hover:border-emerald-400/50'
                     }`}
                 >
                     <div className="flex items-center justify-between gap-1.5">
                         <span
-                            className={`text-[10px] font-extrabold uppercase tracking-wider ${
-                                isLightMode ? 'text-emerald-700' : 'text-emerald-400'
+                            className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                isLightMode ? 'text-[#047857]' : 'font-extrabold text-emerald-400'
                             }`}
                         >
-                            Estimated LEV Date • Optimal
+                            Estimated LEV Date · Optimal
                         </span>
                         <span
-                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border shrink-0 ${
+                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold border shrink-0 ${
                                 isLightMode
-                                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                                    ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20'
+                                    : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30 font-bold'
                             }`}
                         >
                             Top 1%
@@ -763,15 +792,17 @@ export default function FutureGraphLevPulseWidget({
 
                     <div className="mt-1.5 space-y-0.5">
                         <div
-                            className={`text-xl sm:text-2xl font-black tracking-tight leading-tight ${
-                                isLightMode ? 'text-slate-900' : 'text-white'
+                            className={`text-xl sm:text-2xl leading-tight ${
+                                isLightMode
+                                    ? 'font-serif font-medium tracking-[-0.02em] text-[#111827]'
+                                    : 'font-black tracking-tight text-white'
                             }`}
                         >
                             {data.aggregate99thFormatted}
                         </div>
                         <div
-                            className={`text-[11px] font-mono font-semibold ${
-                                isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                            className={`text-[11px] font-mono font-medium ${
+                                isLightMode ? 'text-[#047857]' : 'font-semibold text-emerald-300'
                             }`}
                         >
                             {days99Shift <= 0
@@ -788,23 +819,23 @@ export default function FutureGraphLevPulseWidget({
                         !hideExpandControls ? 'cursor-pointer' : ''
                     } ${
                         isLightMode
-                            ? 'border-cyan-200 bg-white hover:border-cyan-300 shadow-2xs'
+                            ? 'border-[#E5E7E3] bg-white hover:border-[#D8DCD6] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                             : 'border-cyan-500/30 bg-slate-950/75 hover:border-cyan-400/50'
                     }`}
                 >
                     <div className="flex items-center justify-between gap-1.5">
                         <span
-                            className={`text-[10px] font-extrabold uppercase tracking-wider ${
-                                isLightMode ? 'text-cyan-700' : 'text-cyan-400'
+                            className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                isLightMode ? 'text-[#6B7280]' : 'font-extrabold text-cyan-400'
                             }`}
                         >
-                            Estimated LEV Date • Active
+                            Estimated LEV Date · Active
                         </span>
                         <span
-                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border shrink-0 ${
+                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold border shrink-0 ${
                                 isLightMode
-                                    ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
-                                    : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30'
+                                    ? 'bg-[#F8F9F7] text-[#4B5563] border-[#E5E7E3]'
+                                    : 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30 font-bold'
                             }`}
                         >
                             Top 20%
@@ -813,15 +844,17 @@ export default function FutureGraphLevPulseWidget({
 
                     <div className="mt-1.5 space-y-0.5">
                         <div
-                            className={`text-xl sm:text-2xl font-black tracking-tight leading-tight ${
-                                isLightMode ? 'text-slate-900' : 'text-white'
+                            className={`text-xl sm:text-2xl leading-tight ${
+                                isLightMode
+                                    ? 'font-serif font-medium tracking-[-0.02em] text-[#111827]'
+                                    : 'font-black tracking-tight text-white'
                             }`}
                         >
                             {data.aggregate80thFormatted}
                         </div>
                         <div
-                            className={`text-[11px] font-mono font-semibold ${
-                                isLightMode ? 'text-cyan-700' : 'text-cyan-300'
+                            className={`text-[11px] font-mono font-medium ${
+                                isLightMode ? 'text-[#4B5563]' : 'font-semibold text-cyan-300'
                             }`}
                         >
                             {days80Shift <= 0
@@ -838,23 +871,23 @@ export default function FutureGraphLevPulseWidget({
                         !hideExpandControls ? 'cursor-pointer' : ''
                     } ${
                         isLightMode
-                            ? 'border-purple-200 bg-white hover:border-purple-300 shadow-2xs'
+                            ? 'border-[#E5E7E3] bg-white hover:border-[#D8DCD6] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                             : 'border-purple-500/30 bg-slate-950/75 hover:border-purple-400/50'
                     }`}
                 >
                     <div className="flex items-center justify-between gap-1.5">
                         <span
-                            className={`text-[10px] font-extrabold uppercase tracking-wider ${
-                                isLightMode ? 'text-purple-700' : 'text-purple-300'
+                            className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                isLightMode ? 'text-[#6B7280]' : 'font-extrabold text-purple-300'
                             }`}
                         >
                             Current Pace of Aging
                         </span>
                         <span
-                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold border shrink-0 ${
+                            className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-semibold border shrink-0 ${
                                 isLightMode
-                                    ? 'bg-purple-50 text-purple-800 border-purple-200'
-                                    : 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+                                    ? 'bg-[#F8F9F7] text-[#4B5563] border-[#E5E7E3]'
+                                    : 'bg-purple-500/15 text-purple-300 border-purple-500/30 font-bold'
                             }`}
                         >
                             bio-yrs / yr
@@ -864,27 +897,29 @@ export default function FutureGraphLevPulseWidget({
                     <div className="mt-1.5 space-y-0.5">
                         <div className="flex items-baseline gap-2">
                             <span
-                                className={`text-xl sm:text-2xl font-black tracking-tight font-mono leading-tight ${
-                                    isLightMode ? 'text-slate-900' : 'text-white'
+                                className={`text-xl sm:text-2xl leading-tight ${
+                                    isLightMode
+                                        ? 'font-serif font-medium tracking-[-0.02em] text-[#111827] tabular-nums'
+                                        : 'font-black tracking-tight font-mono text-white'
                                 }`}
                             >
                                 {data.cohorts.p99.intrinsicPaceOfAging.toFixed(2)}
                             </span>
                             <span
                                 className={`text-xs font-mono ${
-                                    isLightMode ? 'text-slate-600' : 'text-slate-400'
+                                    isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                                 }`}
                             >
                                 Optimal vs{' '}
-                                <strong className={isLightMode ? 'text-cyan-700' : 'text-cyan-300'}>
+                                <strong className={isLightMode ? 'text-[#111827]' : 'text-cyan-300'}>
                                     {data.cohorts.p80.intrinsicPaceOfAging.toFixed(2)}
                                 </strong>{' '}
                                 Active
                             </span>
                         </div>
                         <div
-                            className={`text-[11px] font-mono font-semibold ${
-                                isLightMode ? 'text-purple-700' : 'text-purple-300'
+                            className={`text-[11px] font-mono font-medium ${
+                                isLightMode ? 'text-[#047857]' : 'font-semibold text-purple-300'
                             }`}
                         >
                             {poa99Shift} yr/yr this week
@@ -900,14 +935,14 @@ export default function FutureGraphLevPulseWidget({
                         <button
                             type="button"
                             onClick={() => setShowPulseDigest((v) => !v)}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all cursor-pointer ${
                                 showPulseDigest
                                     ? isLightMode
-                                        ? 'bg-emerald-600 text-white border-emerald-700'
-                                        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
+                                        ? 'bg-[#059669] text-white border-[#059669]'
+                                        : 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40 font-semibold'
                                     : isLightMode
-                                      ? 'bg-white hover:bg-slate-100 text-slate-700 border-slate-300'
-                                      : 'bg-slate-900/90 hover:bg-slate-800 text-slate-300 border-white/10'
+                                      ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] border-[#D8DCD6]'
+                                      : 'bg-slate-900/90 hover:bg-slate-800 text-slate-300 border-white/10 font-semibold'
                             }`}
                         >
                             <Sparkles
@@ -915,7 +950,7 @@ export default function FutureGraphLevPulseWidget({
                                     showPulseDigest && isLightMode
                                         ? 'text-white'
                                         : isLightMode
-                                          ? 'text-emerald-600'
+                                          ? 'text-[#059669]'
                                           : 'text-emerald-400'
                                 }`}
                             />
@@ -934,20 +969,28 @@ export default function FutureGraphLevPulseWidget({
                         <button
                             type="button"
                             onClick={() => setShowVelocityMatrix((v) => !v)}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold border transition-all cursor-pointer ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium border transition-all cursor-pointer ${
                                 showVelocityMatrix
                                     ? isLightMode
-                                        ? 'bg-purple-600 text-white border-purple-700'
-                                        : 'bg-purple-500/25 text-purple-200 border-purple-400/50'
+                                        ? 'bg-[#111827] text-white border-[#111827]'
+                                        : 'bg-purple-500/25 text-purple-200 border-purple-400/50 font-semibold'
                                     : isLightMode
-                                      ? 'bg-white hover:bg-slate-100 text-purple-800 border-purple-200'
-                                      : 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border-purple-500/30'
+                                      ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] border-[#D8DCD6]'
+                                      : 'bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 border-purple-500/30 font-semibold'
                             }`}
                         >
-                            <Gauge className="w-3 h-3" />
+                            <Gauge
+                                className={`w-3 h-3 ${
+                                    showVelocityMatrix && isLightMode
+                                        ? 'text-white'
+                                        : isLightMode
+                                          ? 'text-[#6B7280]'
+                                          : ''
+                                }`}
+                            />
                             <span>
                                 Science Velocity: {data.kpiVelocityEngine.weightedAvgVelocityPct.toFixed(1)}%/yr (
-                                {data.kpiVelocityEngine.normalizedAccelerationVector.toFixed(2)}v) •{' '}
+                                {data.kpiVelocityEngine.normalizedAccelerationVector.toFixed(2)}v) ·{' '}
                                 <span className="underline">
                                     {showVelocityMatrix ? 'Hide 14 KPIs' : 'View 14 KPIs'}
                                 </span>
@@ -964,10 +1007,10 @@ export default function FutureGraphLevPulseWidget({
                         href={FUTUREGRAPH_LEV_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-all ${
                             isLightMode
-                                ? 'bg-cyan-50/80 hover:bg-cyan-100 text-cyan-800 border-cyan-200'
-                                : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
+                                ? 'bg-white hover:bg-[#F8F9F7] text-[#047857] border-[#D8DCD6]'
+                                : 'bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 border-cyan-500/30 font-semibold'
                         }`}
                     >
                         <span>Live via FutureGraph · Full LEV Observatory</span>
@@ -985,7 +1028,7 @@ export default function FutureGraphLevPulseWidget({
                         rel="noopener noreferrer"
                         className={`inline-flex items-center gap-1 text-[11px] font-semibold transition-colors ${
                             isLightMode
-                                ? 'text-cyan-700 hover:text-cyan-900'
+                                ? 'text-[#047857] hover:text-[#065F46]'
                                 : 'text-cyan-300 hover:text-cyan-200'
                         }`}
                     >
@@ -1000,7 +1043,7 @@ export default function FutureGraphLevPulseWidget({
                 <div
                     className={`rounded-xl border p-3.5 space-y-3.5 ${
                         isLightMode
-                            ? 'bg-white border-slate-200 shadow-xs'
+                            ? 'bg-white border-[#E5E7E3] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                             : 'bg-slate-950/90 border-white/10'
                     }`}
                 >
@@ -1008,7 +1051,7 @@ export default function FutureGraphLevPulseWidget({
                     {issue?.levStateOfPlayExpandedNote && (
                         <p
                             className={`text-xs sm:text-sm leading-relaxed ${
-                                isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                             }`}
                         >
                             {issue.levStateOfPlayExpandedNote}
@@ -1021,22 +1064,22 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-xl border p-3 flex flex-col justify-between ${
                                 isLightMode
-                                    ? 'bg-emerald-50/40 border-emerald-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/80 border-emerald-500/30'
                             }`}
                         >
                             <div>
                                 <div className="flex items-center justify-between gap-1.5">
                                     <span
-                                        className={`text-[10px] font-bold uppercase tracking-wider ${
-                                            isLightMode ? 'text-emerald-800' : 'text-emerald-300'
+                                        className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                            isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-300'
                                         }`}
                                     >
                                         Optimal Protocol (Top 1%)
                                     </span>
                                     <span
-                                        className={`text-[10px] font-mono font-bold ${
-                                            isLightMode ? 'text-emerald-700' : 'text-emerald-400'
+                                        className={`text-[10px] font-mono font-semibold ${
+                                            isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-400'
                                         }`}
                                     >
                                         ~{data.cohorts.p99.yearsToLev.toFixed(1)} yrs away
@@ -1044,7 +1087,7 @@ export default function FutureGraphLevPulseWidget({
                                 </div>
                                 <p
                                     className={`text-xs mt-1 leading-relaxed ${
-                                        isLightMode ? 'text-slate-600' : 'text-slate-300'
+                                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                     }`}
                                 >
                                     For adults following a comprehensive biomarker-guided protocol &amp; early clinical therapeutics.
@@ -1066,22 +1109,22 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-xl border p-3 flex flex-col justify-between ${
                                 isLightMode
-                                    ? 'bg-cyan-50/40 border-cyan-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/80 border-cyan-500/30'
                             }`}
                         >
                             <div>
                                 <div className="flex items-center justify-between gap-1.5">
                                     <span
-                                        className={`text-[10px] font-bold uppercase tracking-wider ${
-                                            isLightMode ? 'text-cyan-800' : 'text-cyan-300'
+                                        className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                            isLightMode ? 'text-[#111827]' : 'font-bold text-cyan-300'
                                         }`}
                                     >
                                         Active Health (Top 20%)
                                     </span>
                                     <span
-                                        className={`text-[10px] font-mono font-bold ${
-                                            isLightMode ? 'text-cyan-700' : 'text-cyan-400'
+                                        className={`text-[10px] font-mono font-semibold ${
+                                            isLightMode ? 'text-[#4B5563]' : 'font-bold text-cyan-400'
                                         }`}
                                     >
                                         ~{data.cohorts.p80.yearsToLev.toFixed(1)} yrs away
@@ -1089,7 +1132,7 @@ export default function FutureGraphLevPulseWidget({
                                 </div>
                                 <p
                                     className={`text-xs mt-1 leading-relaxed ${
-                                        isLightMode ? 'text-slate-600' : 'text-slate-300'
+                                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                     }`}
                                 >
                                     For health-conscious adults practicing regular Zone 2/HIIT, circadian fasting &amp; core preventive care.
@@ -1111,15 +1154,15 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-xl border p-3 flex flex-col justify-between ${
                                 isLightMode
-                                    ? 'bg-purple-50/40 border-purple-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/80 border-purple-500/30'
                             }`}
                         >
                             <div>
                                 <div className="flex items-center justify-between gap-1.5">
                                     <span
-                                        className={`text-[10px] font-bold uppercase tracking-wider ${
-                                            isLightMode ? 'text-purple-800' : 'text-purple-300'
+                                        className={`text-[10px] font-semibold uppercase tracking-[0.08em] ${
+                                            isLightMode ? 'text-[#111827]' : 'font-bold text-purple-300'
                                         }`}
                                     >
                                         Pace of Aging Distribution
@@ -1127,7 +1170,7 @@ export default function FutureGraphLevPulseWidget({
                                     <div
                                         className={`inline-flex items-center rounded-md border p-0.5 font-mono text-[9px] ${
                                             isLightMode
-                                                ? 'bg-white border-slate-200'
+                                                ? 'bg-white border-[#E5E7E3]'
                                                 : 'bg-slate-950 border-white/10'
                                         }`}
                                     >
@@ -1136,9 +1179,11 @@ export default function FutureGraphLevPulseWidget({
                                             onClick={() => setPoaCohortToggle('p99')}
                                             className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
                                                 poaCohortToggle === 'p99'
-                                                    ? 'bg-purple-600 text-white font-bold'
+                                                    ? isLightMode
+                                                        ? 'bg-[#059669] text-white font-semibold'
+                                                        : 'bg-purple-600 text-white font-bold'
                                                     : isLightMode
-                                                      ? 'text-slate-600 hover:text-slate-900'
+                                                      ? 'text-[#6B7280] hover:text-[#111827]'
                                                       : 'text-slate-400 hover:text-white'
                                             }`}
                                         >
@@ -1149,9 +1194,11 @@ export default function FutureGraphLevPulseWidget({
                                             onClick={() => setPoaCohortToggle('p80')}
                                             className={`px-1.5 py-0.5 rounded cursor-pointer transition-colors ${
                                                 poaCohortToggle === 'p80'
-                                                    ? 'bg-cyan-600 text-white font-bold'
+                                                    ? isLightMode
+                                                        ? 'bg-[#111827] text-white font-semibold'
+                                                        : 'bg-cyan-600 text-white font-bold'
                                                     : isLightMode
-                                                      ? 'text-slate-600 hover:text-slate-900'
+                                                      ? 'text-[#6B7280] hover:text-[#111827]'
                                                       : 'text-slate-400 hover:text-white'
                                             }`}
                                         >
@@ -1161,10 +1208,10 @@ export default function FutureGraphLevPulseWidget({
                                 </div>
                                 <p
                                     className={`text-xs mt-1 leading-relaxed ${
-                                        isLightMode ? 'text-slate-600' : 'text-slate-300'
+                                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                     }`}
                                 >
-                                    Biological years aged per calendar year (1.00 = population avg •{' '}
+                                    Biological years aged per calendar year (1.00 = population avg ·{' '}
                                     {activePoaCohort.bioMonthsPerYear} bio-mo/yr).
                                 </p>
                             </div>
@@ -1176,8 +1223,8 @@ export default function FutureGraphLevPulseWidget({
                                 p75Label={activePoaP75}
                                 tailRangeLabel={
                                     poaCohortToggle === 'p99'
-                                        ? `Top 1% Optimal • ~${data.cohorts.p99.bioMonthsPerYear} bio-months aged/yr`
-                                        : `Top 20% Active • ~${data.cohorts.p80.bioMonthsPerYear} bio-months aged/yr`
+                                        ? `Top 1% Optimal · ~${data.cohorts.p99.bioMonthsPerYear} bio-months aged/yr`
+                                        : `Top 20% Active · ~${data.cohorts.p80.bioMonthsPerYear} bio-months aged/yr`
                                 }
                                 accentColor={poaCohortToggle === 'p99' ? '#a855f7' : '#06b6d4'}
                                 isLightMode={isLightMode}
@@ -1189,14 +1236,14 @@ export default function FutureGraphLevPulseWidget({
                     <div
                         className={`flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-lg border text-xs ${
                             isLightMode
-                                ? 'bg-slate-50 border-slate-200'
+                                ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                 : 'bg-slate-900/90 border-slate-800'
                         }`}
                     >
                         <div className="flex flex-wrap items-center gap-1.5">
                             <span
                                 className={`text-[11px] font-semibold ${
-                                    isLightMode ? 'text-slate-600' : 'text-slate-400'
+                                    isLightMode ? 'text-[#4B5563]' : 'text-slate-400'
                                 }`}
                             >
                                 Your Current Age:
@@ -1206,14 +1253,14 @@ export default function FutureGraphLevPulseWidget({
                                     key={a}
                                     type="button"
                                     onClick={() => setAge(a)}
-                                    className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                                    className={`px-2 py-0.5 rounded text-[11px] font-mono font-semibold transition-all cursor-pointer ${
                                         age === a
                                             ? isLightMode
-                                                ? 'bg-emerald-600 text-white'
-                                                : 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40'
+                                                ? 'bg-[#059669] text-white'
+                                                : 'bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 font-bold'
                                             : isLightMode
-                                              ? 'text-slate-500 hover:text-slate-900 hover:bg-slate-200/70'
-                                              : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                              ? 'text-[#6B7280] hover:text-[#111827] hover:bg-[#ECEEE9]'
+                                              : 'text-slate-400 hover:text-white hover:bg-white/5 font-bold'
                                     }`}
                                 >
                                     {a}
@@ -1223,18 +1270,18 @@ export default function FutureGraphLevPulseWidget({
 
                         <div className="flex flex-wrap items-center gap-3 font-mono text-[11px]">
                             <span>
-                                <span className={isLightMode ? 'text-slate-500' : 'text-slate-400'}>
+                                <span className={isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}>
                                     Bio-Age at LEV (Optimal):{' '}
                                 </span>
-                                <strong className={isLightMode ? 'text-emerald-700' : 'text-emerald-300'}>
+                                <strong className={isLightMode ? 'text-[#047857]' : 'text-emerald-300'}>
                                     ~{displayedBioAge99} yrs
                                 </strong>
                             </span>
                             <span>
-                                <span className={isLightMode ? 'text-slate-500' : 'text-slate-400'}>
+                                <span className={isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}>
                                     Bio-Age at LEV (Active):{' '}
                                 </span>
-                                <strong className={isLightMode ? 'text-cyan-700' : 'text-cyan-300'}>
+                                <strong className={isLightMode ? 'text-[#111827]' : 'text-cyan-300'}>
                                     ~{displayedBioAge80} yrs
                                 </strong>
                             </span>
@@ -1246,20 +1293,20 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-lg border p-3 ${
                                 isLightMode
-                                    ? 'bg-slate-50/70 border-slate-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/70 border-slate-800/90'
                             }`}
                         >
                             <div
-                                className={`text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5 ${
-                                    isLightMode ? 'text-emerald-700' : 'text-emerald-400'
+                                className={`text-[10px] font-semibold uppercase tracking-[0.08em] mb-1 flex items-center gap-1.5 ${
+                                    isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-400'
                                 }`}
                             >
                                 <Compass className="w-3 h-3" /> Prediction Markets (40%)
                             </div>
                             <p
                                 className={`text-xs leading-relaxed ${
-                                    isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                    isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                 }`}
                             >
                                 {data.latestPulse.predictionMarketsSummary}
@@ -1268,20 +1315,20 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-lg border p-3 ${
                                 isLightMode
-                                    ? 'bg-slate-50/70 border-slate-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/70 border-slate-800/90'
                             }`}
                         >
                             <div
-                                className={`text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5 ${
-                                    isLightMode ? 'text-cyan-700' : 'text-cyan-400'
+                                className={`text-[10px] font-semibold uppercase tracking-[0.08em] mb-1 flex items-center gap-1.5 ${
+                                    isLightMode ? 'text-[#111827]' : 'font-bold text-cyan-400'
                                 }`}
                             >
                                 <Zap className="w-3 h-3" /> Expert Consensus (35%)
                             </div>
                             <p
                                 className={`text-xs leading-relaxed ${
-                                    isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                    isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                 }`}
                             >
                                 {data.latestPulse.expertConsensusSummary}
@@ -1290,20 +1337,20 @@ export default function FutureGraphLevPulseWidget({
                         <div
                             className={`rounded-lg border p-3 ${
                                 isLightMode
-                                    ? 'bg-slate-50/70 border-slate-200'
+                                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                                     : 'bg-slate-900/70 border-slate-800/90'
                             }`}
                         >
                             <div
-                                className={`text-[10px] font-bold uppercase tracking-wider mb-1 flex items-center gap-1.5 ${
-                                    isLightMode ? 'text-purple-700' : 'text-purple-400'
+                                className={`text-[10px] font-semibold uppercase tracking-[0.08em] mb-1 flex items-center gap-1.5 ${
+                                    isLightMode ? 'text-[#111827]' : 'font-bold text-purple-400'
                                 }`}
                             >
                                 <Activity className="w-3 h-3" /> Weekly Breakthroughs (25%)
                             </div>
                             <p
                                 className={`text-xs leading-relaxed ${
-                                    isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                    isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                 }`}
                             >
                                 {data.latestPulse.breakthroughsSummary}
@@ -1314,7 +1361,7 @@ export default function FutureGraphLevPulseWidget({
                     {/* Footer Links: FutureGraph Full Observatory + Personal LEV Trajectory Calculator */}
                     <div
                         className={`flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t text-xs ${
-                            isLightMode ? 'border-slate-200' : 'border-white/10'
+                            isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                         }`}
                     >
                         <a
@@ -1323,7 +1370,7 @@ export default function FutureGraphLevPulseWidget({
                             rel="noopener noreferrer"
                             className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${
                                 isLightMode
-                                    ? 'text-cyan-700 hover:text-cyan-900'
+                                    ? 'text-[#047857] hover:text-[#065F46]'
                                     : 'text-cyan-300 hover:text-cyan-200'
                             }`}
                         >
@@ -1336,7 +1383,7 @@ export default function FutureGraphLevPulseWidget({
                             rel="noopener noreferrer"
                             className={`inline-flex items-center gap-1.5 font-semibold transition-colors ${
                                 isLightMode
-                                    ? 'text-emerald-700 hover:text-emerald-900'
+                                    ? 'text-[#047857] hover:text-[#065F46]'
                                     : 'text-emerald-300 hover:text-emerald-200'
                             }`}
                         >
@@ -1352,42 +1399,42 @@ export default function FutureGraphLevPulseWidget({
                 <div
                     className={`rounded-xl border p-3.5 ${
                         isLightMode
-                            ? 'bg-white border-slate-200 shadow-xs'
+                            ? 'bg-white border-[#E5E7E3] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                             : 'bg-slate-950/90 border-slate-800'
                     }`}
                 >
                     <div
                         className={`flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2.5 mb-2.5 border-b ${
-                            isLightMode ? 'border-slate-200' : 'border-slate-800'
+                            isLightMode ? 'border-[#E5E7E3]' : 'border-slate-800'
                         }`}
                     >
                         <div>
                             <div
-                                className={`text-xs font-bold uppercase tracking-wider ${
-                                    isLightMode ? 'text-purple-700' : 'text-purple-300'
+                                className={`text-xs font-semibold uppercase tracking-[0.08em] ${
+                                    isLightMode ? 'text-[#111827]' : 'font-bold text-purple-300'
                                 }`}
                             >
                                 14-Metric Longevity Science Velocity Breakdown (V × W)
                             </div>
-                            <p className={`text-[11px] ${isLightMode ? 'text-slate-600' : 'text-slate-400'}`}>
+                            <p className={`text-[11px] ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}>
                                 Weighted annualized progress across cellular reprogramming, clinical trials, epigenetic clocks, senolytics, and multi-omics.
                             </p>
                         </div>
                         <div className="flex items-center gap-2 font-mono text-xs">
                             <span
-                                className={`px-2 py-0.5 rounded border font-bold ${
+                                className={`px-2 py-0.5 rounded border font-semibold ${
                                     isLightMode
-                                        ? 'bg-purple-50 border-purple-200 text-purple-800'
-                                        : 'bg-purple-500/15 border-purple-500/30 text-purple-300'
+                                        ? 'bg-[#F8F9F7] border-[#E5E7E3] text-[#111827]'
+                                        : 'bg-purple-500/15 border-purple-500/30 text-purple-300 font-bold'
                                 }`}
                             >
                                 Avg: {data.kpiVelocityEngine.weightedAvgVelocityPct.toFixed(1)}%/yr
                             </span>
                             <span
-                                className={`px-2 py-0.5 rounded border font-bold ${
+                                className={`px-2 py-0.5 rounded border font-semibold ${
                                     isLightMode
-                                        ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                                        : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300'
+                                        ? 'bg-[#059669]/[0.07] border-[#059669]/20 text-[#047857]'
+                                        : 'bg-emerald-500/15 border-emerald-500/30 text-emerald-300 font-bold'
                                 }`}
                             >
                                 Vector: {data.kpiVelocityEngine.normalizedAccelerationVector.toFixed(2)}v
@@ -1401,7 +1448,7 @@ export default function FutureGraphLevPulseWidget({
                                 <tr
                                     className={`border-b text-[10px] font-mono uppercase ${
                                         isLightMode
-                                            ? 'border-slate-200 text-slate-500'
+                                            ? 'border-[#E5E7E3] text-[#6B7280]'
                                             : 'border-slate-800 text-slate-400'
                                     }`}
                                 >
@@ -1414,25 +1461,25 @@ export default function FutureGraphLevPulseWidget({
                             </thead>
                             <tbody
                                 className={`divide-y font-mono ${
-                                    isLightMode ? 'divide-slate-200/80' : 'divide-slate-800/60'
+                                    isLightMode ? 'divide-[#ECEEE9]' : 'divide-slate-800/60'
                                 }`}
                             >
                                 {data.kpiVelocityEngine.metrics.map((m) => (
                                     <tr
                                         key={m.id}
                                         className={
-                                            isLightMode ? 'hover:bg-slate-50' : 'hover:bg-slate-900/50'
+                                            isLightMode ? 'hover:bg-[#F8F9F7]' : 'hover:bg-slate-900/50'
                                         }
                                     >
                                         <td
                                             className={`py-1.5 pr-3 font-sans font-medium ${
-                                                isLightMode ? 'text-slate-900' : 'text-slate-200'
+                                                isLightMode ? 'text-[#111827]' : 'text-slate-200'
                                             }`}
                                         >
                                             <div>{m.name}</div>
                                             <div
                                                 className={`text-[10px] ${
-                                                    isLightMode ? 'text-slate-500' : 'text-slate-500'
+                                                    isLightMode ? 'text-[#6B7280]' : 'text-slate-500'
                                                 }`}
                                             >
                                                 {m.trendMagnitude}
@@ -1440,28 +1487,28 @@ export default function FutureGraphLevPulseWidget({
                                         </td>
                                         <td
                                             className={`py-1.5 px-3 ${
-                                                isLightMode ? 'text-cyan-700 font-semibold' : 'text-cyan-300'
+                                                isLightMode ? 'text-[#047857] font-semibold' : 'text-cyan-300'
                                             }`}
                                         >
                                             {m.displayValue}
                                         </td>
                                         <td
                                             className={`py-1.5 px-3 text-right ${
-                                                isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                                isLightMode ? 'text-[#374151]' : 'text-slate-300'
                                             }`}
                                         >
                                             {m.annualVelocityPct.toFixed(1)}%
                                         </td>
                                         <td
                                             className={`py-1.5 px-3 text-right ${
-                                                isLightMode ? 'text-slate-500' : 'text-slate-400'
+                                                isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                                             }`}
                                         >
                                             {m.indexWeight.toFixed(2)}
                                         </td>
                                         <td
-                                            className={`py-1.5 pl-3 text-right font-bold ${
-                                                isLightMode ? 'text-purple-700' : 'text-purple-300'
+                                            className={`py-1.5 pl-3 text-right font-semibold ${
+                                                isLightMode ? 'text-[#111827]' : 'font-bold text-purple-300'
                                             }`}
                                         >
                                             {m.weightedContribution.toFixed(1)}

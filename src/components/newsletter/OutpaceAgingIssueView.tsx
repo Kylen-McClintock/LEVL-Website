@@ -55,62 +55,62 @@ const ACCENT_STYLES: Record<
   emerald: {
     badgeBg: 'bg-emerald-500/15 border-emerald-400/35',
     badgeText: 'text-emerald-300',
-    lightBadgeBg: 'bg-emerald-50 border-emerald-300',
-    lightBadgeText: 'text-emerald-800',
+    lightBadgeBg: 'bg-[#059669]/[0.07] border-[#059669]/20',
+    lightBadgeText: 'text-[#047857]',
     border: 'border-emerald-500/30',
-    lightBorder: 'border-emerald-200',
+    lightBorder: 'border-[#E5E7E3]',
     glow: 'from-emerald-500/10 via-slate-900/95 to-slate-950',
-    lightGlow: 'from-emerald-50/50 via-white to-white',
+    lightGlow: 'bg-white',
     numberBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40',
-    lightNumberBg: 'bg-emerald-100 text-emerald-800 border-emerald-300'
+    lightNumberBg: 'bg-[#F8F9F7] text-[#111827] border-[#D8DCD6]'
   },
   cyan: {
     badgeBg: 'bg-cyan-500/15 border-cyan-400/35',
     badgeText: 'text-cyan-300',
-    lightBadgeBg: 'bg-cyan-50 border-cyan-300',
-    lightBadgeText: 'text-cyan-800',
+    lightBadgeBg: 'bg-[#059669]/[0.07] border-[#059669]/20',
+    lightBadgeText: 'text-[#047857]',
     border: 'border-cyan-500/30',
-    lightBorder: 'border-cyan-200',
+    lightBorder: 'border-[#E5E7E3]',
     glow: 'from-cyan-500/10 via-slate-900/95 to-slate-950',
-    lightGlow: 'from-cyan-50/50 via-white to-white',
+    lightGlow: 'bg-white',
     numberBg: 'bg-cyan-500/20 text-cyan-300 border-cyan-400/40',
-    lightNumberBg: 'bg-cyan-100 text-cyan-800 border-cyan-300'
+    lightNumberBg: 'bg-[#F8F9F7] text-[#111827] border-[#D8DCD6]'
   },
   purple: {
     badgeBg: 'bg-purple-500/15 border-purple-400/35',
     badgeText: 'text-purple-300',
-    lightBadgeBg: 'bg-purple-50 border-purple-300',
-    lightBadgeText: 'text-purple-800',
+    lightBadgeBg: 'bg-[#059669]/[0.07] border-[#059669]/20',
+    lightBadgeText: 'text-[#047857]',
     border: 'border-purple-500/30',
-    lightBorder: 'border-purple-200',
+    lightBorder: 'border-[#E5E7E3]',
     glow: 'from-purple-500/10 via-slate-900/95 to-slate-950',
-    lightGlow: 'from-purple-50/50 via-white to-white',
+    lightGlow: 'bg-white',
     numberBg: 'bg-purple-500/20 text-purple-300 border-purple-400/40',
-    lightNumberBg: 'bg-purple-100 text-purple-800 border-purple-300'
+    lightNumberBg: 'bg-[#F8F9F7] text-[#111827] border-[#D8DCD6]'
   },
   amber: {
     badgeBg: 'bg-amber-500/15 border-amber-400/35',
     badgeText: 'text-amber-300',
-    lightBadgeBg: 'bg-amber-50 border-amber-300',
-    lightBadgeText: 'text-amber-800',
+    lightBadgeBg: 'bg-[#059669]/[0.07] border-[#059669]/20',
+    lightBadgeText: 'text-[#047857]',
     border: 'border-amber-500/30',
-    lightBorder: 'border-amber-200',
+    lightBorder: 'border-[#E5E7E3]',
     glow: 'from-amber-500/10 via-slate-900/95 to-slate-950',
-    lightGlow: 'from-amber-50/50 via-white to-white',
+    lightGlow: 'bg-white',
     numberBg: 'bg-amber-500/20 text-amber-300 border-amber-400/40',
-    lightNumberBg: 'bg-amber-100 text-amber-800 border-amber-300'
+    lightNumberBg: 'bg-[#F8F9F7] text-[#111827] border-[#D8DCD6]'
   },
   rose: {
     badgeBg: 'bg-rose-500/15 border-rose-400/35',
     badgeText: 'text-rose-300',
-    lightBadgeBg: 'bg-rose-50 border-rose-300',
-    lightBadgeText: 'text-rose-800',
+    lightBadgeBg: 'bg-[#059669]/[0.07] border-[#059669]/20',
+    lightBadgeText: 'text-[#047857]',
     border: 'border-rose-500/30',
-    lightBorder: 'border-rose-200',
+    lightBorder: 'border-[#E5E7E3]',
     glow: 'from-rose-500/10 via-slate-900/95 to-slate-950',
-    lightGlow: 'from-rose-50/50 via-white to-white',
+    lightGlow: 'bg-white',
     numberBg: 'bg-rose-500/20 text-rose-300 border-rose-400/40',
-    lightNumberBg: 'bg-rose-100 text-rose-800 border-rose-300'
+    lightNumberBg: 'bg-[#F8F9F7] text-[#111827] border-[#D8DCD6]'
   }
 }
 
@@ -297,86 +297,123 @@ function StudyInteractiveCard({
     <div
       className={`my-6 rounded-2xl border overflow-hidden transition-colors ${
         isLightMode
-          ? 'border-slate-200 bg-slate-50/80 shadow-md'
+          ? 'border-[#E5E7E3] bg-[#F8F9F7]'
           : 'border-cyan-500/25 bg-slate-950/90 shadow-[0_12px_40px_rgba(0,0,0,0.65)]'
       }`}
     >
       {/* Top Bar: Visual Mode Toggles */}
       <div
-        className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b ${
+        className={`flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 border-b ${
           isLightMode
-            ? 'bg-white border-slate-200'
-            : 'bg-slate-900/90 border-white/10'
+            ? 'bg-white border-[#E5E7E3] pt-3 pb-0'
+            : 'bg-slate-900/90 border-white/10 py-3'
         }`}
       >
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${
-              isLightMode
-                ? 'bg-cyan-50 text-cyan-800 border-cyan-300'
-                : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
-            }`}
-          >
-            <Activity className="w-3.5 h-3.5" />
-            LEVL Study Telemetry
-          </span>
-          <span className={`text-xs hidden sm:inline ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
-            Explore interactive curve, cohort outcomes, and mechanism cascade
+        <div className={`flex items-center gap-2 ${isLightMode ? 'pb-2.5' : ''}`}>
+          {isLightMode ? (
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B7280]">
+              <Activity className="w-3.5 h-3.5 text-[#059669]" />
+              LEVL Study Telemetry
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border bg-cyan-500/15 text-cyan-300 border-cyan-400/30">
+              <Activity className="w-3.5 h-3.5" />
+              LEVL Study Telemetry
+            </span>
+          )}
+          <span className={`text-xs hidden lg:inline ${isLightMode ? 'text-[#9CA3AF]' : 'text-slate-400'}`}>
+            {isLightMode ? '· Interactive curve, cohort outcomes, and mechanism' : 'Explore interactive curve, cohort outcomes, and mechanism cascade'}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div
+          role="tablist"
+          aria-label="Study visual views"
+          className={`flex flex-wrap items-center ${isLightMode ? 'gap-5' : 'gap-1.5'}`}
+        >
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'curve'}
             onClick={() => setActiveTab('curve')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'curve'
-                ? 'bg-cyan-500 text-slate-950 shadow-sm'
-                : isLightMode
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
-            }`}
+            className={
+              isLightMode
+                ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                    activeTab === 'curve'
+                      ? 'border-[#111827] text-[#111827] font-semibold'
+                      : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                  }`
+                : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'curve'
+                      ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                  }`
+            }
           >
-            📈 Telemetry Curve
+            {isLightMode ? 'Telemetry Curve' : '📈 Telemetry Curve'}
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'bars'}
             onClick={() => setActiveTab('bars')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'bars'
-                ? 'bg-cyan-500 text-slate-950 shadow-sm'
-                : isLightMode
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
-            }`}
+            className={
+              isLightMode
+                ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                    activeTab === 'bars'
+                      ? 'border-[#111827] text-[#111827] font-semibold'
+                      : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                  }`
+                : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'bars'
+                      ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                  }`
+            }
           >
-            📊 Cohort Bars
+            {isLightMode ? 'Cohort Bars' : '📊 Cohort Bars'}
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'cascade'}
             onClick={() => setActiveTab('cascade')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'cascade'
-                ? 'bg-purple-500 text-white shadow-sm'
-                : isLightMode
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
-            }`}
+            className={
+              isLightMode
+                ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                    activeTab === 'cascade'
+                      ? 'border-[#111827] text-[#111827] font-semibold'
+                      : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                  }`
+                : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'cascade'
+                      ? 'bg-purple-500 text-white shadow-sm'
+                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                  }`
+            }
           >
-            🧬 Geek Mode Cascade
+            {isLightMode ? 'Mechanism Cascade' : '🧬 Geek Mode Cascade'}
           </button>
           <button
             type="button"
+            role="tab"
+            aria-selected={activeTab === 'table'}
             onClick={() => setActiveTab('table')}
-            className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-              activeTab === 'table'
-                ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                : isLightMode
-                  ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                  : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
-            }`}
+            className={
+              isLightMode
+                ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                    activeTab === 'table'
+                      ? 'border-[#111827] text-[#111827] font-semibold'
+                      : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                  }`
+                : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    activeTab === 'table'
+                      ? 'bg-emerald-500 text-slate-950 shadow-sm'
+                      : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'
+                  }`
+            }
           >
-            📄 Trial Data
+            {isLightMode ? 'Trial Data' : '📄 Trial Data'}
           </button>
         </div>
       </div>
@@ -396,45 +433,71 @@ function StudyInteractiveCard({
           <div className="space-y-4">
             <div>
               <h4
-                className={`text-sm sm:text-base font-bold ${
-                  isLightMode ? 'text-slate-900' : 'text-white'
-                }`}
+                className={
+                  isLightMode
+                    ? 'font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] text-[#111827]'
+                    : 'text-sm sm:text-base font-bold text-white'
+                }
               >
                 {study.visualSpec.chartTitle}
               </h4>
-              <p className={`text-xs mt-0.5 ${isLightMode ? 'text-slate-600' : 'text-slate-400'}`}>
+              <p className={`text-xs mt-0.5 ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}>
                 {study.visualSpec.chartSubtitle}
               </p>
             </div>
-            <div className="space-y-3 pt-1">
-              {study.visualSpec.cohortBars.map((bar, idx) => (
-                <div key={idx} className="space-y-1.5">
-                  <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-                    <span className={`font-semibold ${isLightMode ? 'text-slate-800' : 'text-slate-200'}`}>
-                      {bar.label}
-                    </span>
-                    <span
-                      className={`font-bold ${
-                        isLightMode ? 'text-cyan-800' : bar.textColorClass
+            <div
+              className={`space-y-3 pt-1 ${
+                isLightMode ? 'rounded-xl border border-[#E5E7E3] bg-white p-4' : ''
+              }`}
+            >
+              {study.visualSpec.cohortBars.map((bar, idx) => {
+                const lightBarFill =
+                  idx === 0
+                    ? 'bg-[#059669]'
+                    : idx === 1
+                      ? 'bg-[#374151]'
+                      : idx === 2
+                        ? 'bg-[#6B7280]'
+                        : 'bg-[#9CA3AF]'
+                return (
+                  <div key={idx} className="space-y-1.5">
+                    <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+                      <span
+                        className={`font-medium ${
+                          isLightMode ? 'text-[#111827]' : 'font-semibold text-slate-200'
+                        }`}
+                      >
+                        {bar.label}
+                      </span>
+                      <span
+                        className={
+                          isLightMode
+                            ? idx === 0
+                              ? 'font-semibold text-[#047857] tabular-nums'
+                              : 'font-semibold text-[#374151] tabular-nums'
+                            : `font-bold ${bar.textColorClass}`
+                        }
+                      >
+                        {bar.deltaText}
+                      </span>
+                    </div>
+                    <div
+                      className={`w-full rounded-full overflow-hidden border ${
+                        isLightMode
+                          ? 'h-2.5 bg-[#ECEEE9] border-transparent'
+                          : 'h-3 bg-slate-900 border-white/10'
                       }`}
                     >
-                      {bar.deltaText}
-                    </span>
+                      <div
+                        className={`h-full rounded-full ${
+                          isLightMode ? lightBarFill : bar.barColorClass
+                        } transition-all duration-500`}
+                        style={{ width: `${bar.percentWidth}%` }}
+                      />
+                    </div>
                   </div>
-                  <div
-                    className={`w-full h-3 rounded-full overflow-hidden border ${
-                      isLightMode
-                        ? 'bg-slate-200 border-slate-300'
-                        : 'bg-slate-900 border-white/10'
-                    }`}
-                  >
-                    <div
-                      className={`h-full rounded-full ${bar.barColorClass} transition-all duration-500`}
-                      style={{ width: `${bar.percentWidth}%` }}
-                    />
-                  </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           </div>
         )}
@@ -443,17 +506,21 @@ function StudyInteractiveCard({
           <div className="space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <h4
-                className={`text-sm sm:text-base font-bold flex items-center gap-2 ${
-                  isLightMode ? 'text-slate-900' : 'text-white'
+                className={`flex items-center gap-2 ${
+                  isLightMode
+                    ? 'font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] text-[#111827]'
+                    : 'text-sm sm:text-base font-bold text-white'
                 }`}
               >
-                <Microscope className={`w-4 h-4 ${isLightMode ? 'text-purple-600' : 'text-purple-400'}`} />
-                4-Stage Cellular & Molecular Mechanism Cascade
+                <Microscope
+                  className={`w-4 h-4 ${isLightMode ? 'text-[#059669]' : 'text-purple-400'}`}
+                />
+                4-Stage Cellular &amp; Molecular Mechanism Cascade
               </h4>
               <span
-                className={`text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full border ${
+                className={`text-[11px] font-semibold uppercase tracking-[0.08em] px-2.5 py-0.5 rounded-full border ${
                   isLightMode
-                    ? 'bg-purple-50 text-purple-800 border-purple-200'
+                    ? 'bg-white text-[#6B7280] border-[#E5E7E3]'
                     : 'bg-purple-500/15 text-purple-300 border-purple-400/30'
                 }`}
               >
@@ -466,23 +533,23 @@ function StudyInteractiveCard({
                   key={stage.stepNum}
                   className={`p-3.5 rounded-xl border transition-all ${
                     isLightMode
-                      ? 'bg-white border-slate-200 shadow-2xs'
+                      ? 'bg-white border-[#E5E7E3] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                       : stage.accentClass
                   }`}
                 >
                   <div className="flex items-center gap-2 mb-1">
                     <span
-                      className={`w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-bold ${
+                      className={`w-5 h-5 rounded-full border flex items-center justify-center text-[11px] font-semibold ${
                         isLightMode
-                          ? 'bg-purple-50 border-purple-300 text-purple-800'
-                          : 'bg-black/40 border-current'
+                          ? 'bg-[#059669]/[0.08] border-[#059669]/25 text-[#047857]'
+                          : 'bg-black/40 border-current font-bold'
                       }`}
                     >
                       {stage.stepNum}
                     </span>
                     <span
-                      className={`text-xs sm:text-sm font-bold ${
-                        isLightMode ? 'text-slate-900' : 'text-white'
+                      className={`text-xs sm:text-sm font-semibold ${
+                        isLightMode ? 'text-[#111827]' : 'font-bold text-white'
                       }`}
                     >
                       {stage.title}
@@ -490,7 +557,7 @@ function StudyInteractiveCard({
                   </div>
                   <p
                     className={`text-xs leading-relaxed ${
-                      isLightMode ? 'text-slate-700' : 'text-slate-300'
+                      isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                     }`}
                   >
                     {stage.detail}
@@ -504,15 +571,17 @@ function StudyInteractiveCard({
         {activeTab === 'table' && (
           <div className="space-y-3">
             <h4
-              className={`text-sm sm:text-base font-bold ${
-                isLightMode ? 'text-slate-900' : 'text-white'
-              }`}
+              className={
+                isLightMode
+                  ? 'font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] text-[#111827]'
+                  : 'text-sm sm:text-base font-bold text-white'
+              }
             >
               {study.visualSpec.trialComparison.title}
             </h4>
             <div
               className={`overflow-x-auto rounded-xl border ${
-                isLightMode ? 'border-slate-200 bg-white' : 'border-white/10'
+                isLightMode ? 'border-[#E5E7E3] bg-white' : 'border-white/10'
               }`}
             >
               <table className="w-full text-left border-collapse text-xs sm:text-sm">
@@ -520,7 +589,7 @@ function StudyInteractiveCard({
                   <tr
                     className={`border-b ${
                       isLightMode
-                        ? 'bg-slate-100 border-slate-200 text-slate-700'
+                        ? 'bg-[#F8F9F7] border-[#E5E7E3] text-[#6B7280] text-[11px] uppercase tracking-[0.06em]'
                         : 'bg-slate-900/95 border-white/10 text-slate-300'
                     }`}
                   >
@@ -534,32 +603,32 @@ function StudyInteractiveCard({
                 <tbody
                   className={
                     isLightMode
-                      ? 'divide-y divide-slate-200 bg-white'
+                      ? 'divide-y divide-[#ECEEE9] bg-white'
                       : 'divide-y divide-white/5 bg-slate-950/60'
                   }
                 >
                   {study.visualSpec.trialComparison.rows.map((row, rIdx) => (
                     <tr
                       key={rIdx}
-                      className={isLightMode ? 'hover:bg-slate-50' : 'hover:bg-white/[0.02]'}
+                      className={isLightMode ? 'hover:bg-[#F8F9F7]' : 'hover:bg-white/[0.02]'}
                     >
                       <td
                         className={`py-2.5 px-3 font-medium ${
-                          isLightMode ? 'text-slate-900' : 'text-white'
+                          isLightMode ? 'text-[#111827]' : 'text-white'
                         }`}
                       >
                         {row.col1}
                       </td>
                       <td
                         className={`py-2.5 px-3 ${
-                          isLightMode ? 'text-slate-700' : 'text-slate-300'
+                          isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                         }`}
                       >
                         {row.col2}
                       </td>
                       <td
                         className={`py-2.5 px-3 ${
-                          isLightMode ? 'text-emerald-700 font-bold' : row.col3ColorClass
+                          isLightMode ? 'text-[#047857] font-semibold' : row.col3ColorClass
                         }`}
                       >
                         {row.col3}
@@ -575,13 +644,13 @@ function StudyInteractiveCard({
 
       {/* Bottom Source Credibility Strip */}
       <div
-        className={`px-4 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] ${
+        className={`px-4 sm:px-5 py-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] ${
           isLightMode
-            ? 'bg-slate-100/90 border-slate-200 text-slate-600'
+            ? 'bg-white border-[#E5E7E3] text-[#6B7280]'
             : 'bg-slate-900/95 border-white/10 text-slate-400'
         }`}
       >
-        <span className={`font-mono ${isLightMode ? 'text-slate-700' : 'text-slate-300'}`}>
+        <span className={`font-mono ${isLightMode ? 'text-[#4B5563]' : 'text-slate-300'}`}>
           {study.visualSpec.sourceFigureBadge}
         </span>
         <div className="flex items-center gap-3">
@@ -591,7 +660,7 @@ function StudyInteractiveCard({
             rel="noopener noreferrer"
             className={`inline-flex items-center gap-1 font-semibold ${
               isLightMode
-                ? 'text-emerald-700 hover:text-emerald-900'
+                ? 'text-[#047857] hover:text-[#065F46]'
                 : 'text-emerald-300 hover:text-emerald-200'
             }`}
           >
@@ -661,14 +730,12 @@ function ActionableProtocolModalitySection({
   return (
     <section
       id={item.id}
-      className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y overflow-hidden shadow-none sm:shadow-2xl transition-colors ${
+      className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y overflow-hidden transition-colors ${
         isLightMode
-          ? isProtocol
-            ? 'border-purple-200 bg-white'
-            : 'border-emerald-200 bg-white'
+          ? 'border-[#E5E7E3] bg-white shadow-none sm:shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
           : isProtocol
-            ? 'border-purple-500/35 bg-gradient-to-br from-purple-950/25 via-slate-900/95 to-slate-950'
-            : 'border-emerald-500/35 bg-gradient-to-br from-emerald-950/25 via-slate-900/95 to-slate-950'
+            ? 'border-purple-500/35 bg-gradient-to-br from-purple-950/25 via-slate-900/95 to-slate-950 shadow-none sm:shadow-2xl'
+            : 'border-emerald-500/35 bg-gradient-to-br from-emerald-950/25 via-slate-900/95 to-slate-950 shadow-none sm:shadow-2xl'
       }`}
     >
       {/* 1. SOCIAL-MEDIA STYLE TALLER HERO COVER BANNER (With #Steps/Time, +Score LEVL Logo, Creator, & Hook Stats Overlaid) */}
@@ -713,7 +780,11 @@ function ActionableProtocolModalitySection({
         {/* Bottom Stack: Title + Creator Attribution + Promise + 3 Hook Stat Cards */}
         <div className="relative z-10 space-y-3 pt-28 sm:pt-36">
           <div>
-            <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight drop-shadow-md">
+            <h2
+              className={`text-2xl sm:text-4xl text-white leading-tight drop-shadow-md ${
+                isLightMode ? 'font-serif font-medium tracking-[-0.015em]' : 'font-black tracking-tight'
+              }`}
+            >
               {item.name}
             </h2>
 
@@ -780,17 +851,19 @@ function ActionableProtocolModalitySection({
         <div
           className={`p-4 sm:p-5 rounded-2xl border ${
             isLightMode
-              ? 'bg-slate-50 border-slate-200'
+              ? 'bg-[#F8F9F7] border-[#E5E7E3]'
               : 'bg-slate-900/90 border-white/10'
           }`}
         >
           <div
-            className={`text-xs font-extrabold uppercase tracking-wider mb-3 flex items-center gap-1.5 ${
-              isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+            className={`text-xs uppercase mb-3 flex items-center gap-1.5 ${
+              isLightMode
+                ? 'font-semibold tracking-[0.08em] text-[#047857]'
+                : 'font-extrabold tracking-wider text-emerald-300'
             }`}
           >
             <Sparkles className="w-4 h-4" />
-            Key Longevity & Performance Benefits
+            Key Longevity &amp; Performance Benefits
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {item.keyBenefits.map((benefit, bIdx) => (
@@ -798,13 +871,13 @@ function ActionableProtocolModalitySection({
                 key={bIdx}
                 className={`flex items-start gap-2.5 p-3 rounded-xl border ${
                   isLightMode
-                    ? 'bg-white border-slate-200/90 text-slate-800'
+                    ? 'bg-white border-[#E5E7E3] text-[#111827]'
                     : 'bg-slate-950/70 border-white/5 text-slate-200'
                 }`}
               >
                 <CheckCircle2
                   className={`w-4 h-4 shrink-0 mt-0.5 ${
-                    isLightMode ? 'text-emerald-600' : 'text-emerald-400'
+                    isLightMode ? 'text-[#059669]' : 'text-emerald-400'
                   }`}
                 />
                 <span className="text-xs sm:text-sm font-medium leading-snug">{benefit}</span>
@@ -817,16 +890,16 @@ function ActionableProtocolModalitySection({
         <div
           className={`p-4 rounded-2xl border ${
             isLightMode
-              ? 'bg-white border-slate-200'
+              ? 'bg-white border-[#E5E7E3]'
               : 'bg-slate-900/85 border-white/10'
           }`}
         >
           <p
             className={`text-sm sm:text-base leading-relaxed ${
-              isLightMode ? 'text-slate-700' : 'text-slate-200'
+              isLightMode ? 'text-[#4B5563]' : 'text-slate-200'
             }`}
           >
-            <span className={`font-bold ${isLightMode ? 'text-slate-900' : 'text-white'}`}>
+            <span className={`font-semibold ${isLightMode ? 'text-[#111827]' : 'font-bold text-white'}`}>
               Why it is included this week:{' '}
             </span>
             {item.whyIncluded}
@@ -834,7 +907,7 @@ function ActionableProtocolModalitySection({
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <span
               className={`text-xs font-semibold ${
-                isLightMode ? 'text-slate-500' : 'text-slate-400'
+                isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
               }`}
             >
               Verified Clinical Sources:
@@ -847,11 +920,12 @@ function ActionableProtocolModalitySection({
                 rel="noopener noreferrer"
                 className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
                   isLightMode
-                    ? 'bg-cyan-50 text-cyan-800 border-cyan-200 hover:bg-cyan-100'
+                    ? 'bg-[#F8F9F7] text-[#047857] border-[#D8DCD6] hover:bg-[#ECEEE9]'
                     : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30 hover:bg-cyan-500/25'
                 }`}
               >
-                📄 {link.label}
+                {!isLightMode && '📄 '}
+                {link.label}
                 <ExternalLink className="w-3 h-3" />
               </a>
             ))}
@@ -862,9 +936,11 @@ function ActionableProtocolModalitySection({
         <div className="space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h3
-              className={`text-base sm:text-lg font-bold ${
-                isLightMode ? 'text-slate-900' : 'text-white'
-              }`}
+              className={
+                isLightMode
+                  ? 'font-serif text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[#111827]'
+                  : 'text-base sm:text-lg font-bold text-white'
+              }
             >
               Numbered Steps (
               {scalingMode === 'optimal' ? 'Clinical Optimal Dosing' : 'Beginner Entry Scaling'}):
@@ -873,8 +949,8 @@ function ActionableProtocolModalitySection({
             {/* Beginner vs Optimal Scaling Switcher */}
             <div className="flex flex-wrap items-center gap-2">
               <span
-                className={`text-xs font-bold uppercase tracking-wider ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-400'
+                className={`text-[11px] font-semibold uppercase tracking-[0.08em] ${
+                  isLightMode ? 'text-[#6B7280]' : 'text-xs font-bold tracking-wider text-slate-400'
                 }`}
               >
                 Dosing Tier:
@@ -882,35 +958,39 @@ function ActionableProtocolModalitySection({
               <div
                 className={`inline-flex rounded-xl p-1 border ${
                   isLightMode
-                    ? 'bg-slate-100 border-slate-200'
+                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                     : 'bg-slate-950 border-white/10'
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setScalingMode('beginner')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs transition-all cursor-pointer ${
                     scalingMode === 'beginner'
-                      ? 'bg-emerald-500 text-slate-950 shadow'
+                      ? isLightMode
+                        ? 'bg-[#059669] text-white font-semibold shadow-2xs'
+                        : 'bg-emerald-500 text-slate-950 font-bold shadow'
                       : isLightMode
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'text-[#6B7280] hover:text-[#111827] font-medium'
+                        : 'text-slate-300 hover:text-white font-bold'
                   }`}
                 >
-                  🌱 Beginner ({item.levlScoreBeginner})
+                  {isLightMode ? `Beginner (${item.levlScoreBeginner})` : `🌱 Beginner (${item.levlScoreBeginner})`}
                 </button>
                 <button
                   type="button"
                   onClick={() => setScalingMode('optimal')}
-                  className={`px-3 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg text-xs transition-all cursor-pointer ${
                     scalingMode === 'optimal'
-                      ? 'bg-cyan-400 text-slate-950 shadow'
+                      ? isLightMode
+                        ? 'bg-[#059669] text-white font-semibold shadow-2xs'
+                        : 'bg-cyan-400 text-slate-950 font-bold shadow'
                       : isLightMode
-                        ? 'text-slate-600 hover:text-slate-900'
-                        : 'text-slate-300 hover:text-white'
+                        ? 'text-[#6B7280] hover:text-[#111827] font-medium'
+                        : 'text-slate-300 hover:text-white font-bold'
                   }`}
                 >
-                  ⚡ Optimal ({item.levlScoreOptimal})
+                  {isLightMode ? `Optimal (${item.levlScoreOptimal})` : `⚡ Optimal (${item.levlScoreOptimal})`}
                 </button>
               </div>
             </div>
@@ -928,43 +1008,41 @@ function ActionableProtocolModalitySection({
                   key={step.stepNumber}
                   className={`p-4 rounded-2xl border transition-all ${
                     isLightMode
-                      ? 'bg-slate-50/90 border-slate-200 hover:border-cyan-400'
+                      ? 'bg-[#F8F9F7] border-[#E5E7E3] hover:border-[#059669]/35'
                       : 'bg-slate-900/90 border-white/10 hover:border-cyan-500/30'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                     <div className="flex items-center gap-2.5">
                       <span
-                        className={`w-6 h-6 rounded-full border text-xs font-extrabold flex items-center justify-center ${
+                        className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center ${
                           isLightMode
-                            ? 'bg-cyan-100 border-cyan-300 text-cyan-800'
-                            : 'bg-cyan-500/20 border-cyan-400/40 text-cyan-300'
+                            ? 'bg-white border-[#D8DCD6] text-[#111827] font-semibold'
+                            : 'bg-cyan-500/20 border-cyan-400/40 text-cyan-300 font-extrabold'
                         }`}
                       >
                         {step.stepNumber}
                       </span>
                       <span
-                        className={`font-bold text-sm sm:text-base ${
-                          isLightMode ? 'text-slate-900' : 'text-white'
+                        className={`text-sm sm:text-base ${
+                          isLightMode ? 'font-semibold text-[#111827]' : 'font-bold text-white'
                         }`}
                       >
                         {step.title}
                       </span>
                       <span
-                        className={`text-xs ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}
+                        className={`text-xs ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}
                       >
                         ({step.timingAndFrequency})
                       </span>
                     </div>
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                        scalingMode === 'optimal'
-                          ? isLightMode
-                            ? 'bg-cyan-50 text-cyan-800 border-cyan-300'
-                            : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
-                          : isLightMode
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-300'
-                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                      className={`px-2.5 py-0.5 rounded-full text-xs border ${
+                        isLightMode
+                          ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20 font-semibold'
+                          : scalingMode === 'optimal'
+                            ? 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30 font-bold'
+                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 font-bold'
                       }`}
                     >
                       {activeBadge}
@@ -972,7 +1050,7 @@ function ActionableProtocolModalitySection({
                   </div>
                   <p
                     className={`text-sm leading-relaxed pl-8 ${
-                      isLightMode ? 'text-slate-700' : 'text-slate-200'
+                      isLightMode ? 'text-[#4B5563]' : 'text-slate-200'
                     }`}
                   >
                     {activeInstruction}
@@ -989,8 +1067,8 @@ function ActionableProtocolModalitySection({
             className={`p-4 rounded-2xl border transition-all ${
               isLightMode
                 ? scalingMode === 'beginner'
-                  ? 'bg-emerald-50 border-emerald-400 ring-1 ring-emerald-300'
-                  : 'bg-emerald-50/50 border-emerald-200'
+                  ? 'bg-[#059669]/[0.05] border-[#059669]/40 ring-1 ring-[#059669]/15'
+                  : 'bg-[#F8F9F7] border-[#E5E7E3]'
                 : scalingMode === 'beginner'
                   ? 'bg-emerald-950/40 border-emerald-400/50 ring-1 ring-emerald-400/30'
                   : 'bg-slate-900/80 border-emerald-500/25'
@@ -998,12 +1076,12 @@ function ActionableProtocolModalitySection({
           >
             <p
               className={`text-xs sm:text-sm leading-relaxed ${
-                isLightMode ? 'text-slate-800' : 'text-slate-200'
+                isLightMode ? 'text-[#4B5563]' : 'text-slate-200'
               }`}
             >
               <span
-                className={`font-bold ${
-                  isLightMode ? 'text-emerald-800' : 'text-emerald-300'
+                className={`font-semibold ${
+                  isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-300'
                 }`}
               >
                 Beginner Scaling Note:{' '}
@@ -1015,17 +1093,17 @@ function ActionableProtocolModalitySection({
           <div
             className={`p-4 rounded-2xl border ${
               isLightMode
-                ? 'bg-amber-50/70 border-amber-200'
+                ? 'bg-[#F8F9F7] border-[#E5E7E3] border-l-2 border-l-[#BE123C]/50'
                 : 'bg-amber-950/20 border-amber-500/30'
             }`}
           >
             <p
               className={`text-xs sm:text-sm leading-relaxed ${
-                isLightMode ? 'text-slate-800' : 'text-slate-200'
+                isLightMode ? 'text-[#4B5563]' : 'text-slate-200'
               }`}
             >
               <span
-                className={`font-bold ${isLightMode ? 'text-amber-800' : 'text-amber-300'}`}
+                className={`font-semibold ${isLightMode ? 'text-[#9F1239]' : 'font-bold text-amber-300'}`}
               >
                 Cautions:{' '}
               </span>
@@ -1036,73 +1114,102 @@ function ActionableProtocolModalitySection({
 
         {/* Interactive Telemetry & Vectors Graph Card (Placed AFTER Steps) */}
         <div
-          className={`rounded-2xl border overflow-hidden shadow-lg ${
+          className={`rounded-2xl border overflow-hidden ${
             isLightMode
-              ? 'border-slate-200 bg-slate-50/70'
-              : 'border-cyan-500/30 bg-slate-950/95'
+              ? 'border-[#E5E7E3] bg-[#F8F9F7]'
+              : 'border-cyan-500/30 bg-slate-950/95 shadow-lg'
           }`}
         >
           {/* Top Controls: Visual View Toggle */}
           <div
-            className={`p-4 border-b flex flex-wrap items-center justify-between gap-3 ${
+            className={`px-4 sm:px-5 border-b flex flex-wrap items-center justify-between gap-3 ${
               isLightMode
-                ? 'bg-white border-slate-200'
-                : 'bg-slate-900/95 border-white/10'
+                ? 'bg-white border-[#E5E7E3] pt-3.5 pb-0'
+                : 'bg-slate-900/95 border-white/10 p-4'
             }`}
           >
-            <div className="flex items-center gap-2">
-              <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border ${
-                  isLightMode
-                    ? 'bg-cyan-50 text-cyan-800 border-cyan-300'
-                    : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
-                }`}
-              >
-                <Activity className="w-3.5 h-3.5" />
-                24-Hour Biological Telemetry &amp; Vectors
-              </span>
+            <div className={`flex items-center gap-2 ${isLightMode ? 'pb-2.5' : ''}`}>
+              {isLightMode ? (
+                <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#6B7280]">
+                  <Activity className="w-3.5 h-3.5 text-[#059669]" />
+                  24-Hour Biological Telemetry &amp; Vectors
+                </span>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider border bg-cyan-500/15 text-cyan-300 border-cyan-400/30">
+                  <Activity className="w-3.5 h-3.5" />
+                  24-Hour Biological Telemetry &amp; Vectors
+                </span>
+              )}
             </div>
 
             {/* Graph / Onset / Vectors View Switcher */}
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div
+              role="tablist"
+              aria-label="Actionable telemetry views"
+              className={`flex flex-wrap items-center ${isLightMode ? 'gap-5' : 'gap-1.5'}`}
+            >
               <button
                 type="button"
+                role="tab"
+                aria-selected={visualTab === 'telemetry'}
                 onClick={() => setVisualTab('telemetry')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  visualTab === 'telemetry'
-                    ? 'bg-cyan-500 text-slate-950'
-                    : isLightMode
-                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
+                className={
+                  isLightMode
+                    ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                        visualTab === 'telemetry'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        visualTab === 'telemetry'
+                          ? 'bg-cyan-500 text-slate-950'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      }`
+                }
               >
-                📈 24h Telemetry Curve
+                {isLightMode ? '24h Telemetry Curve' : '📈 24h Telemetry Curve'}
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={visualTab === 'onset'}
                 onClick={() => setVisualTab('onset')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  visualTab === 'onset'
-                    ? 'bg-emerald-500 text-slate-950'
-                    : isLightMode
-                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
+                className={
+                  isLightMode
+                    ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                        visualTab === 'onset'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        visualTab === 'onset'
+                          ? 'bg-emerald-500 text-slate-950'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      }`
+                }
               >
-                🎯 Onset Timeline
+                {isLightMode ? 'Onset Timeline' : '🎯 Onset Timeline'}
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={visualTab === 'vectors'}
                 onClick={() => setVisualTab('vectors')}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  visualTab === 'vectors'
-                    ? 'bg-purple-500 text-white'
-                    : isLightMode
-                      ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                      : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-                }`}
+                className={
+                  isLightMode
+                    ? `pb-2.5 -mb-px text-xs border-b-2 transition-colors cursor-pointer ${
+                        visualTab === 'vectors'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        visualTab === 'vectors'
+                          ? 'bg-purple-500 text-white'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      }`
+                }
               >
-                ⬢ Longevity Vectors
+                {isLightMode ? 'Longevity Vectors' : '⬢ Longevity Vectors'}
               </button>
             </div>
           </div>
@@ -1123,23 +1230,25 @@ function ActionableProtocolModalitySection({
                     key={idx}
                     className={`p-4 rounded-xl border space-y-1.5 ${
                       isLightMode
-                        ? 'bg-white border-slate-200 shadow-2xs'
+                        ? 'bg-white border-[#E5E7E3] shadow-[0_1px_2px_rgba(17,24,39,0.02)]'
                         : 'bg-slate-900/90 border-white/10'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`text-xs font-bold uppercase tracking-wider ${
-                          isLightMode ? 'text-cyan-800' : 'text-cyan-300'
+                        className={`text-xs uppercase ${
+                          isLightMode
+                            ? 'font-semibold tracking-[0.06em] text-[#111827]'
+                            : 'font-bold tracking-wider text-cyan-300'
                         }`}
                       >
                         {p.phase}
                       </span>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                           isLightMode
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                            ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20'
+                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 font-bold'
                         }`}
                       >
                         {p.window}
@@ -1147,7 +1256,7 @@ function ActionableProtocolModalitySection({
                     </div>
                     <p
                       className={`text-xs sm:text-sm leading-relaxed ${
-                        isLightMode ? 'text-slate-700' : 'text-slate-300'
+                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                       }`}
                     >
                       {p.detail}
@@ -1161,45 +1270,54 @@ function ActionableProtocolModalitySection({
               <div className="space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h4
-                    className={`text-sm font-bold ${
-                      isLightMode ? 'text-slate-900' : 'text-white'
-                    }`}
+                    className={
+                      isLightMode
+                        ? 'font-serif text-base sm:text-lg font-medium tracking-[-0.01em] text-[#111827]'
+                        : 'text-sm font-bold text-white'
+                    }
                   >
                     Targeted Biological Longevity Vectors &amp; Quantified Biomarker Shifts
                   </h4>
-                  <span className={`text-xs ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
+                  <span className={`text-xs ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}>
                     Calibrated 0–100 Clinical Rubric
                   </span>
                 </div>
-                <div className="space-y-2.5">
+                <div
+                  className={`space-y-2.5 ${
+                    isLightMode ? 'rounded-xl border border-[#E5E7E3] bg-white p-4' : ''
+                  }`}
+                >
                   {item.vectorScores.map(vec => (
                     <div key={vec.vectorName} className="space-y-1">
                       <div className="flex items-center justify-between text-xs sm:text-sm">
                         <span
-                          className={`font-semibold ${
-                            isLightMode ? 'text-slate-900' : 'text-white'
+                          className={`font-medium ${
+                            isLightMode ? 'text-[#111827]' : 'font-semibold text-white'
                           }`}
                         >
                           {vec.vectorName}
                         </span>
                         <span
-                          className={`font-bold ${
-                            isLightMode ? 'text-cyan-800' : 'text-cyan-300'
+                          className={`font-semibold ${
+                            isLightMode ? 'text-[#047857] tabular-nums' : 'font-bold text-cyan-300'
                           }`}
                         >
-                          {vec.score}/100 • {vec.effectStat}
+                          {vec.score}/100 · {vec.effectStat}
                         </span>
                       </div>
                       <div
                         className={`w-full h-2.5 rounded-full border overflow-hidden ${
                           isLightMode
-                            ? 'bg-slate-200 border-slate-300'
+                            ? 'bg-[#ECEEE9] border-transparent'
                             : 'bg-slate-900 border-white/10'
                         }`}
                       >
                         <div
                           className="h-full rounded-full transition-all duration-500"
-                          style={{ width: `${vec.score}%`, backgroundColor: vec.color }}
+                          style={{
+                            width: `${vec.score}%`,
+                            backgroundColor: isLightMode ? '#059669' : vec.color
+                          }}
                         />
                       </div>
                     </div>
@@ -1211,16 +1329,20 @@ function ActionableProtocolModalitySection({
 
           {/* Bottom Action Bar: Deep-Link to LEVL Discovery */}
           <div
-            className={`px-4 py-3 border-t flex flex-wrap items-center justify-between gap-3 ${
+            className={`px-4 sm:px-5 py-3 border-t flex flex-wrap items-center justify-between gap-3 ${
               isLightMode
-                ? 'bg-white border-slate-200'
+                ? 'bg-white border-[#E5E7E3]'
                 : 'bg-slate-900/95 border-white/10'
             }`}
           >
             <div className="flex flex-wrap items-center gap-2">
               <a
                 href={`/app${item.exploreDeepLink}`}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity shadow-md"
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors ${
+                  isLightMode
+                    ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.08)]'
+                    : 'font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 shadow-md'
+                }`}
               >
                 <Compass className="w-4 h-4" />
                 Open Interactive Card in LEVL Discovery
@@ -1228,20 +1350,20 @@ function ActionableProtocolModalitySection({
               </a>
               <a
                 href="/app/today"
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors ${
                   isLightMode
-                    ? 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-300'
-                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border-white/10'
+                    ? 'bg-white text-[#374151] hover:bg-[#F8F9F7] hover:text-[#111827] border-[#D8DCD6]'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border-white/10 font-semibold'
                 }`}
               >
-                <Calendar className={`w-4 h-4 ${isLightMode ? 'text-cyan-700' : 'text-cyan-400'}`} />
+                <Calendar className={`w-4 h-4 ${isLightMode ? 'text-[#059669]' : 'text-cyan-400'}`} />
                 Go to Today Timeline
               </a>
             </div>
           </div>
         </div>
 
-        <p className={`text-xs italic ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
+        <p className={`text-xs italic ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}>
           {item.disclaimer}
         </p>
       </div>
@@ -1540,9 +1662,10 @@ ${html}
 
   return (
     <div
+      style={{ colorScheme: isLightMode ? 'light' : 'dark' }}
       className={`min-h-screen pb-28 transition-colors ${
         isLightMode
-          ? 'bg-[#F8FAFC] text-slate-900'
+          ? 'bg-[#F8F9F7] text-[#111827]'
           : 'bg-[#060913] text-slate-100'
       }`}
     >
@@ -1550,7 +1673,7 @@ ${html}
       <header
         className={`sticky top-0 z-40 backdrop-blur-xl border-b transition-colors ${
           isLightMode
-            ? 'bg-white/90 border-slate-200'
+            ? 'bg-[#F8F9F7]/92 border-[#E5E7E3]'
             : 'bg-slate-950/85 border-white/10'
         }`}
       >
@@ -1558,31 +1681,31 @@ ${html}
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             <Link
               href="/newsletter"
-              className={`h-8 inline-flex items-center gap-1.5 text-xs font-bold px-2.5 rounded-lg border whitespace-nowrap transition-colors ${
+              className={`h-8 inline-flex items-center gap-1.5 text-xs px-2.5 rounded-lg border whitespace-nowrap transition-colors ${
                 isLightMode
-                  ? 'text-cyan-800 hover:text-cyan-950 bg-cyan-50 border-cyan-200'
-                  : 'text-cyan-300 hover:text-cyan-200 bg-cyan-500/10 border-cyan-400/30'
+                  ? 'font-medium text-[#374151] hover:text-[#111827] bg-white hover:bg-[#F8F9F7] border-[#D8DCD6]'
+                  : 'font-bold text-cyan-300 hover:text-cyan-200 bg-cyan-500/10 border-cyan-400/30'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5 shrink-0" />
+              <LayoutGrid className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-[#059669]' : ''}`} />
               <span>All Editions</span>
             </Link>
             <div className="flex items-center gap-2">
               <span
-                className={`h-8 inline-flex items-center px-2.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider border whitespace-nowrap ${
+                className={`h-8 inline-flex items-center px-2.5 rounded-lg text-[11px] uppercase tracking-[0.08em] border whitespace-nowrap ${
                   isLightMode
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    : 'bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-300 border-emerald-400/30'
+                    ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20 font-semibold'
+                    : 'font-extrabold bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-300 border-emerald-400/30'
                 }`}
               >
                 Edition #{issue.issueNumber}
               </span>
               <span
                 className={`text-xs hidden md:inline whitespace-nowrap ${
-                  isLightMode ? 'text-slate-500' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
-                {issue.dateLabel} • /newsletter/{issue.shortSlug}
+                {issue.dateLabel} · /newsletter/{issue.shortSlug}
               </span>
             </div>
           </div>
@@ -1597,12 +1720,12 @@ ${html}
               title={isLightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               className={`h-8 w-8 inline-flex items-center justify-center rounded-lg border shrink-0 transition-colors cursor-pointer ${
                 isLightMode
-                  ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
+                  ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] border-[#D8DCD6]'
                   : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
               }`}
             >
               {isLightMode ? (
-                <Moon className="w-4 h-4 text-slate-700" />
+                <Moon className="w-4 h-4 text-[#374151]" />
               ) : (
                 <Sun className="w-4 h-4 text-amber-300" />
               )}
@@ -1611,15 +1734,15 @@ ${html}
             <button
               type="button"
               onClick={handleCopyShareUrl}
-              className={`h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs font-semibold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+              className={`h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                 isLightMode
-                  ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
-                  : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
+                  ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                  : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 font-semibold'
               }`}
               title={canonicalUrl}
             >
               {copiedUrl ? (
-                <Check className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
+                <Check className={`w-3.5 h-3.5 shrink-0 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`} />
               ) : (
                 <Share2 className="w-3.5 h-3.5 shrink-0" />
               )}
@@ -1633,19 +1756,21 @@ ${html}
             <div
               className={`h-8 inline-flex items-center rounded-lg p-0.5 border shrink-0 ${
                 isLightMode
-                  ? 'bg-slate-100 border-slate-200'
+                  ? 'bg-white border-[#D8DCD6]'
                   : 'bg-slate-900 border-white/10'
               }`}
             >
               <button
                 type="button"
                 onClick={() => setPageMode('web_canonical')}
-                className={`h-full inline-flex items-center gap-1 px-2.5 rounded-md text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`h-full inline-flex items-center gap-1 px-2.5 rounded-md text-xs whitespace-nowrap transition-all cursor-pointer ${
                   pageMode === 'web_canonical'
-                    ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-xs'
+                    ? isLightMode
+                      ? 'bg-[#111827] text-white font-semibold'
+                      : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold shadow-xs'
                     : isLightMode
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'text-[#6B7280] hover:text-[#111827] font-medium'
+                      : 'text-slate-300 hover:text-white font-bold'
                 }`}
               >
                 <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -1654,12 +1779,14 @@ ${html}
               <button
                 type="button"
                 onClick={() => setPageMode('beehiiv_studio')}
-                className={`h-full inline-flex items-center gap-1 px-2.5 rounded-md text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`h-full inline-flex items-center gap-1 px-2.5 rounded-md text-xs whitespace-nowrap transition-all cursor-pointer ${
                   pageMode === 'beehiiv_studio'
-                    ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-xs'
+                    ? isLightMode
+                      ? 'bg-[#111827] text-white font-semibold'
+                      : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-bold shadow-xs'
                     : isLightMode
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-slate-300 hover:text-white'
+                      ? 'text-[#6B7280] hover:text-[#111827] font-medium'
+                      : 'text-slate-300 hover:text-white font-bold'
                 }`}
               >
                 <Mail className="w-3.5 h-3.5 shrink-0" />
@@ -1678,30 +1805,38 @@ ${html}
           <div className="max-w-2xl mx-auto space-y-6">
             {/* Email Container (Zero outer border on mobile so content goes edge-to-edge!) */}
             <div
-              className={`rounded-none sm:rounded-3xl border-0 sm:border px-3.5 py-4 sm:p-10 shadow-none sm:shadow-xl space-y-7 ${
+              className={`rounded-none sm:rounded-3xl border-0 sm:border px-3.5 py-4 sm:p-10 space-y-7 ${
                 isLightMode
-                  ? 'bg-white border-slate-200 text-slate-900'
-                  : 'bg-slate-950 border-white/15 text-slate-100'
+                  ? 'bg-white border-[#E5E7E3] text-[#111827] shadow-none sm:shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+                  : 'bg-slate-950 border-white/15 text-slate-100 shadow-none sm:shadow-xl'
               }`}
             >
               {/* Email Header & Intro */}
-              <div className="space-y-4 border-b pb-6 border-slate-500/20">
+              <div
+                className={`space-y-4 border-b pb-6 ${
+                  isLightMode ? 'border-[#E5E7E3]' : 'border-slate-500/20'
+                }`}
+              >
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-500">
-                    LEVL Weekly Longevity Roundup • {issue.dateLabel} • Edition #{issue.issueNumber}
+                  <div
+                    className={`text-[11px] uppercase tracking-[0.1em] ${
+                      isLightMode ? 'font-semibold text-[#6B7280]' : 'text-xs font-bold tracking-wider text-emerald-500'
+                    }`}
+                  >
+                    LEVL Weekly Longevity Roundup · {issue.dateLabel} · Edition #{issue.issueNumber}
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyBeehiivRich}
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs border transition-colors cursor-pointer ${
                       isLightMode
-                        ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
-                        : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10'
+                        ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] border-[#D8DCD6] font-medium'
+                        : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/10 font-semibold'
                     }`}
                   >
                     {copiedRich ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-500" />
+                        <Check className={`w-3.5 h-3.5 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`} />
                         <span>Copied</span>
                       </>
                     ) : (
@@ -1712,21 +1847,31 @@ ${html}
                     )}
                   </button>
                 </div>
-                <h1 className="text-3xl sm:text-4xl font-black tracking-tight">Outpace Aging</h1>
-                <p className={`text-base font-medium ${isLightMode ? 'text-slate-600' : 'text-slate-300'}`}>
+                <h1
+                  className={
+                    isLightMode
+                      ? 'font-serif text-4xl sm:text-5xl font-normal tracking-[-0.025em] text-[#111827]'
+                      : 'text-3xl sm:text-4xl font-black tracking-tight'
+                  }
+                >
+                  Outpace Aging
+                </h1>
+                <p className={`text-base font-normal ${isLightMode ? 'text-[#4B5563]' : 'font-medium text-slate-300'}`}>
                   {issue.subtitle}
                 </p>
 
                 {/* LEV State of Play + Compact 3-Card KPI Strip Image (Zero Extra Wrapper Border!) */}
                 <div className="space-y-3 pt-1">
                   <div
-                    className={`text-[11px] font-extrabold uppercase tracking-wider ${
-                      isLightMode ? 'text-emerald-800' : 'text-emerald-300'
+                    className={`text-[11px] uppercase tracking-[0.09em] ${
+                      isLightMode ? 'font-semibold text-[#047857]' : 'font-extrabold tracking-wider text-emerald-300'
                     }`}
                   >
-                    🚀 Longevity Escape Velocity (LEV) State of Play
+                    {isLightMode
+                      ? 'Longevity Escape Velocity (LEV) State of Play'
+                      : '🚀 Longevity Escape Velocity (LEV) State of Play'}
                   </div>
-                  <p className={`text-sm leading-relaxed ${isLightMode ? 'text-slate-800' : 'text-slate-200'}`}>
+                  <p className={`text-sm leading-relaxed ${isLightMode ? 'text-[#374151]' : 'text-slate-200'}`}>
                     {issue.levStateOfPlayParagraph}
                   </p>
                   <img
@@ -1737,7 +1882,7 @@ ${html}
                 </div>
 
                 {/* Rest of Intro right after */}
-                <p className={`text-sm sm:text-base leading-relaxed pt-1 ${isLightMode ? 'text-slate-700' : 'text-slate-200'}`}>
+                <p className={`text-sm sm:text-base leading-relaxed pt-1 ${isLightMode ? 'text-[#374151]' : 'text-slate-200'}`}>
                   {issue.introSummaryParagraph}
                 </p>
               </div>
@@ -1748,29 +1893,39 @@ ${html}
                   <article
                     key={study.id}
                     className={`space-y-3.5 pb-8 border-b ${
-                      isLightMode ? 'border-slate-200' : 'border-white/10'
+                      isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                      <span className={`font-bold uppercase tracking-wider ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
-                        Study #{study.number} • {study.journal} ({study.publishDate})
+                      <span
+                        className={`uppercase tracking-[0.08em] ${
+                          isLightMode ? 'font-semibold text-[#6B7280]' : 'font-bold text-slate-400'
+                        }`}
+                      >
+                        Study #{study.number} · {study.journal} ({study.publishDate})
                       </span>
                       <span
-                        className={`px-2.5 py-0.5 rounded-full font-extrabold border ${
+                        className={`px-2.5 py-0.5 rounded-full border ${
                           isLightMode
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                            ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20 font-semibold'
+                            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 font-extrabold'
                         }`}
                       >
                         {study.keyStatBadge}
                       </span>
                     </div>
 
-                    <h2 className="text-lg sm:text-xl font-extrabold leading-snug">
+                    <h2
+                      className={
+                        isLightMode
+                          ? 'font-serif text-xl sm:text-2xl font-medium tracking-[-0.015em] leading-snug text-[#111827]'
+                          : 'text-lg sm:text-xl font-extrabold leading-snug'
+                      }
+                    >
                       {study.number}. {study.headline}
                     </h2>
 
-                    <div className={`space-y-3 text-sm leading-relaxed ${isLightMode ? 'text-slate-700' : 'text-slate-200'}`}>
+                    <div className={`space-y-3 text-sm leading-relaxed ${isLightMode ? 'text-[#374151]' : 'text-slate-200'}`}>
                       {study.paragraphs.map((p, idx) => (
                         <p key={idx}>{p}</p>
                       ))}
@@ -1785,13 +1940,13 @@ ${html}
                       />
                     </div>
 
-                    <p className={`text-sm leading-relaxed ${isLightMode ? 'text-slate-700' : 'text-slate-300'}`}>
-                      <strong className={isLightMode ? 'text-amber-800' : 'text-amber-300'}>Limits: </strong>
+                    <p className={`text-sm leading-relaxed ${isLightMode ? 'text-[#4B5563]' : 'text-slate-300'}`}>
+                      <strong className={isLightMode ? 'text-[#111827]' : 'text-amber-300'}>Limits: </strong>
                       {study.limits}
                     </p>
 
-                    <p className={`text-sm leading-relaxed ${isLightMode ? 'text-slate-800' : 'text-slate-200'}`}>
-                      <strong className={isLightMode ? 'text-emerald-800' : 'text-emerald-300'}>Future Implications: </strong>
+                    <p className={`text-sm leading-relaxed ${isLightMode ? 'text-[#374151]' : 'text-slate-200'}`}>
+                      <strong className={isLightMode ? 'text-[#047857]' : 'text-emerald-300'}>Future Implications: </strong>
                       {study.futureImplications}
                     </p>
 
@@ -1800,7 +1955,7 @@ ${html}
                         href={study.studyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`font-bold underline ${isLightMode ? 'text-cyan-700' : 'text-cyan-300'}`}
+                        className={`font-semibold underline ${isLightMode ? 'text-[#047857] hover:text-[#065F46]' : 'font-bold text-cyan-300'}`}
                       >
                         Study link: {study.studyUrl}
                       </a>
@@ -1814,13 +1969,27 @@ ${html}
                 <section
                   key={item.id}
                   className={`space-y-4 pb-8 border-b ${
-                    isLightMode ? 'border-slate-200' : 'border-white/10'
+                    isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                   }`}
                 >
-                  <div className="text-xs font-extrabold uppercase tracking-wider text-cyan-500">
-                    {item.kind === 'protocol' ? '🧬 Protocol of the Week' : '⚡ Modality of the Week'} • {item.badgeText}
+                  <div
+                    className={`text-[11px] uppercase tracking-[0.09em] ${
+                      isLightMode ? 'font-semibold text-[#047857]' : 'text-xs font-extrabold tracking-wider text-cyan-500'
+                    }`}
+                  >
+                    {isLightMode
+                      ? `${item.kind === 'protocol' ? 'Protocol of the Week' : 'Modality of the Week'} · ${item.badgeText}`
+                      : `${item.kind === 'protocol' ? '🧬 Protocol of the Week' : '⚡ Modality of the Week'} • ${item.badgeText}`}
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-extrabold">{item.name}</h2>
+                  <h2
+                    className={
+                      isLightMode
+                        ? 'font-serif text-2xl sm:text-3xl font-medium tracking-[-0.015em] text-[#111827]'
+                        : 'text-xl sm:text-2xl font-extrabold'
+                    }
+                  >
+                    {item.name}
+                  </h2>
 
                   {/* Taller Social-Media Style Hero Cover PNG (with #Steps/Time, +Score LEVL Logo, Creator, & Hook Stats) */}
                   <img
@@ -1829,26 +1998,34 @@ ${html}
                     className="w-full h-auto rounded-2xl shadow-md block"
                   />
 
-                  <p className={`text-sm leading-relaxed ${isLightMode ? 'text-slate-700' : 'text-slate-200'}`}>
+                  <p className={`text-sm leading-relaxed ${isLightMode ? 'text-[#374151]' : 'text-slate-200'}`}>
                     <strong>Why it is included this week: </strong>
                     {item.whyIncluded}
                   </p>
 
                   {/* Numbered Steps FIRST (Before the Telemetry Graph Image) */}
                   <div className="space-y-2">
-                    <h3 className="text-sm font-extrabold uppercase tracking-wider">Numbered Steps:</h3>
+                    <h3
+                      className={`text-xs uppercase tracking-[0.08em] ${
+                        isLightMode ? 'font-semibold text-[#6B7280]' : 'text-sm font-extrabold tracking-wider'
+                      }`}
+                    >
+                      Numbered Steps:
+                    </h3>
                     {item.steps.map(step => (
                       <div
                         key={step.stepNumber}
                         className={`p-3 rounded-xl border text-xs sm:text-sm space-y-1 ${
-                          isLightMode ? 'bg-slate-50 border-slate-200' : 'bg-slate-900/80 border-white/10'
+                          isLightMode ? 'bg-[#F8F9F7] border-[#E5E7E3]' : 'bg-slate-900/80 border-white/10'
                         }`}
                       >
-                        <div className="font-bold">
-                          {step.stepNumber}. {step.title} ({step.timingAndFrequency}) —{' '}
-                          <span className="font-mono text-emerald-500">{step.optimalDoseBadge}</span>
+                        <div className={isLightMode ? 'font-semibold text-[#111827]' : 'font-bold'}>
+                          {step.stepNumber}. {step.title} ({step.timingAndFrequency}) ·{' '}
+                          <span className={`font-mono ${isLightMode ? 'text-[#047857]' : 'text-emerald-500'}`}>
+                            {step.optimalDoseBadge}
+                          </span>
                         </div>
-                        <p className={isLightMode ? 'text-slate-700' : 'text-slate-300'}>{step.optimalInstruction}</p>
+                        <p className={isLightMode ? 'text-[#4B5563]' : 'text-slate-300'}>{step.optimalInstruction}</p>
                       </div>
                     ))}
                   </div>
@@ -1866,10 +2043,18 @@ ${html}
 
               {/* Closing & About LEVL */}
               <div className="space-y-3 text-sm leading-relaxed">
-                <h3 className="text-base font-extrabold">Closing</h3>
-                <p className={isLightMode ? 'text-slate-700' : 'text-slate-200'}>{issue.closingParagraph}</p>
-                <p className={`pt-2 ${isLightMode ? 'text-slate-600' : 'text-slate-300'}`}>
-                  <strong>About LEVL: </strong>
+                <h3
+                  className={
+                    isLightMode
+                      ? 'font-serif text-xl font-medium text-[#111827]'
+                      : 'text-base font-extrabold'
+                  }
+                >
+                  Closing
+                </h3>
+                <p className={isLightMode ? 'text-[#374151]' : 'text-slate-200'}>{issue.closingParagraph}</p>
+                <p className={`pt-2 ${isLightMode ? 'text-[#4B5563]' : 'text-slate-300'}`}>
+                  <strong className={isLightMode ? 'text-[#111827]' : ''}>About LEVL: </strong>
                   {issue.aboutLevlParagraph}
                 </p>
               </div>
@@ -1879,46 +2064,49 @@ ${html}
           <>
         {/* Newsletter Hero & Opening Intro */}
         <section
-          className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y px-3.5 py-5 sm:p-10 shadow-none sm:shadow-xl space-y-6 transition-colors ${
+          className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y px-3.5 py-5 sm:p-10 space-y-6 transition-colors ${
             isLightMode
-              ? 'border-slate-200 bg-white'
-              : 'border-white/15 bg-gradient-to-b from-slate-900/95 via-slate-950 to-slate-950'
+              ? 'border-[#E5E7E3] bg-white shadow-none sm:shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+              : 'border-white/15 bg-gradient-to-b from-slate-900/95 via-slate-950 to-slate-950 shadow-none sm:shadow-xl'
           }`}
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
-                isLightMode
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              LEVL Weekly Longevity Roundup
-            </span>
-            <span className={`text-xs font-medium ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}>
-              {issue.dateLabel} • Edition #{issue.issueNumber} • {issue.readTimeLabel}
+            {isLightMode ? (
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
+                LEVL Weekly Longevity Roundup
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-emerald-500/15 text-emerald-300 border-emerald-400/30">
+                <Sparkles className="w-3.5 h-3.5" />
+                LEVL Weekly Longevity Roundup
+              </span>
+            )}
+            <span className={`text-xs font-medium ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}>
+              {issue.dateLabel} · Edition #{issue.issueNumber} · {issue.readTimeLabel}
             </span>
           </div>
 
           <div>
             <h1
-              className={`text-3xl sm:text-5xl font-black tracking-tight leading-[1.12] ${
-                isLightMode ? 'text-slate-900' : 'text-white'
-              }`}
+              className={
+                isLightMode
+                  ? 'font-serif font-normal text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.08] text-[#111827]'
+                  : 'text-3xl sm:text-5xl font-black tracking-tight leading-[1.12] text-white'
+              }
             >
               Outpace Aging
             </h1>
             <p
-              className={`mt-2 text-base sm:text-lg font-medium ${
-                isLightMode ? 'text-slate-600' : 'text-slate-300'
+              className={`mt-2.5 text-base sm:text-lg ${
+                isLightMode ? 'font-normal text-[#4B5563]' : 'font-medium text-slate-300'
               }`}
             >
               {issue.subtitle}
             </p>
           </div>
 
-          {/*Newsletter Signup in Hero (Auto-hides if reader is already subscribed) */}
+          {/* Newsletter Signup in Hero (Auto-hides if reader is already subscribed) */}
           <NewsletterSignupBanner
             isLightMode={isLightMode}
             variant="hero"
@@ -1930,21 +2118,25 @@ ${html}
           <div
             className={`p-0 sm:p-5 rounded-none sm:rounded-2xl border-0 sm:border space-y-3.5 ${
               isLightMode
-                ? 'sm:bg-emerald-50/70 sm:border-emerald-200'
+                ? 'sm:bg-[#F8F9F7] sm:border-[#E5E7E3]'
                 : 'sm:bg-gradient-to-r sm:from-emerald-950/40 sm:via-cyan-950/30 sm:to-slate-900/80 sm:border-emerald-500/30'
             }`}
           >
             <div>
               <div
-                className={`text-[11px] font-extrabold uppercase tracking-wider mb-1.5 ${
-                  isLightMode ? 'text-emerald-800' : 'text-emerald-300'
+                className={`text-[11px] uppercase mb-1.5 ${
+                  isLightMode
+                    ? 'font-semibold tracking-[0.09em] text-[#047857]'
+                    : 'font-extrabold tracking-wider text-emerald-300'
                 }`}
               >
-                🚀 Longevity Escape Velocity (LEV) State of Play
+                {isLightMode
+                  ? 'Longevity Escape Velocity (LEV) State of Play'
+                  : '🚀 Longevity Escape Velocity (LEV) State of Play'}
               </div>
               <p
                 className={`text-sm sm:text-base leading-relaxed ${
-                  isLightMode ? 'text-slate-800' : 'text-slate-100'
+                  isLightMode ? 'text-[#374151]' : 'text-slate-100'
                 }`}
               >
                 {issue.levStateOfPlayParagraph}
@@ -1962,7 +2154,7 @@ ${html}
           {/* Paragraph 2: Weekly Spotlight + Lead-in to Protocol & Modality */}
           <p
             className={`text-base sm:text-lg leading-relaxed ${
-              isLightMode ? 'text-slate-700' : 'text-slate-200'
+              isLightMode ? 'text-[#374151]' : 'text-slate-200'
             }`}
           >
             {issue.introSummaryParagraph}
@@ -1975,20 +2167,20 @@ ${html}
                 key={t.id}
                 className={`p-3.5 rounded-2xl border space-y-1 ${
                   isLightMode
-                    ? 'bg-slate-50 border-slate-200'
+                    ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                     : 'bg-slate-900/85 border-white/10'
                 }`}
               >
                 <div
-                  className={`text-xs font-bold ${
-                    isLightMode ? 'text-cyan-800' : 'text-cyan-300'
+                  className={`text-xs font-semibold ${
+                    isLightMode ? 'text-[#111827]' : 'font-bold text-cyan-300'
                   }`}
                 >
                   {t.title}
                 </div>
                 <p
                   className={`text-xs leading-relaxed ${
-                    isLightMode ? 'text-slate-600' : 'text-slate-400'
+                    isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                   }`}
                 >
                   {t.summary}
@@ -1999,13 +2191,13 @@ ${html}
 
           {/* Quick Jump Anchors */}
           <div
-            className={`pt-3 flex flex-wrap items-center gap-2 border-t ${
-              isLightMode ? 'border-slate-200' : 'border-white/10'
+            className={`pt-3.5 flex flex-wrap items-center gap-2 border-t ${
+              isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
             }`}
           >
             <span
-              className={`text-xs font-semibold mr-1 ${
-                isLightMode ? 'text-slate-500' : 'text-slate-400'
+              className={`text-xs font-medium mr-1 ${
+                isLightMode ? 'text-[#6B7280]' : 'font-semibold text-slate-400'
               }`}
             >
               Jump to:
@@ -2014,10 +2206,10 @@ ${html}
               <a
                 key={s.id}
                 href={`#${s.id}`}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition-colors ${
+                className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
                   isLightMode
-                    ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'
-                    : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
+                    ? 'bg-[#F8F9F7] hover:bg-[#ECEEE9] text-[#374151] hover:text-[#111827] border-[#E5E7E3] font-medium'
+                    : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10 font-semibold'
                 }`}
               >
                 #{s.number} {s.themeTag}
@@ -2025,23 +2217,23 @@ ${html}
             ))}
             <a
               href={`#${issue.protocolOfTheWeek.id}`}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+              className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
                 isLightMode
-                  ? 'bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-200'
-                  : 'bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border-purple-400/35'
+                  ? 'bg-[#059669]/[0.07] hover:bg-[#059669]/[0.12] text-[#047857] border-[#059669]/20 font-semibold'
+                  : 'bg-purple-500/20 hover:bg-purple-500/30 text-purple-200 border-purple-400/35 font-bold'
               }`}
             >
-              🧬 Protocol of the Week
+              {isLightMode ? 'Protocol of the Week' : '🧬 Protocol of the Week'}
             </a>
             <a
               href={`#${issue.modalityOfTheWeek.id}`}
-              className={`px-2.5 py-1 rounded-lg text-xs font-bold border transition-colors ${
+              className={`px-2.5 py-1 rounded-lg text-xs border transition-colors ${
                 isLightMode
-                  ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border-emerald-200'
-                  : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border-emerald-400/35'
+                  ? 'bg-[#059669]/[0.07] hover:bg-[#059669]/[0.12] text-[#047857] border-[#059669]/20 font-semibold'
+                  : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border-emerald-400/35 font-bold'
               }`}
             >
-              ⚡ Modality of the Week
+              {isLightMode ? 'Modality of the Week' : '⚡ Modality of the Week'}
             </a>
           </div>
         </section>
@@ -2054,35 +2246,39 @@ ${html}
               <article
                 key={study.id}
                 id={study.id}
-                className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y bg-gradient-to-b px-3.5 py-5 sm:p-8 shadow-none sm:shadow-xl transition-colors ${
+                className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y px-3.5 py-5 sm:p-8 transition-colors ${
                   isLightMode
-                    ? `${style.lightBorder} ${style.lightGlow}`
-                    : `${style.border} ${style.glow}`
+                    ? `${style.lightBorder} ${style.lightGlow} shadow-none sm:shadow-[0_1px_2px_rgba(17,24,39,0.03)]`
+                    : `bg-gradient-to-b ${style.border} ${style.glow} shadow-none sm:shadow-xl`
                 }`}
               >
                 {/* Study Meta Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <div className="flex items-center gap-2.5">
                     <span
-                      className={`w-7 h-7 rounded-full border flex items-center justify-center text-xs font-black ${
-                        isLightMode ? style.lightNumberBg : style.numberBg
+                      className={`w-7 h-7 rounded-full border flex items-center justify-center text-xs ${
+                        isLightMode
+                          ? `${style.lightNumberBg} font-semibold`
+                          : `${style.numberBg} font-black`
                       }`}
                     >
                       {study.number}
                     </span>
                     <span
-                      className={`text-xs font-bold uppercase tracking-wider ${
-                        isLightMode ? 'text-slate-600' : 'text-slate-300'
+                      className={`text-[11px] uppercase ${
+                        isLightMode
+                          ? 'font-semibold tracking-[0.09em] text-[#6B7280]'
+                          : 'text-xs font-bold tracking-wider text-slate-300'
                       }`}
                     >
-                      {study.journal} • {study.publishDate}
+                      {study.journal} · {study.publishDate}
                     </span>
                   </div>
                   <span
-                    className={`px-3 py-1 rounded-full text-xs font-extrabold border ${
+                    className={`px-3 py-1 rounded-full text-xs border ${
                       isLightMode
-                        ? `${style.lightBadgeBg} ${style.lightBadgeText}`
-                        : `${style.badgeBg} ${style.badgeText}`
+                        ? `${style.lightBadgeBg} ${style.lightBadgeText} font-semibold`
+                        : `${style.badgeBg} ${style.badgeText} font-extrabold`
                     }`}
                   >
                     {study.keyStatBadge}
@@ -2091,9 +2287,11 @@ ${html}
 
                 {/* Numbered Headline */}
                 <h2
-                  className={`text-xl sm:text-2xl font-extrabold leading-snug ${
-                    isLightMode ? 'text-slate-900' : 'text-white'
-                  }`}
+                  className={
+                    isLightMode
+                      ? 'font-serif text-2xl sm:text-[28px] font-medium tracking-[-0.015em] leading-[1.22] text-[#111827]'
+                      : 'text-xl sm:text-2xl font-extrabold leading-snug text-white'
+                  }
                 >
                   {study.number}. {study.headline}
                 </h2>
@@ -2101,7 +2299,7 @@ ${html}
                 {/* 3 Core Paragraphs (Question, Method, Findings) */}
                 <div
                   className={`mt-4 space-y-4 text-sm sm:text-base leading-relaxed ${
-                    isLightMode ? 'text-slate-700' : 'text-slate-200'
+                    isLightMode ? 'text-[#374151]' : 'text-slate-200'
                   }`}
                 >
                   {study.paragraphs.map((p, idx) => (
@@ -2121,18 +2319,18 @@ ${html}
                   <div
                     className={`p-4 rounded-2xl border ${
                       isLightMode
-                        ? 'bg-amber-50/60 border-amber-200'
+                        ? 'bg-[#F8F9F7] border-[#E5E7E3] border-l-2 border-l-[#9CA3AF]'
                         : 'bg-slate-900/90 border-white/10'
                     }`}
                   >
                     <p
                       className={`text-sm sm:text-base leading-relaxed ${
-                        isLightMode ? 'text-slate-700' : 'text-slate-300'
+                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                       }`}
                     >
                       <span
-                        className={`font-bold ${
-                          isLightMode ? 'text-amber-800' : 'text-amber-300'
+                        className={`font-semibold ${
+                          isLightMode ? 'text-[#111827]' : 'font-bold text-amber-300'
                         }`}
                       >
                         Limits:{' '}
@@ -2144,18 +2342,18 @@ ${html}
                   <div
                     className={`p-4 rounded-2xl border ${
                       isLightMode
-                        ? 'bg-emerald-50/70 border-emerald-200'
+                        ? 'bg-[#F8F9F7] border-[#E5E7E3] border-l-2 border-l-[#059669]'
                         : 'bg-emerald-950/25 border-emerald-500/30'
                     }`}
                   >
                     <p
                       className={`text-sm sm:text-base leading-relaxed ${
-                        isLightMode ? 'text-slate-800' : 'text-slate-100'
+                        isLightMode ? 'text-[#374151]' : 'text-slate-100'
                       }`}
                     >
                       <span
-                        className={`font-bold ${
-                          isLightMode ? 'text-emerald-800' : 'text-emerald-300'
+                        className={`font-semibold ${
+                          isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-300'
                         }`}
                       >
                         Future Implications:{' '}
@@ -2168,11 +2366,11 @@ ${html}
                 {/* Primary Source Link */}
                 <div
                   className={`mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-xs ${
-                    isLightMode ? 'border-slate-200' : 'border-white/10'
+                    isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                   }`}
                 >
                   <span
-                    className={`font-mono ${isLightMode ? 'text-slate-500' : 'text-slate-400'}`}
+                    className={`font-mono ${isLightMode ? 'text-[#6B7280]' : 'text-slate-400'}`}
                   >
                     {study.doiLabel}
                   </span>
@@ -2180,10 +2378,10 @@ ${html}
                     href={study.studyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`inline-flex items-center gap-1.5 font-bold ${
+                    className={`inline-flex items-center gap-1.5 font-semibold ${
                       isLightMode
-                        ? 'text-cyan-700 hover:text-cyan-900'
-                        : 'text-cyan-300 hover:text-cyan-200'
+                        ? 'text-[#047857] hover:text-[#065F46]'
+                        : 'font-bold text-cyan-300 hover:text-cyan-200'
                     }`}
                   >
                     Study link: {study.studyUrl}
@@ -2211,22 +2409,24 @@ ${html}
 
         {/* Closing & About LEVL */}
         <section
-          className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y px-3.5 py-5 sm:p-8 shadow-none sm:shadow-xl space-y-5 transition-colors ${
+          className={`rounded-none sm:rounded-3xl border-x-0 sm:border-x border-y px-3.5 py-5 sm:p-8 space-y-5 transition-colors ${
             isLightMode
-              ? 'border-slate-200 bg-white'
-              : 'border-white/15 bg-slate-900/90'
+              ? 'border-[#E5E7E3] bg-white shadow-none sm:shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+              : 'border-white/15 bg-slate-900/90 shadow-none sm:shadow-xl'
           }`}
         >
           <h2
-            className={`text-xl sm:text-2xl font-extrabold ${
-              isLightMode ? 'text-slate-900' : 'text-white'
-            }`}
+            className={
+              isLightMode
+                ? 'font-serif text-2xl sm:text-3xl font-medium tracking-[-0.015em] text-[#111827]'
+                : 'text-xl sm:text-2xl font-extrabold text-white'
+            }
           >
             Closing
           </h2>
           <p
             className={`text-sm sm:text-base leading-relaxed ${
-              isLightMode ? 'text-slate-700' : 'text-slate-200'
+              isLightMode ? 'text-[#374151]' : 'text-slate-200'
             }`}
           >
             {issue.closingParagraph}
@@ -2243,16 +2443,16 @@ ${html}
           <div
             className={`p-5 rounded-2xl border space-y-3 ${
               isLightMode
-                ? 'bg-gradient-to-r from-cyan-50 via-white to-emerald-50 border-cyan-200'
+                ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                 : 'bg-gradient-to-r from-cyan-950/50 via-slate-900 to-emerald-950/40 border-cyan-500/30'
             }`}
           >
             <p
               className={`text-sm sm:text-base leading-relaxed ${
-                isLightMode ? 'text-slate-700' : 'text-slate-200'
+                isLightMode ? 'text-[#4B5563]' : 'text-slate-200'
               }`}
             >
-              <span className={`font-bold ${isLightMode ? 'text-slate-900' : 'text-white'}`}>
+              <span className={`font-semibold ${isLightMode ? 'text-[#111827]' : 'font-bold text-white'}`}>
                 About LEVL:{' '}
               </span>
               {issue.aboutLevlParagraph}
@@ -2260,31 +2460,35 @@ ${html}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href="/newsletter"
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm border transition-colors ${
                   isLightMode
-                    ? 'bg-white text-cyan-800 hover:bg-slate-50 border-cyan-300'
-                    : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30'
+                    ? 'bg-white text-[#374151] hover:bg-[#F8F9F7] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                    : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30 font-bold'
                 }`}
               >
-                <LayoutGrid className="w-4 h-4" />
+                <LayoutGrid className={`w-4 h-4 ${isLightMode ? 'text-[#059669]' : ''}`} />
                 Browse All Newsletter Editions
               </Link>
               <a
                 href="/app/explore?mode=discover"
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity"
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm transition-colors ${
+                  isLightMode
+                    ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.08)]'
+                    : 'font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95'
+                }`}
               >
                 <Compass className="w-4 h-4" />
                 Explore Discovery Feed
               </a>
               <a
                 href="/app/today"
-                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border ${
+                className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm border transition-colors ${
                   isLightMode
-                    ? 'bg-slate-100 text-slate-800 hover:bg-slate-200 border-slate-300'
-                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border-white/10'
+                    ? 'bg-white text-[#374151] hover:bg-[#F8F9F7] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                    : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border-white/10 font-semibold'
                 }`}
               >
-                <Calendar className={`w-4 h-4 ${isLightMode ? 'text-emerald-600' : 'text-emerald-400'}`} />
+                <Calendar className={`w-4 h-4 ${isLightMode ? 'text-[#059669]' : 'text-emerald-400'}`} />
                 Open My Today Routine
               </a>
             </div>

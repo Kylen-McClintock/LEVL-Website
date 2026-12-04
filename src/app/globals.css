@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: var(--font-outfit);
+  --font-serif: var(--font-editorial-serif), Georgia, "Iowan Old Style", Cambria, "Times New Roman", Times, serif;
 
   --color-brand-dark: #050505;
   --color-brand-purple: #4c1d95;
@@ -387,21 +388,27 @@ input.quiz-email-input.user-valid-fallback {
 @container newsletter-cta (min-width: 44rem) {
   .newsletter-cta-card {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    align-items: center;
+    grid-template-rows: auto auto;
+    align-content: center;
     column-gap: 2.5rem;
-    row-gap: 0.75rem;
+    row-gap: 0.4rem;
   }
 
   .newsletter-cta-card > header {
     grid-column: 1;
+    grid-row: 1;
+    align-self: end;
   }
 
   .newsletter-cta-card > p {
     grid-column: 1;
+    grid-row: 2;
+    align-self: start;
   }
 
   .newsletter-cta-card > footer {
     grid-column: 2;
     grid-row: 1 / span 2;
+    align-self: center;
   }
 }

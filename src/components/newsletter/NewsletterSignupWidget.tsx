@@ -98,10 +98,10 @@ export function NewsletterHeaderSubscribeButton({
         type="button"
         onClick={() => window.dispatchEvent(new CustomEvent('levl_open_newsletter_signup'))}
         title="You're subscribed to Outpace Aging (click to add another email)"
-        className={`h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs font-bold border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+        className={`h-8 inline-flex items-center justify-center gap-1.5 px-2.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
           isLightMode
-            ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:bg-emerald-500/25'
+            ? 'bg-white text-[#047857] border-[#D8DCD6] hover:bg-[#F8F9F7] font-medium'
+            : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 hover:bg-emerald-500/25 font-bold'
         }`}
       >
         <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
@@ -114,7 +114,11 @@ export function NewsletterHeaderSubscribeButton({
     <button
       type="button"
       onClick={handleScrollToSignup}
-      className="h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs font-extrabold whitespace-nowrap shrink-0 bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity shadow cursor-pointer"
+      className={`h-8 inline-flex items-center justify-center gap-1.5 px-3 rounded-lg text-xs whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+        isLightMode
+          ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.08)]'
+          : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold hover:opacity-95 shadow'
+      }`}
     >
       <Mail className="w-3.5 h-3.5 shrink-0" />
       <span>Subscribe</span>
@@ -219,12 +223,14 @@ export default function NewsletterSignupBanner({
         id="newsletter-signup-closing"
         className={`rounded-2xl border px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs ${
           isLightMode
-            ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
+            ? 'bg-[#F8F9F7] border-[#E5E7E3] text-[#111827]'
             : 'bg-emerald-950/25 border-emerald-500/30 text-emerald-200'
         }`}
       >
-        <div className="flex items-center gap-2 font-semibold">
-          <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+        <div className="flex items-center gap-2 font-medium">
+          <CheckCircle2
+            className={`w-4 h-4 shrink-0 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`}
+          />
           <span>
             You&apos;re subscribed to <strong>Outpace Aging</strong>
             {subscribedEmail && subscribedEmail !== 'subscriber@beehiiv'
@@ -239,8 +245,8 @@ export default function NewsletterSignupBanner({
             clearSubscribed()
             setForceShowForm(true)
           }}
-          className={`underline font-bold cursor-pointer ${
-            isLightMode ? 'text-emerald-800 hover:text-emerald-950' : 'text-emerald-300 hover:text-white'
+          className={`underline font-semibold cursor-pointer ${
+            isLightMode ? 'text-[#047857] hover:text-[#065F46]' : 'text-emerald-300 hover:text-white font-bold'
           }`}
         >
           Subscribe another email
@@ -254,7 +260,7 @@ export default function NewsletterSignupBanner({
       id={variant === 'hero' ? 'newsletter-signup-hero' : 'newsletter-signup-closing'}
       className={`rounded-2xl border p-4 sm:p-5 transition-colors ${
         isLightMode
-          ? 'bg-gradient-to-r from-emerald-50/90 via-white to-cyan-50/90 border-emerald-200 shadow-xs'
+          ? 'bg-[#F8F9F7] border-[#E5E7E3]'
           : 'bg-gradient-to-r from-emerald-950/45 via-slate-900/95 to-cyan-950/35 border-emerald-500/35'
       }`}
     >
@@ -265,18 +271,20 @@ export default function NewsletterSignupBanner({
           className="flex flex-wrap items-center justify-between gap-3 py-1"
         >
           <div className="flex items-center gap-2.5">
-            <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+            <CheckCircle2
+              className={`w-5 h-5 shrink-0 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`}
+            />
             <div>
               <div
-                className={`text-sm sm:text-base font-extrabold ${
-                  isLightMode ? 'text-slate-900' : 'text-white'
+                className={`text-sm sm:text-base ${
+                  isLightMode ? 'font-semibold text-[#111827]' : 'font-extrabold text-white'
                 }`}
               >
                 You&apos;re subscribed to Outpace Aging!
               </div>
               <p
                 className={`text-xs ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-300'
+                  isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                 }`}
               >
                 Every Thursday you&apos;ll receive the 5 most important primary-source longevity breakthroughs + 1 Protocol &amp; 1 Modality.
@@ -295,19 +303,21 @@ export default function NewsletterSignupBanner({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor={inputId}
-              className={`text-xs sm:text-sm font-extrabold flex items-center gap-1.5 ${
-                isLightMode ? 'text-slate-900' : 'text-white'
+              className={`text-xs sm:text-sm flex items-center gap-1.5 ${
+                isLightMode ? 'font-semibold text-[#111827]' : 'font-extrabold text-white'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-emerald-500 shrink-0" />
+              <Sparkles
+                className={`w-4 h-4 shrink-0 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`}
+              />
               Get Outpace Aging in Your Inbox Every Thursday (Free)
             </label>
             <span
               className={`text-[11px] font-medium ${
-                isLightMode ? 'text-slate-500' : 'text-slate-400'
+                isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
               }`}
             >
-              5 peer-reviewed studies • 1 Protocol • 1 Modality • Unsubscribe anytime
+              5 peer-reviewed studies · 1 Protocol · 1 Modality · Unsubscribe anytime
             </span>
           </div>
 
@@ -329,21 +339,25 @@ export default function NewsletterSignupBanner({
               aria-describedby={errorMessage ? feedbackId : undefined}
               aria-invalid={Boolean(errorMessage)}
               placeholder="you@domain.com"
-              className={`flex-1 min-h-12 px-4 py-2.5 rounded-xl border text-base focus:outline-none focus:ring-2 focus:ring-emerald-400/60 transition-colors ${
+              className={`min-w-0 flex-1 min-h-12 px-4 py-2.5 rounded-xl border text-base focus:outline-none focus:ring-2 transition-colors ${
                 errorMessage
                   ? isLightMode
-                    ? 'bg-white border-rose-400 text-slate-900'
-                    : 'bg-slate-950 border-rose-500/70 text-white'
+                    ? 'bg-white border-[#BE123C] text-[#111827] focus:ring-[#BE123C]/25'
+                    : 'bg-slate-950 border-rose-500/70 text-white focus:ring-emerald-400/60'
                   : isLightMode
-                    ? 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
-                    : 'bg-slate-950/90 border-white/15 text-white placeholder:text-slate-500'
+                    ? 'bg-white border-[#D8DCD6] text-[#111827] placeholder:text-[#9CA3AF] focus:border-[#059669] focus:ring-[#059669]/20'
+                    : 'bg-slate-950/90 border-white/15 text-white placeholder:text-slate-500 focus:ring-emerald-400/60'
               }`}
             />
 
             <button
               type="submit"
               disabled={status === 'submitting'}
-              className="min-h-12 px-5 py-2.5 rounded-xl text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 disabled:opacity-60 transition-opacity shadow-md inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              className={`min-h-12 px-5 py-2.5 rounded-xl text-sm disabled:opacity-60 transition-colors inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 ${
+                isLightMode
+                  ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.08)]'
+                  : 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-extrabold hover:opacity-95 shadow-md'
+              }`}
             >
               <Mail className="w-4 h-4" />
               <span>{status === 'submitting' ? 'Subscribing...' : 'Subscribe Free'}</span>
@@ -355,7 +369,7 @@ export default function NewsletterSignupBanner({
             {errorMessage && (
               <p
                 className={`text-xs font-semibold flex items-center gap-1.5 ${
-                  isLightMode ? 'text-rose-700' : 'text-rose-400'
+                  isLightMode ? 'text-[#BE123C]' : 'text-rose-400'
                 }`}
               >
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />

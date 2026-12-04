@@ -145,9 +145,10 @@ export default function OutpaceAgingCatalogPage() {
 
   return (
     <div
+      style={{ colorScheme: isLightMode ? 'light' : 'dark' }}
       className={`min-h-screen pb-28 transition-colors ${
         isLightMode
-          ? 'bg-[#F8FAFC] text-slate-900'
+          ? 'bg-[#F8F9F7] text-[#111827]'
           : 'bg-[#060913] text-slate-100'
       }`}
     >
@@ -155,7 +156,7 @@ export default function OutpaceAgingCatalogPage() {
       <header
         className={`sticky top-0 z-40 backdrop-blur-xl border-b transition-colors ${
           isLightMode
-            ? 'bg-white/90 border-slate-200'
+            ? 'bg-[#F8F9F7]/92 border-[#E5E7E3]'
             : 'bg-slate-950/85 border-white/10'
         }`}
       >
@@ -178,22 +179,22 @@ export default function OutpaceAgingCatalogPage() {
             <span
               aria-hidden="true"
               className={`h-4 w-px shrink-0 ${
-                isLightMode ? 'bg-slate-300' : 'bg-white/15'
+                isLightMode ? 'bg-[#D8DCD6]' : 'bg-white/15'
               }`}
             />
             <div className="flex items-center gap-2">
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold uppercase tracking-wider border ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] uppercase tracking-[0.08em] border ${
                   isLightMode
-                    ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                    : 'bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-300 border-emerald-400/30'
+                    ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20 font-semibold'
+                    : 'font-extrabold tracking-wider bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 text-emerald-300 border-emerald-400/30'
                 }`}
               >
                 Outpace Aging Catalog
               </span>
               <span
                 className={`text-xs hidden sm:inline ${
-                  isLightMode ? 'text-slate-500' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
                 levlhealth.com/newsletter
@@ -211,12 +212,12 @@ export default function OutpaceAgingCatalogPage() {
               title={isLightMode ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
               className={`h-8 w-8 inline-flex items-center justify-center rounded-lg border shrink-0 transition-colors cursor-pointer ${
                 isLightMode
-                  ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
+                  ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] border-[#D8DCD6]'
                   : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
               }`}
             >
               {isLightMode ? (
-                <Moon className="w-4 h-4 text-slate-700" />
+                <Moon className="w-4 h-4 text-[#374151]" />
               ) : (
                 <Sun className="w-4 h-4 text-amber-300" />
               )}
@@ -226,10 +227,10 @@ export default function OutpaceAgingCatalogPage() {
 
             <Link
               href={`/newsletter/${OUTPACE_AGING_ISSUES[0].shortSlug}`}
-              className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-bold border whitespace-nowrap transition-colors ${
+              className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs border whitespace-nowrap transition-colors ${
                 isLightMode
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
-                  : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/35 hover:bg-emerald-500/25'
+                  ? 'bg-white text-[#047857] border-[#D8DCD6] hover:bg-[#F8F9F7] font-semibold'
+                  : 'font-bold bg-emerald-500/15 text-emerald-300 border-emerald-400/35 hover:bg-emerald-500/25'
               }`}
             >
               <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -237,10 +238,10 @@ export default function OutpaceAgingCatalogPage() {
             </Link>
             <Link
               href={`/newsletter/${OUTPACE_AGING_ISSUES[0].shortSlug}?mode=email`}
-              className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs font-bold border whitespace-nowrap transition-colors ${
+              className={`h-8 inline-flex items-center gap-1.5 px-2.5 rounded-lg text-xs border whitespace-nowrap transition-colors ${
                 isLightMode
-                  ? 'bg-slate-100 text-slate-800 border-slate-300 hover:bg-slate-200'
-                  : 'bg-white/5 text-slate-200 border-white/10 hover:bg-white/10'
+                  ? 'bg-white text-[#374151] hover:text-[#111827] border-[#D8DCD6] hover:bg-[#F8F9F7] font-medium'
+                  : 'font-bold bg-white/5 text-slate-200 border-white/10 hover:bg-white/10'
               }`}
             >
               <Mail className="w-3.5 h-3.5 shrink-0" />
@@ -253,33 +254,36 @@ export default function OutpaceAgingCatalogPage() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
         {/* Catalog Hero Masthead */}
         <section
-          className={`relative overflow-hidden rounded-3xl border p-6 sm:p-10 shadow-xl transition-colors ${
+          className={`relative overflow-hidden rounded-3xl border p-6 sm:p-10 transition-colors ${
             isLightMode
-              ? 'border-slate-200 bg-white'
-              : 'border-white/15 bg-gradient-to-br from-slate-900 via-slate-950 to-[#071120]'
+              ? 'border-[#E5E7E3] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+              : 'border-white/15 bg-gradient-to-br from-slate-900 via-slate-950 to-[#071120] shadow-xl'
           }`}
         >
           <div className="max-w-3xl space-y-4">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border ${
-                isLightMode
-                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                  : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              LEVL Weekly Longevity Roundup • Interactive Archive
-            </div>
+            {isLightMode ? (
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B7280]">
+                <Sparkles className="w-3.5 h-3.5 text-[#059669]" />
+                LEVL Weekly Longevity Roundup · Interactive Archive
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border bg-emerald-500/15 text-emerald-300 border-emerald-400/30">
+                <Sparkles className="w-3.5 h-3.5" />
+                LEVL Weekly Longevity Roundup • Interactive Archive
+              </div>
+            )}
             <h1
-              className={`text-3xl sm:text-5xl font-black tracking-tight leading-[1.1] ${
-                isLightMode ? 'text-slate-900' : 'text-white'
-              }`}
+              className={
+                isLightMode
+                  ? 'font-serif font-normal text-4xl sm:text-5xl tracking-[-0.025em] leading-[1.08] text-[#111827]'
+                  : 'text-3xl sm:text-5xl font-black tracking-tight leading-[1.1] text-white'
+              }
             >
               Outpace Aging
             </h1>
             <p
               className={`text-base sm:text-lg leading-relaxed ${
-                isLightMode ? 'text-slate-600' : 'text-slate-300'
+                isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
               }`}
             >
               Every week, we distill the five most important primary-source breakthroughs in longevity science into interactive biological telemetry curves, plain-English mechanisms, and one Protocol + one Modality you can launch directly in the LEVL app to slow your pace of aging and reach longevity escape velocity.
@@ -298,92 +302,92 @@ export default function OutpaceAgingCatalogPage() {
           {/* 4 Archive Pillar Badges */}
           <div
             className={`grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6 pt-6 border-t ${
-              isLightMode ? 'border-slate-200' : 'border-white/10'
+              isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
             }`}
           >
             <div
               className={`p-3.5 rounded-2xl border ${
                 isLightMode
-                  ? 'bg-slate-50 border-slate-200'
+                  ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                   : 'bg-slate-900/80 border-white/10'
               }`}
             >
               <div
-                className={`text-xs font-extrabold ${
-                  isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                className={`text-xs ${
+                  isLightMode ? 'font-semibold text-[#047857]' : 'font-extrabold text-emerald-300'
                 }`}
               >
                 5 Breakthroughs / Week
               </div>
               <div
                 className={`text-[11px] mt-0.5 ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
-                100% primary-source verified with direct DOIs & plain-fact limits
+                100% primary-source verified with direct DOIs &amp; plain-fact limits
               </div>
             </div>
             <div
               className={`p-3.5 rounded-2xl border ${
                 isLightMode
-                  ? 'bg-slate-50 border-slate-200'
+                  ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                   : 'bg-slate-900/80 border-white/10'
               }`}
             >
               <div
-                className={`text-xs font-extrabold ${
-                  isLightMode ? 'text-cyan-700' : 'text-cyan-300'
+                className={`text-xs ${
+                  isLightMode ? 'font-semibold text-[#111827]' : 'font-extrabold text-cyan-300'
                 }`}
               >
                 Interactive LEVL Telemetry
               </div>
               <div
                 className={`text-[11px] mt-0.5 ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
-                Toggle between plain-English curves, Geek Mode cascades & trial data
+                Toggle between plain-English curves, Geek Mode cascades &amp; trial data
               </div>
             </div>
             <div
               className={`p-3.5 rounded-2xl border ${
                 isLightMode
-                  ? 'bg-slate-50 border-slate-200'
+                  ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                   : 'bg-slate-900/80 border-white/10'
               }`}
             >
               <div
-                className={`text-xs font-extrabold ${
-                  isLightMode ? 'text-purple-700' : 'text-purple-300'
+                className={`text-xs ${
+                  isLightMode ? 'font-semibold text-[#111827]' : 'font-extrabold text-purple-300'
                 }`}
               >
                 1 Protocol + 1 Modality
               </div>
               <div
                 className={`text-[11px] mt-0.5 ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
-                Hero visuals, hook stats & Beginner vs. Optimal dosing in every issue
+                Hero visuals, hook stats &amp; Beginner vs. Optimal dosing in every issue
               </div>
             </div>
             <div
               className={`p-3.5 rounded-2xl border ${
                 isLightMode
-                  ? 'bg-slate-50 border-slate-200'
+                  ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                   : 'bg-slate-900/80 border-white/10'
               }`}
             >
               <div
-                className={`text-xs font-extrabold ${
-                  isLightMode ? 'text-amber-700' : 'text-amber-300'
+                className={`text-xs ${
+                  isLightMode ? 'font-semibold text-[#111827]' : 'font-extrabold text-amber-300'
                 }`}
               >
                 Unique Weekly URLs
               </div>
               <div
                 className={`text-[11px] mt-0.5 ${
-                  isLightMode ? 'text-slate-600' : 'text-slate-400'
+                  isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                 }`}
               >
                 Clean permanent links (/newsletter/{OUTPACE_AGING_ISSUES[0].shortSlug}) + Simple Email View
@@ -401,87 +405,121 @@ export default function OutpaceAgingCatalogPage() {
 
         {/* Catalog Controls: View Tabs + Search + Theme Filter */}
         <section
-          className={`rounded-2xl border p-4 space-y-4 transition-colors ${
+          className={`rounded-2xl border p-4 sm:px-5 space-y-4 transition-colors ${
             isLightMode
-              ? 'border-slate-200 bg-white shadow-xs'
+              ? 'border-[#E5E7E3] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
               : 'border-white/10 bg-slate-900/80'
           }`}
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div
+            className={`flex flex-col md:flex-row md:items-end justify-between gap-3 ${
+              isLightMode ? 'border-b border-[#E5E7E3] pb-0' : ''
+            }`}
+          >
             {/* 3 Catalog Lenses */}
             <div
-              className={`inline-flex rounded-xl p-1 border self-start ${
+              role="tablist"
+              aria-label="Catalog views"
+              className={
                 isLightMode
-                  ? 'bg-slate-100 border-slate-200'
-                  : 'bg-slate-950 border-white/10'
-              }`}
+                  ? 'flex flex-wrap items-center gap-6'
+                  : 'inline-flex rounded-xl p-1 border self-start bg-slate-950 border-white/10'
+              }
             >
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'editions'}
                 onClick={() => setActiveTab('editions')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'editions'
-                    ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
-                    : isLightMode
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-slate-300 hover:text-white'
-                }`}
+                className={
+                  isLightMode
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                        activeTab === 'editions'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        activeTab === 'editions'
+                          ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
+                          : 'text-slate-300 hover:text-white'
+                      }`
+                }
               >
                 <BookOpen className="w-3.5 h-3.5" />
                 Weekly Editions ({OUTPACE_AGING_ISSUES.length})
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'studies'}
                 onClick={() => setActiveTab('studies')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'studies'
-                    ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
-                    : isLightMode
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-slate-300 hover:text-white'
-                }`}
+                className={
+                  isLightMode
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                        activeTab === 'studies'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        activeTab === 'studies'
+                          ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
+                          : 'text-slate-300 hover:text-white'
+                      }`
+                }
               >
                 <Microscope className="w-3.5 h-3.5" />
                 Breakthrough Studies Vault ({allStudiesFlattened.length})
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === 'protocols'}
                 onClick={() => setActiveTab('protocols')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  activeTab === 'protocols'
-                    ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
-                    : isLightMode
-                      ? 'text-slate-600 hover:text-slate-900'
-                      : 'text-slate-300 hover:text-white'
-                }`}
+                className={
+                  isLightMode
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                        activeTab === 'protocols'
+                          ? 'border-[#111827] text-[#111827] font-semibold'
+                          : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
+                      }`
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                        activeTab === 'protocols'
+                          ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
+                          : 'text-slate-300 hover:text-white'
+                      }`
+                }
               >
                 <Zap className="w-3.5 h-3.5" />
-                Featured Protocols & Modalities ({OUTPACE_AGING_ISSUES.length * 2})
+                Featured Protocols &amp; Modalities ({OUTPACE_AGING_ISSUES.length * 2})
               </button>
             </div>
 
             {/* Search Input */}
-            <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className={`relative flex-1 max-w-md ${isLightMode ? 'pb-2.5' : ''}`}>
+              <Search
+                className={`w-4 h-4 absolute left-3.5 ${
+                  isLightMode ? 'text-[#9CA3AF] top-[calc(50%-5px)]' : 'text-slate-400 top-1/2'
+                } -translate-y-1/2`}
+              />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search studies, molecules (SRSF1, NAD+, vanadyl, CSF), journals, or protocols..."
-                className={`w-full pl-9 pr-4 py-2 rounded-xl border text-xs sm:text-sm focus:outline-none focus:border-cyan-400/50 ${
+                className={`w-full pl-9 pr-4 py-2 rounded-xl border text-xs sm:text-sm focus:outline-none transition-colors ${
                   isLightMode
-                    ? 'bg-slate-50 border-slate-300 text-slate-900 placeholder:text-slate-400'
-                    : 'bg-slate-950 border-white/10 text-white placeholder:text-slate-500'
+                    ? 'bg-[#F8F9F7] border-[#D8DCD6] text-[#111827] placeholder:text-[#9CA3AF] focus:bg-white focus:border-[#059669]'
+                    : 'bg-slate-950 border-white/10 text-white placeholder:text-slate-500 focus:border-cyan-400/50'
                 }`}
               />
             </div>
           </div>
 
           {/* Theme Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+          <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
             <span
-              className={`text-[11px] font-semibold uppercase tracking-wider mr-1 ${
-                isLightMode ? 'text-slate-500' : 'text-slate-400'
+              className={`text-[11px] font-semibold uppercase tracking-[0.08em] mr-1 ${
+                isLightMode ? 'text-[#6B7280]' : 'text-slate-400 tracking-wider'
               }`}
             >
               Filter by Frontier Theme:
@@ -491,14 +529,14 @@ export default function OutpaceAgingCatalogPage() {
                 key={theme}
                 type="button"
                 onClick={() => setSelectedTheme(theme)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer ${
                   selectedTheme === theme
                     ? isLightMode
-                      ? 'bg-cyan-600 text-white border border-cyan-700'
-                      : 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50'
+                      ? 'bg-[#059669] text-white border border-[#059669] font-semibold'
+                      : 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 font-semibold'
                     : isLightMode
-                      ? 'bg-slate-100 text-slate-600 hover:text-slate-900 border border-slate-200'
-                      : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-white/5'
+                      ? 'bg-[#F8F9F7] text-[#4B5563] hover:text-[#111827] hover:bg-[#ECEEE9] border border-[#E5E7E3] font-medium'
+                      : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-white/5 font-semibold'
                 }`}
               >
                 {theme === 'all' ? 'All Themes' : theme}
@@ -518,52 +556,54 @@ export default function OutpaceAgingCatalogPage() {
               return (
                 <div
                   key={issue.slug}
-                  className={`rounded-3xl border shadow-xl transition-all ${
+                  className={`rounded-3xl border transition-all ${
                     isExpanded ? 'p-6 sm:p-8 space-y-6' : 'p-5 sm:p-6 space-y-4'
                   } ${
                     isLightMode
                       ? isLatest
-                        ? 'border-emerald-300 bg-white'
-                        : 'border-slate-200 hover:border-cyan-300 bg-white'
+                        ? 'border-[#059669]/35 bg-white shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+                        : 'border-[#E5E7E3] hover:border-[#D8DCD6] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
                       : isLatest
-                        ? 'border-emerald-500/35 bg-gradient-to-b from-slate-900/95 via-slate-950 to-slate-950'
-                        : 'border-white/15 hover:border-cyan-400/35 bg-gradient-to-b from-slate-900/80 via-slate-950 to-slate-950'
+                        ? 'border-emerald-500/35 bg-gradient-to-b from-slate-900/95 via-slate-950 to-slate-950 shadow-xl'
+                        : 'border-white/15 hover:border-cyan-400/35 bg-gradient-to-b from-slate-900/80 via-slate-950 to-slate-950 shadow-xl'
                   }`}
                 >
                   {/* Edition Top Header */}
                   <div
                     className={`flex flex-wrap items-center justify-between gap-3 ${
                       isExpanded
-                        ? `pb-4 border-b ${isLightMode ? 'border-slate-200' : 'border-white/10'}`
+                        ? `pb-4 border-b ${isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'}`
                         : ''
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2.5">
                       <span
-                        className={`px-3 py-1 rounded-full text-xs font-black uppercase tracking-wider ${
+                        className={`px-3 py-1 rounded-full text-xs uppercase tracking-[0.06em] ${
                           isLatest
-                            ? 'bg-emerald-500 text-slate-950'
+                            ? isLightMode
+                              ? 'bg-[#059669] text-white font-semibold'
+                              : 'bg-emerald-500 text-slate-950 font-black tracking-wider'
                             : isLightMode
-                              ? 'bg-slate-900 text-white'
-                              : 'bg-white/10 text-slate-100 border border-white/15'
+                              ? 'bg-[#111827] text-white font-semibold'
+                              : 'bg-white/10 text-slate-100 border border-white/15 font-black tracking-wider'
                         }`}
                       >
                         Edition #{issue.issueNumber}
-                        {isLatest ? ' • Latest Release' : ''}
+                        {isLatest ? ' · Latest Release' : ''}
                       </span>
                       <span
-                        className={`text-xs sm:text-sm font-semibold flex items-center gap-1.5 ${
-                          isLightMode ? 'text-slate-700' : 'text-slate-300'
+                        className={`text-xs sm:text-sm font-medium flex items-center gap-1.5 ${
+                          isLightMode ? 'text-[#4B5563]' : 'font-semibold text-slate-300'
                         }`}
                       >
-                        <Clock className={`w-3.5 h-3.5 ${isLightMode ? 'text-cyan-700' : 'text-cyan-400'}`} />
-                        {issue.dateLabel} • {issue.readTimeLabel}
+                        <Clock className={`w-3.5 h-3.5 ${isLightMode ? 'text-[#059669]' : 'text-cyan-400'}`} />
+                        {issue.dateLabel} · {issue.readTimeLabel}
                       </span>
                       {isExpanded && (
                         <code
                           className={`text-xs font-mono px-2.5 py-1 rounded-lg border ${
                             isLightMode
-                              ? 'text-cyan-800 bg-slate-100 border-slate-200'
+                              ? 'text-[#4B5563] bg-[#F8F9F7] border-[#E5E7E3]'
                               : 'text-cyan-300 bg-slate-900 border-white/10'
                           }`}
                         >
@@ -577,14 +617,14 @@ export default function OutpaceAgingCatalogPage() {
                         type="button"
                         onClick={() => handleCopyUrl(issue.shortSlug)}
                         title="Copy Edition URL"
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs border transition-colors cursor-pointer ${
                           isLightMode
-                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
-                            : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-white/10'
+                            ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                            : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-white/10 font-semibold'
                         }`}
                       >
                         {copiedSlug === issue.shortSlug ? (
-                          <Check className="w-3.5 h-3.5 text-emerald-500" />
+                          <Check className={`w-3.5 h-3.5 ${isLightMode ? 'text-[#059669]' : 'text-emerald-500'}`} />
                         ) : (
                           <Copy className="w-3.5 h-3.5" />
                         )}
@@ -595,10 +635,10 @@ export default function OutpaceAgingCatalogPage() {
                       <Link
                         href={`/newsletter/${issue.shortSlug}?mode=email`}
                         title="Simple Email View"
-                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs font-bold border transition-colors ${
+                        className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl text-xs border transition-colors ${
                           isLightMode
-                            ? 'bg-slate-100 hover:bg-slate-200 text-slate-800 border-slate-300'
-                            : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10'
+                            ? 'bg-white hover:bg-[#F8F9F7] text-[#374151] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                            : 'bg-white/5 hover:bg-white/10 text-slate-200 border-white/10 font-bold'
                         }`}
                       >
                         <Mail className="w-3.5 h-3.5" />
@@ -610,14 +650,14 @@ export default function OutpaceAgingCatalogPage() {
                         type="button"
                         onClick={() => toggleEditionExpanded(issue.slug)}
                         aria-expanded={isExpanded}
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 rounded-xl text-xs border transition-colors cursor-pointer ${
                           isExpanded
                             ? isLightMode
-                              ? 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300'
-                              : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/15'
+                              ? 'bg-white hover:bg-[#F8F9F7] text-[#4B5563] border-[#D8DCD6] font-medium'
+                              : 'bg-white/5 hover:bg-white/10 text-slate-300 border-white/15 font-bold'
                             : isLightMode
-                              ? 'bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border-cyan-200'
-                              : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/35'
+                              ? 'bg-white hover:bg-[#F8F9F7] text-[#047857] border-[#D8DCD6] font-semibold'
+                              : 'bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border-cyan-400/35 font-bold'
                         }`}
                       >
                         {isExpanded ? (
@@ -634,7 +674,11 @@ export default function OutpaceAgingCatalogPage() {
                       </button>
                       <Link
                         href={`/newsletter/${issue.shortSlug}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 transition-opacity shadow-lg"
+                        className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs sm:text-sm transition-colors ${
+                          isLightMode
+                            ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold shadow-[0_1px_2px_rgba(17,24,39,0.08)]'
+                            : 'font-extrabold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 hover:opacity-95 shadow-lg'
+                        }`}
                       >
                         {isExpanded ? `Read Interactive Edition #${issue.issueNumber}` : `Read Edition #${issue.issueNumber}`}
                         <ArrowRight className="w-4 h-4" />
@@ -646,11 +690,17 @@ export default function OutpaceAgingCatalogPage() {
                   <div className={isExpanded ? 'space-y-3' : 'space-y-2'}>
                     <Link href={`/newsletter/${issue.shortSlug}`} className="group block">
                       <h2
-                        className={`font-extrabold transition-colors leading-snug ${
-                          isExpanded ? 'text-2xl sm:text-3xl' : 'text-xl sm:text-2xl'
+                        className={`transition-colors leading-snug ${
+                          isExpanded
+                            ? isLightMode
+                              ? 'font-serif text-2xl sm:text-3xl font-medium tracking-[-0.015em]'
+                              : 'text-2xl sm:text-3xl font-extrabold'
+                            : isLightMode
+                              ? 'font-serif text-xl sm:text-2xl font-medium tracking-[-0.015em]'
+                              : 'text-xl sm:text-2xl font-extrabold'
                         } ${
                           isLightMode
-                            ? 'text-slate-900 group-hover:text-cyan-700'
+                            ? 'text-[#111827] group-hover:text-[#047857]'
                             : 'text-white group-hover:text-cyan-300'
                         }`}
                       >
@@ -661,7 +711,7 @@ export default function OutpaceAgingCatalogPage() {
                       className={`text-sm leading-relaxed ${
                         isExpanded ? 'sm:text-base' : 'line-clamp-2'
                       } ${
-                        isLightMode ? 'text-slate-700' : 'text-slate-300'
+                        isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                       }`}
                     >
                       {issue.introSummaryParagraph}
@@ -679,27 +729,27 @@ export default function OutpaceAgingCatalogPage() {
                             title={s.headline}
                             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs transition-all ${
                               isLightMode
-                                ? 'bg-slate-50 border-slate-200 hover:border-cyan-500 hover:bg-white text-slate-700'
+                                ? 'bg-[#F8F9F7] border-[#E5E7E3] hover:border-[#059669]/40 hover:bg-white text-[#374151]'
                                 : 'bg-slate-900/90 border-white/10 hover:border-cyan-400/50 text-slate-200'
                             }`}
                           >
                             <span
                               className={`font-mono text-[10px] font-bold ${
-                                isLightMode ? 'text-slate-400' : 'text-slate-500'
+                                isLightMode ? 'text-[#9CA3AF]' : 'text-slate-500'
                               }`}
                             >
                               #{s.number}
                             </span>
                             <span
-                              className={`font-extrabold ${
-                                isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                              className={`font-semibold ${
+                                isLightMode ? 'text-[#047857]' : 'font-extrabold text-emerald-300'
                               }`}
                             >
                               {s.keyStatBadge}
                             </span>
                             <span
                               className={`text-[11px] font-medium ${
-                                isLightMode ? 'text-slate-500' : 'text-slate-400'
+                                isLightMode ? 'text-[#6B7280]' : 'text-slate-400'
                               }`}
                             >
                               · {s.journal.split(' (')[0]}
@@ -710,35 +760,43 @@ export default function OutpaceAgingCatalogPage() {
 
                       <div
                         className={`flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t text-xs ${
-                          isLightMode ? 'border-slate-200' : 'border-white/10'
+                          isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                         }`}
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <Link
                             href={`/newsletter/${issue.shortSlug}#${issue.protocolOfTheWeek.id}`}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold transition-colors ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-medium transition-colors ${
                               isLightMode
-                                ? 'bg-purple-50 text-purple-800 border-purple-200 hover:bg-purple-100'
-                                : 'bg-purple-500/15 text-purple-200 border-purple-400/30 hover:bg-purple-500/25'
+                                ? 'bg-[#F8F9F7] text-[#111827] border-[#E5E7E3] hover:bg-[#ECEEE9]'
+                                : 'bg-purple-500/15 text-purple-200 border-purple-400/30 hover:bg-purple-500/25 font-semibold'
                             }`}
                           >
-                            <span>🧬 Protocol: {issue.protocolOfTheWeek.name}</span>
+                            <span>
+                              {isLightMode
+                                ? `Protocol: ${issue.protocolOfTheWeek.name}`
+                                : `🧬 Protocol: ${issue.protocolOfTheWeek.name}`}
+                            </span>
                           </Link>
                           <Link
                             href={`/newsletter/${issue.shortSlug}#${issue.modalityOfTheWeek.id}`}
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-semibold transition-colors ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border font-medium transition-colors ${
                               isLightMode
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
-                                : 'bg-emerald-500/15 text-emerald-200 border-emerald-400/30 hover:bg-emerald-500/25'
+                                ? 'bg-[#F8F9F7] text-[#111827] border-[#E5E7E3] hover:bg-[#ECEEE9]'
+                                : 'bg-emerald-500/15 text-emerald-200 border-emerald-400/30 hover:bg-emerald-500/25 font-semibold'
                             }`}
                           >
-                            <span>⚡ Modality: {issue.modalityOfTheWeek.name}</span>
+                            <span>
+                              {isLightMode
+                                ? `Modality: ${issue.modalityOfTheWeek.name}`
+                                : `⚡ Modality: ${issue.modalityOfTheWeek.name}`}
+                            </span>
                           </Link>
                           {issue.levSnapshot && (
                             <span
                               className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border font-mono text-[11px] font-semibold ${
                                 isLightMode
-                                  ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
+                                  ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20'
                                   : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/25'
                               }`}
                             >
@@ -750,10 +808,10 @@ export default function OutpaceAgingCatalogPage() {
                         <button
                           type="button"
                           onClick={() => toggleEditionExpanded(issue.slug)}
-                          className={`inline-flex items-center gap-1 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors cursor-pointer ${
                             isLightMode
-                              ? 'text-cyan-700 hover:text-cyan-900'
-                              : 'text-cyan-300 hover:text-cyan-200'
+                              ? 'text-[#047857] hover:text-[#065F46]'
+                              : 'font-bold text-cyan-300 hover:text-cyan-200'
                           }`}
                         >
                           <span>Show all 5 studies &amp; blueprint previews</span>
@@ -769,8 +827,10 @@ export default function OutpaceAgingCatalogPage() {
                       {/* 5 Breakthrough Studies Grid inside the Edition Card */}
                       <div className="space-y-2.5">
                         <div
-                          className={`text-xs font-bold uppercase tracking-wider ${
-                            isLightMode ? 'text-cyan-800' : 'text-cyan-300'
+                          className={`text-[11px] uppercase ${
+                            isLightMode
+                              ? 'font-semibold tracking-[0.09em] text-[#6B7280]'
+                              : 'text-xs font-bold tracking-wider text-cyan-300'
                           }`}
                         >
                           5 Primary-Source Study Briefings in This Edition (Click Any Study to Open Its Interactive Graph):
@@ -782,34 +842,34 @@ export default function OutpaceAgingCatalogPage() {
                               href={`/newsletter/${issue.shortSlug}#${s.id}`}
                               className={`group p-4 rounded-2xl border transition-all flex flex-col justify-between gap-3 ${
                                 isLightMode
-                                  ? 'bg-slate-50 border-slate-200 hover:border-cyan-500 hover:bg-white shadow-2xs'
+                                  ? 'bg-[#F8F9F7] border-[#E5E7E3] hover:border-[#059669]/40 hover:bg-white'
                                   : 'bg-slate-900/90 border-white/10 hover:border-cyan-400/50'
                               }`}
                             >
                               <div className="space-y-2">
                                 <div className="flex items-center justify-between gap-2">
                                   <span
-                                    className={`px-2 py-0.5 rounded-md text-[11px] font-bold border ${
+                                    className={`px-2 py-0.5 rounded-md text-[11px] font-medium border ${
                                       isLightMode
-                                        ? 'bg-white text-slate-700 border-slate-200'
-                                        : 'bg-white/5 text-slate-300 border-white/10'
+                                        ? 'bg-white text-[#4B5563] border-[#E5E7E3]'
+                                        : 'bg-white/5 text-slate-300 border-white/10 font-bold'
                                     }`}
                                   >
-                                    Study #{s.number} • {s.journal}
+                                    Study #{s.number} · {s.journal}
                                   </span>
                                   <span
-                                    className={`text-[11px] font-bold ${
-                                      isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                                    className={`text-[11px] font-semibold ${
+                                      isLightMode ? 'text-[#047857]' : 'font-bold text-emerald-300'
                                     }`}
                                   >
                                     {s.keyStatBadge}
                                   </span>
                                 </div>
                                 <h3
-                                  className={`text-xs sm:text-sm font-bold transition-colors leading-snug ${
+                                  className={`transition-colors leading-snug ${
                                     isLightMode
-                                      ? 'text-slate-900 group-hover:text-cyan-700'
-                                      : 'text-white group-hover:text-cyan-300'
+                                      ? 'font-serif text-sm sm:text-base font-medium text-[#111827] group-hover:text-[#047857]'
+                                      : 'text-xs sm:text-sm font-bold text-white group-hover:text-cyan-300'
                                   }`}
                                 >
                                   {s.headline}
@@ -818,11 +878,11 @@ export default function OutpaceAgingCatalogPage() {
                               <div
                                 className={`flex items-center justify-between text-[11px] font-semibold pt-2 border-t ${
                                   isLightMode
-                                    ? 'text-cyan-700 border-slate-200'
+                                    ? 'text-[#047857] border-[#E5E7E3]'
                                     : 'text-cyan-400 border-white/5'
                                 }`}
                               >
-                                <span>{s.themeTag}</span>
+                                <span className={isLightMode ? 'text-[#6B7280] font-medium' : ''}>{s.themeTag}</span>
                                 <span className="inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                                   View Graph <ArrowRight className="w-3 h-3" />
                                 </span>
@@ -839,14 +899,12 @@ export default function OutpaceAgingCatalogPage() {
                           return (
                             <div
                               key={item.id}
-                              className={`rounded-2xl border overflow-hidden flex flex-col justify-between shadow-lg ${
+                              className={`rounded-2xl border overflow-hidden flex flex-col justify-between ${
                                 isLightMode
-                                  ? isProtocol
-                                    ? 'border-purple-200 bg-slate-50/70'
-                                    : 'border-emerald-200 bg-slate-50/70'
+                                  ? 'border-[#E5E7E3] bg-[#F8F9F7]'
                                   : isProtocol
-                                    ? 'border-purple-500/35 bg-gradient-to-br from-purple-950/35 via-slate-900 to-slate-950'
-                                    : 'border-emerald-500/35 bg-gradient-to-br from-emerald-950/35 via-slate-900 to-slate-950'
+                                    ? 'border-purple-500/35 bg-gradient-to-br from-purple-950/35 via-slate-900 to-slate-950 shadow-lg'
+                                    : 'border-emerald-500/35 bg-gradient-to-br from-emerald-950/35 via-slate-900 to-slate-950 shadow-lg'
                               }`}
                             >
                               <div>
@@ -873,7 +931,11 @@ export default function OutpaceAgingCatalogPage() {
                                     </span>
                                   </div>
                                   <div className="absolute bottom-3 left-3 right-3">
-                                    <h3 className="text-lg font-black text-white leading-tight drop-shadow">
+                                    <h3
+                                      className={`text-lg text-white leading-tight drop-shadow ${
+                                        isLightMode ? 'font-serif font-medium' : 'font-black'
+                                      }`}
+                                    >
                                       {item.name}
                                     </h3>
                                   </div>
@@ -887,20 +949,20 @@ export default function OutpaceAgingCatalogPage() {
                                         key={sIdx}
                                         className={`p-2 rounded-xl border text-center ${
                                           isLightMode
-                                            ? 'bg-white border-slate-200'
+                                            ? 'bg-white border-[#E5E7E3]'
                                             : 'bg-slate-950/75 border-white/10'
                                         }`}
                                       >
                                         <div
-                                          className={`text-sm sm:text-base font-black font-mono ${
-                                            isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                                          className={`text-sm sm:text-base font-mono ${
+                                            isLightMode ? 'font-semibold text-[#047857]' : 'font-black text-emerald-300'
                                           }`}
                                         >
                                           {st.value}
                                         </div>
                                         <div
-                                          className={`text-[10px] font-bold leading-tight mt-0.5 ${
-                                            isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                          className={`text-[10px] leading-tight mt-0.5 ${
+                                            isLightMode ? 'font-medium text-[#4B5563]' : 'font-bold text-slate-300'
                                           }`}
                                         >
                                           {st.label}
@@ -911,7 +973,7 @@ export default function OutpaceAgingCatalogPage() {
 
                                   <p
                                     className={`text-xs sm:text-sm leading-relaxed ${
-                                      isLightMode ? 'text-slate-700' : 'text-slate-300'
+                                      isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                                     }`}
                                   >
                                     {item.oneLinePromise}
@@ -921,28 +983,30 @@ export default function OutpaceAgingCatalogPage() {
 
                               <div
                                 className={`px-4 py-3 border-t flex flex-wrap items-center gap-2 ${
-                                  isLightMode ? 'border-slate-200 bg-white' : 'border-white/10'
+                                  isLightMode ? 'border-[#E5E7E3] bg-white' : 'border-white/10'
                                 }`}
                               >
                                 <Link
                                   href={`/newsletter/${issue.shortSlug}#${item.id}`}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-colors ${
-                                    isProtocol
-                                      ? 'bg-purple-500 text-white hover:bg-purple-400'
-                                      : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400'
+                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs transition-colors ${
+                                    isLightMode
+                                      ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold'
+                                      : isProtocol
+                                        ? 'bg-purple-500 text-white hover:bg-purple-400 font-bold'
+                                        : 'bg-emerald-500 text-slate-950 hover:bg-emerald-400 font-bold'
                                   }`}
                                 >
                                   View Full Blueprint in Issue #{issue.issueNumber} →
                                 </Link>
                                 <a
                                   href={`/app${item.exploreDeepLink}`}
-                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border ${
+                                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs border transition-colors ${
                                     isLightMode
-                                      ? 'bg-slate-100 text-cyan-800 hover:bg-slate-200 border-slate-300'
-                                      : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30'
+                                      ? 'bg-white text-[#374151] hover:bg-[#F8F9F7] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                                      : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30 font-semibold'
                                   }`}
                                 >
-                                  <Compass className="w-3.5 h-3.5" />
+                                  <Compass className={`w-3.5 h-3.5 ${isLightMode ? 'text-[#059669]' : ''}`} />
                                   Open in LEVL Discovery
                                 </a>
                               </div>
@@ -968,48 +1032,50 @@ export default function OutpaceAgingCatalogPage() {
                 key={`${issueShortSlug}-${study.id}`}
                 className={`rounded-2xl border p-5 flex flex-col justify-between gap-4 transition-all ${
                   isLightMode
-                    ? 'border-slate-200 bg-white hover:border-cyan-400 shadow-xs'
+                    ? 'border-[#E5E7E3] bg-white hover:border-[#059669]/40 shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
                     : 'border-white/15 bg-slate-900/90 hover:border-cyan-400/40'
                 }`}
               >
                 <div className="space-y-2.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] border ${
                         isLightMode
-                          ? 'bg-cyan-50 text-cyan-800 border-cyan-200'
-                          : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30'
+                          ? 'bg-[#F8F9F7] text-[#4B5563] border-[#E5E7E3] font-medium'
+                          : 'bg-cyan-500/15 text-cyan-300 border-cyan-400/30 font-bold'
                       }`}
                     >
-                      Edition #{issueNumber} • Study #{study.number}
+                      Edition #{issueNumber} · Study #{study.number}
                     </span>
                     <span
-                      className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                      className={`px-2.5 py-0.5 rounded-full text-[11px] border ${
                         isLightMode
-                          ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                          : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+                          ? 'bg-[#059669]/[0.07] text-[#047857] border-[#059669]/20 font-semibold'
+                          : 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30 font-extrabold'
                       }`}
                     >
                       {study.keyStatBadge}
                     </span>
                   </div>
                   <div
-                    className={`text-xs font-semibold ${
-                      isLightMode ? 'text-slate-500' : 'text-slate-400'
+                    className={`text-xs font-medium ${
+                      isLightMode ? 'text-[#6B7280]' : 'font-semibold text-slate-400'
                     }`}
                   >
-                    {study.journal} • {study.publishDate} • {study.themeTag}
+                    {study.journal} · {study.publishDate} · {study.themeTag}
                   </div>
                   <h3
-                    className={`text-base sm:text-lg font-extrabold leading-snug ${
-                      isLightMode ? 'text-slate-900' : 'text-white'
-                    }`}
+                    className={
+                      isLightMode
+                        ? 'font-serif text-lg sm:text-xl font-medium tracking-[-0.015em] leading-snug text-[#111827]'
+                        : 'text-base sm:text-lg font-extrabold leading-snug text-white'
+                    }
                   >
                     {study.headline}
                   </h3>
                   <p
                     className={`text-xs sm:text-sm line-clamp-3 leading-relaxed ${
-                      isLightMode ? 'text-slate-600' : 'text-slate-300'
+                      isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                     }`}
                   >
                     {study.paragraphs[2]}
@@ -1018,12 +1084,16 @@ export default function OutpaceAgingCatalogPage() {
 
                 <div
                   className={`pt-3 border-t flex flex-wrap items-center justify-between gap-2 ${
-                    isLightMode ? 'border-slate-200' : 'border-white/10'
+                    isLightMode ? 'border-[#E5E7E3]' : 'border-white/10'
                   }`}
                 >
                   <Link
                     href={`/newsletter/${issueShortSlug}#${study.id}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950"
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs transition-colors ${
+                      isLightMode
+                        ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold'
+                        : 'font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950'
+                    }`}
                   >
                     <Activity className="w-3.5 h-3.5" />
                     Open Interactive LEVL Graph →
@@ -1034,7 +1104,7 @@ export default function OutpaceAgingCatalogPage() {
                     rel="noopener noreferrer"
                     className={`inline-flex items-center gap-1 text-xs font-semibold ${
                       isLightMode
-                        ? 'text-slate-600 hover:text-cyan-700'
+                        ? 'text-[#4B5563] hover:text-[#047857]'
                         : 'text-slate-400 hover:text-cyan-300'
                     }`}
                   >
@@ -1057,10 +1127,10 @@ export default function OutpaceAgingCatalogPage() {
             ]).map(({ issue, item }) => (
               <div
                 key={`${issue.shortSlug}-${item.id}`}
-                className={`rounded-3xl border overflow-hidden flex flex-col justify-between shadow-xl ${
+                className={`rounded-3xl border overflow-hidden flex flex-col justify-between ${
                   isLightMode
-                    ? 'border-slate-200 bg-white'
-                    : 'border-white/15 bg-slate-900/90'
+                    ? 'border-[#E5E7E3] bg-white shadow-[0_1px_2px_rgba(17,24,39,0.03)]'
+                    : 'border-white/15 bg-slate-900/90 shadow-xl'
                 }`}
               >
                 <div>
@@ -1073,7 +1143,7 @@ export default function OutpaceAgingCatalogPage() {
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/50 to-transparent" />
                     <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
                       <span className="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/30 text-purple-100 border border-purple-400/40 backdrop-blur-md">
-                        Edition #{issue.issueNumber} •{' '}
+                        Edition #{issue.issueNumber} ·{' '}
                         {item.kind === 'protocol' ? 'Protocol of the Week' : 'Modality of the Week'}
                       </span>
                       <span className="px-3 py-1 rounded-full text-xs font-black bg-emerald-500 text-slate-950">
@@ -1081,7 +1151,13 @@ export default function OutpaceAgingCatalogPage() {
                       </span>
                     </div>
                     <div className="absolute bottom-4 left-4 right-4">
-                      <h3 className="text-xl font-black text-white drop-shadow">{item.name}</h3>
+                      <h3
+                        className={`text-xl text-white drop-shadow ${
+                          isLightMode ? 'font-serif font-medium' : 'font-black'
+                        }`}
+                      >
+                        {item.name}
+                      </h3>
                     </div>
                   </div>
 
@@ -1092,20 +1168,20 @@ export default function OutpaceAgingCatalogPage() {
                           key={idx}
                           className={`p-2.5 rounded-xl border text-center ${
                             isLightMode
-                              ? 'bg-slate-50 border-slate-200'
+                              ? 'bg-[#F8F9F7] border-[#E5E7E3]'
                               : 'bg-slate-950/80 border-white/10'
                           }`}
                         >
                           <div
-                            className={`text-base font-black font-mono ${
-                              isLightMode ? 'text-emerald-700' : 'text-emerald-300'
+                            className={`text-base font-mono ${
+                              isLightMode ? 'font-semibold text-[#047857]' : 'font-black text-emerald-300'
                             }`}
                           >
                             {st.value}
                           </div>
                           <div
-                            className={`text-[11px] font-bold mt-0.5 ${
-                              isLightMode ? 'text-slate-800' : 'text-slate-200'
+                            className={`text-[11px] mt-0.5 ${
+                              isLightMode ? 'font-medium text-[#4B5563]' : 'font-bold text-slate-200'
                             }`}
                           >
                             {st.label}
@@ -1115,8 +1191,8 @@ export default function OutpaceAgingCatalogPage() {
                     </div>
 
                     <p
-                      className={`text-xs sm:text-sm font-medium leading-relaxed ${
-                        isLightMode ? 'text-slate-700' : 'text-cyan-200'
+                      className={`text-xs sm:text-sm leading-relaxed ${
+                        isLightMode ? 'text-[#374151]' : 'font-medium text-cyan-200'
                       }`}
                     >
                       {item.oneLinePromise}
@@ -1127,12 +1203,12 @@ export default function OutpaceAgingCatalogPage() {
                         <div
                           key={bIdx}
                           className={`flex items-start gap-2 text-xs ${
-                            isLightMode ? 'text-slate-600' : 'text-slate-300'
+                            isLightMode ? 'text-[#4B5563]' : 'text-slate-300'
                           }`}
                         >
                           <CheckCircle2
                             className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                              isLightMode ? 'text-emerald-600' : 'text-emerald-400'
+                              isLightMode ? 'text-[#059669]' : 'text-emerald-400'
                             }`}
                           />
                           <span>{b}</span>
@@ -1144,24 +1220,28 @@ export default function OutpaceAgingCatalogPage() {
 
                 <div
                   className={`px-6 py-4 border-t flex flex-wrap items-center justify-between gap-2 ${
-                    isLightMode ? 'border-slate-200 bg-slate-50' : 'border-white/10'
+                    isLightMode ? 'border-[#E5E7E3] bg-[#F8F9F7]' : 'border-white/10'
                   }`}
                 >
                   <Link
                     href={`/newsletter/${issue.shortSlug}#${item.id}`}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950"
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs transition-colors ${
+                      isLightMode
+                        ? 'bg-[#059669] hover:bg-[#047857] text-white font-semibold'
+                        : 'font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950'
+                    }`}
                   >
-                    Interactive Dosing & Telemetry →
+                    Interactive Dosing &amp; Telemetry →
                   </Link>
                   <a
                     href={`/app${item.exploreDeepLink}`}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs border transition-colors ${
                       isLightMode
-                        ? 'bg-white text-cyan-800 hover:bg-slate-100 border-slate-300'
-                        : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30'
+                        ? 'bg-white text-[#374151] hover:bg-[#F8F9F7] hover:text-[#111827] border-[#D8DCD6] font-medium'
+                        : 'bg-slate-800 text-cyan-300 hover:bg-slate-700 border-cyan-500/30 font-semibold'
                     }`}
                   >
-                    <Compass className="w-3.5 h-3.5" />
+                    <Compass className={`w-3.5 h-3.5 ${isLightMode ? 'text-[#059669]' : ''}`} />
                     Try in LEVL Discovery
                   </a>
                 </div>
