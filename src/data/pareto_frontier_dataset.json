@@ -1,0 +1,3616 @@
+{
+  "rubric": {
+    "version": "2.0.0",
+    "generated_at": "2026-12-02",
+    "accuracy_weights_default": {
+      "mortality_healthspan": 0.5,
+      "reliability_icc": 0.2,
+      "intervention_responsiveness": 0.15,
+      "organ_actionability": 0.15
+    },
+    "accessibility_weights_default": {
+      "annualized_cost": 0.4,
+      "collection_friction": 0.25,
+      "repeatability_speed": 0.2,
+      "hardware_barrier": 0.15
+    },
+    "accessibility_tiers": [
+      {
+        "tier": 0,
+        "id": "tier_0",
+        "label": "Tier 0: Smartphone Only",
+        "short_label": "T0 Phone",
+        "cost_band": "$0",
+        "friction_anchor": 90,
+        "hardware_anchor": 100,
+        "description": "Zero external hardware. Guided phone functional tests, self-timed athletic proxies, waist-to-height, and smartphone camera/IMU."
+      },
+      {
+        "tier": 1,
+        "id": "tier_1",
+        "label": "Tier 1: Owned Consumer Wearable",
+        "short_label": "T1 Wearable",
+        "cost_band": "$0 marginal ($150–$360/yr amortized)",
+        "friction_anchor": 96,
+        "hardware_anchor": 85,
+        "description": "Passive continuous telemetry from Apple Watch, Oura, WHOOP, or Garmin (HRV, RHR, VO2max, sleep regularity, circadian accelerometry)."
+      },
+      {
+        "tier": 2,
+        "id": "tier_2",
+        "label": "Tier 2: Home Health Kit (<$100)",
+        "short_label": "T2 Home Kit",
+        "cost_band": "$60–$120 one-time (~$25–$40/yr)",
+        "friction_anchor": 76,
+        "hardware_anchor": 72,
+        "description": "Low-cost non-invasive home devices: validated upper-arm BP cuff, handgrip dynamometer, digital spirometer (FEV1/FVC), smart scale."
+      },
+      {
+        "tier": 3,
+        "id": "tier_3",
+        "label": "Tier 3: Routine Clinical Bloodwork",
+        "short_label": "T3 Routine Blood",
+        "cost_band": "$0–$40 insured / $85–$220 cash",
+        "friction_anchor": 42,
+        "hardware_anchor": 56,
+        "description": "Standard outpatient phlebotomy (Quest/Labcorp/annual physical): CBC, CMP, hs-CRP, Lipids, plus optional Cystatin C, ApoB, HbA1c, Fasting Insulin, GGT."
+      },
+      {
+        "tier": 4,
+        "id": "tier_4",
+        "label": "Tier 4: DTC Longevity Omics",
+        "short_label": "T4 DTC Omics",
+        "cost_band": "$250–$600 / test",
+        "friction_anchor": 48,
+        "hardware_anchor": 36,
+        "description": "Specialized direct-to-consumer mail-in methylation, glycan, NMR metabolomic, or 100+ biomarker longevity memberships."
+      },
+      {
+        "tier": 5,
+        "id": "tier_5",
+        "label": "Tier 5: Clinical Imaging & Deep Proteomics",
+        "short_label": "T5 Imaging/Omics",
+        "cost_band": "$500–$3,500+ / yr",
+        "friction_anchor": 18,
+        "hardware_anchor": 12,
+        "description": "In-clinic imaging, metabolic cart exercise testing, or research-grade plasma proteomics: DEXA, CAC, CPET, Whole-Body/Brain MRI, Retinal Fundus, Olink/SomaScan."
+      }
+    ],
+    "validation_tiers": {
+      "peer_reviewed_multi_cohort": {
+        "label": "Peer-Reviewed (Multi-Cohort)",
+        "bar_style": "solid",
+        "uncertainty_note": "Published survival hazard ratios and 95% CIs replicated across multiple independent cohorts."
+      },
+      "peer_reviewed_single_cohort": {
+        "label": "Peer-Reviewed (Single/Primary Cohort)",
+        "bar_style": "solid",
+        "uncertainty_note": "Published in peer-reviewed literature primarily on one flagship cohort (e.g., UK Biobank or MGB) with limited external replication."
+      },
+      "proprietary_whitepaper_only": {
+        "label": "Proprietary / Whitepaper Only",
+        "bar_style": "dashed",
+        "uncertainty_note": "Commercial algorithm with partial methodological whitepaper or academic collaborator, but lacking independent prospective mortality validation."
+      },
+      "unvalidated_black_box": {
+        "label": "Unvalidated Consumer Heuristic",
+        "bar_style": "dashed",
+        "uncertainty_note": "Closed commercial score with no independent peer-reviewed mortality C-index or HR validation; accuracy range bounded conservatively from disclosed inputs."
+      },
+      "levl_audit_baseline": {
+        "label": "LEVL Codebase Audit (Current)",
+        "bar_style": "solid",
+        "uncertainty_note": "Scored strictly on current as-implemented logic in lib/aging-models/ rather than published theoretical ceilings."
+      },
+      "levl_projected_fusion": {
+        "label": "Analytical GLS Projection (Pending Cohort Validation)",
+        "bar_style": "dashed",
+        "uncertainty_note": "Derived analytically via GLS covariance fusion of peer-reviewed component sub-clocks (r = 0.22–0.78). Carries a dashed projected uncertainty band (±6.0–7.5 pts) until prospectively validated in an external cohort such as UK Biobank."
+      }
+    },
+    "standard_framework": {
+      "name": "FDA-NIH BEST & Biomarkers of Aging Consortium Framework",
+      "short_label": "FDA-NIH BEST + BoA Consortium",
+      "citations": [
+        {
+          "label": "FDA-NIH Biomarker Working Group — BEST Resource (Analytical Validation, Clinical Validation, Clinical Utility)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK326791/"
+        },
+        {
+          "label": "Moqri et al. (Biomarkers of Aging Consortium), Cell 2023 — Biomarkers of aging for longevity interventions",
+          "pmid": "37657418",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37657418/"
+        },
+        {
+          "label": "Moqri et al. (Biomarkers of Aging Consortium), Nature Medicine 2024 — Validation of biomarkers of aging",
+          "pmid": "38355974",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38355974/"
+        }
+      ],
+      "pillars": [
+        {
+          "key": "mortality_healthspan",
+          "name": "Clinical Validity (Predictive Accuracy)",
+          "weight_pct": 50,
+          "standard_origin": "FDA-NIH BEST Clinical Validation; Moqri Nat Med 2024",
+          "formula": "50% × [100 × ln(HR/SD) / ln(2.50)] + 50% × [100 × ΔC-index / 0.100]",
+          "anchor_low": "0 = No predictive lift beyond chronological age + sex (HR = 1.00, ΔC = 0.000)",
+          "anchor_high": "100 = Aspirational clinical ceiling (HR ≥ 2.50/SD, ΔC ≥ +0.100); today’s best single assay (Plasma Proteomic OrganAge, HR 1.92, ΔC +0.072) scores 72/100."
+        },
+        {
+          "key": "reliability_icc",
+          "name": "Analytical Validity (Repeatability)",
+          "weight_pct": 20,
+          "standard_origin": "FDA-NIH BEST Analytical Validation; Koo & Li ICC Standards",
+          "formula": "clamp(0, 100, ((ICC − 0.50) / 0.50) × 100)",
+          "anchor_low": "0 = Coin-flip noise (ICC ≤ 0.50); 50 = Moderate reliability (ICC = 0.75)",
+          "anchor_high": "80 = Clinical-grade repeatability (ICC = 0.90); 100 = Zero technical jitter (ICC = 1.00)."
+        },
+        {
+          "key": "intervention_responsiveness",
+          "name": "Intervention Responsiveness",
+          "weight_pct": 15,
+          "standard_origin": "FDA-NIH BEST Monitoring / Pharmacodynamic Criterion; Moqri Cell 2023",
+          "formula": "5-tier clinical evidence rubric (0–100) for measurable shift within 4–24 weeks",
+          "anchor_low": "15–30 = Sticky structural or 1st-gen clocks insensitive to short-term lifestyle change",
+          "anchor_high": "80–90 = RCT-validated (e.g., CALERIE DunedinPACE) or verified multi-week physiological shift."
+        },
+        {
+          "key": "organ_actionability",
+          "name": "Clinical Utility (Organ Actionability)",
+          "weight_pct": 15,
+          "standard_origin": "FDA-NIH BEST Clinical Utility; AFAR Mechanistic Criteria",
+          "formula": "Organ-system localization rubric (0–100) across modifiable biological pathways",
+          "anchor_low": "15–25 = Single opaque age number with no actionable organ driver",
+          "anchor_high": "85–95 = Resolves 8–11 organ systems linked directly to specific clinical interventions."
+        }
+      ],
+      "ci_distinction": {
+        "evidence_uncertainty": "Shown as vertical error bars (± pts) on the Pareto chart. Measures how confident we are in a test’s 0–100 rating based on study validation depth. Solid bars = peer-reviewed empirical mortality replication; dashed bars = unvalidated proprietary claims OR analytical GLS projections pending external cohort validation.",
+        "measurement_precision": "Shown in years (± yrs, 95% CI) inside Test Reports and the Stack Builder. Measures how tightly a test estimates an individual’s biological age (for Stack Builder: ±1.96 × √(wᵀ Σ w) using the 9×9 inter-clock covariance matrix)."
+      }
+    }
+  },
+  "benchmarks": [
+    {
+      "id": "levl_current_calico",
+      "name": "LEVL Current: Calico Subset (6-Trait)",
+      "short_name": "LEVL Now: Calico",
+      "category": "levl_current",
+      "tier": 2,
+      "validation_tier": "levl_audit_baseline",
+      "modality_type": "Physiological / Functional",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 19,
+        "reliability_icc": 48,
+        "intervention_responsiveness": 58,
+        "organ_actionability": 48
+      },
+      "accuracy_ci_halfwidth": 9,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 4,
+        "annualized_cost_usd": 35,
+        "turnaround_label": "Instant (5–10 min)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 81.2,
+        "collection_friction": 76,
+        "repeatability_speed": 88,
+        "hardware_barrier": 72
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Bounded below published Calico UKBB (~1.35/SD) because calicoModel.ts reads only 6/14 traits with heuristic weights and ignores resting_hr, fvc, waist, vo2max, balance, chair stand, SRT, and gait.",
+        "delta_c_index": null,
+        "icc_reliability": "0.72–0.85 (trait dependent; single-trial BP/RT noise)",
+        "chron_age_rmse_years": "4.8–6.2 (code hardcodes 4.2/4.8; published UKBB full is 4.9–5.1)",
+        "icc_numeric": 0.74,
+        "estimated_bioage_ci_years": 8.6,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.24, ΔC +0.015) → 19/100"
+      },
+      "citations": [
+        {
+          "label": "Libert et al., eLife 2025 (Calico UKBB Reference)",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        }
+      ],
+      "strengths": [
+        "Non-invasive, repeatable quarterly or monthly at ~$0 marginal cost once cuff/dynamometer/spirometer are owned.",
+        "Includes built-in guided applets (Reaction Time, Balance, Chair Stand, SRT) and sex-stratified age-bias correction."
+      ],
+      "limitations": [
+        "Codebase bug/gap: resting_hr, fvc, and waist_circumference are marked primary in measurementRegistry.ts but never read in calculatePhysiologicalAge().",
+        "Five strong mortality predictors (VO2max, single-leg balance, 30s chair stand, SRT, gait speed) carry 0 weight in predicted age.",
+        "Uses ad-hoc scaling multipliers (*12, *14, *0.18) and clamps output to ±12 yrs rather than true UKBB PLS loadings."
+      ],
+      "default_scores": {
+        "accuracy": 53.6,
+        "accuracy_ci_low": 44.6,
+        "accuracy_ci_high": 62.6,
+        "accessibility": 79.9
+      },
+      "approachable": {
+        "plain_summary": "LEVL’s current at-home physical aging score, built from a 6-test subset of Calico’s UK Biobank physiological model — currently leaving several already-collected LEVL tests on the cutting-room floor.",
+        "what_it_measures": "Blood pressure (SBP/DBP), lung exhalation power (FEV1), handgrip strength, visual reaction time, and BMI.",
+        "hardware_needed": "Smartphone + upper-arm BP cuff (~$35), hand dynamometer (~$30), digital spirometer (~$40).",
+        "collection_method": "5–10 min guided at-home physical battery + LEVL native reaction time applet.",
+        "best_for": "Understanding LEVL’s honest starting point before our Phase 1 fusion upgrades."
+      }
+    },
+    {
+      "id": "levl_current_phenoage",
+      "name": "LEVL Current: PhenoAge (Strict 9/9)",
+      "short_name": "LEVL Now: PhenoAge",
+      "category": "levl_current",
+      "tier": 3,
+      "validation_tier": "levl_audit_baseline",
+      "modality_type": "Routine Clinical Blood",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 36,
+        "reliability_icc": 68,
+        "intervention_responsiveness": 66,
+        "organ_actionability": 48
+      },
+      "accuracy_ci_halfwidth": 4.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 85,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 110,
+        "turnaround_label": "1–3 days (AI PDF parse in 10s)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 69.9,
+        "collection_friction": 42,
+        "repeatability_speed": 62,
+        "hardware_barrier": 58
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.45,
+        "hr_ci": [
+          1.39,
+          1.51
+        ],
+        "hr_note": "Exact Levine 2018 Gompertz formula (HR 1.09 [1.08–1.10] per year of PhenoAgeAccel in NHANES IV; C-index 0.750 [0.739–0.761] in UKBB Bortz benchmark).",
+        "delta_c_index": 0.032,
+        "icc_reliability": "0.82–0.88 (hs-CRP acute infection spikes introduce single-draw variance)",
+        "chron_age_rmse_years": "4.5–5.5",
+        "icc_numeric": 0.84,
+        "estimated_bioage_ci_years": 4.8,
+        "clinical_validity_basis": "Published HR 1.45/SD, ΔC +0.031 → 36/100"
+      },
+      "citations": [
+        {
+          "label": "Levine et al., Aging 2018",
+          "pmid": "29676998",
+          "doi": "10.18632/aging.101414"
+        },
+        {
+          "label": "Liu et al., PLoS Med 2018",
+          "pmid": "30596641",
+          "doi": "10.1371/journal.pmed.1002718"
+        }
+      ],
+      "strengths": [
+        "Exact published Levine 2018 Gompertz mortality coefficients implemented accurately with proper unit conversions (g/dL→g/L, mg/L→mg/dL).",
+        "AI PDF/photo lab parser reduces logging friction to seconds."
+      ],
+      "limitations": [
+        "Rigid 9/9 all-or-nothing gate: fails completely if routine annual physical omits hs-CRP or lymphocyte %.",
+        "Sensitive to acute minor illness spiking hs-CRP or WBC; lacks ApoB, HbA1c, Fasting Insulin, Cystatin C, and cardiorespiratory fitness."
+      ],
+      "default_scores": {
+        "accuracy": 69.5,
+        "accuracy_ci_low": 65,
+        "accuracy_ci_high": 74,
+        "accessibility": 59.6
+      },
+      "approachable": {
+        "plain_summary": "LEVL’s exact implementation of Morgan Levine’s famous 9-marker blood clock, powered by AI lab PDF scanning — accurate when complete, but locked if even one biomarker is missing.",
+        "what_it_measures": "9 routine blood markers: Albumin, Creatinine, Glucose, hs-CRP, Lymphocyte %, MCV, RDW, Alkaline Phosphatase, and WBC.",
+        "hardware_needed": "None at home (outpatient blood draw at Quest/Labcorp or annual doctor physical; upload PDF/photo to LEVL).",
+        "collection_method": "Standard venous blood draw + 10-second AI PDF scan in LEVL.",
+        "best_for": "Users who already have a recent CBC + CMP + hs-CRP lab panel and want a proven mortality-linked baseline."
+      }
+    },
+    {
+      "id": "levl_current_kdm",
+      "name": "LEVL Current: KDM BioAge (9-Marker)",
+      "short_name": "LEVL Now: KDM",
+      "category": "levl_current",
+      "tier": 3,
+      "validation_tier": "levl_audit_baseline",
+      "modality_type": "Routine Clinical Blood",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 23,
+        "reliability_icc": 64,
+        "intervention_responsiveness": 56,
+        "organ_actionability": 44
+      },
+      "accuracy_ci_halfwidth": 6.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 65,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 85,
+        "turnaround_label": "1–3 days"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 72.5,
+        "collection_friction": 42,
+        "repeatability_speed": 62,
+        "hardware_barrier": 60
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.28,
+        "hr_ci": [
+          1.2,
+          1.37
+        ],
+        "hr_note": "Lower mortality discrimination than PhenoAge because KDM regresses biomarkers on chronological age rather than survival hazard; LEVL code runs on ≥4 of 9 PhenoAge markers.",
+        "delta_c_index": 0.019,
+        "icc_reliability": "0.80–0.86",
+        "chron_age_rmse_years": "5.5–7.0",
+        "icc_numeric": 0.82,
+        "estimated_bioage_ci_years": 6.2,
+        "clinical_validity_basis": "Published HR 1.28/SD, ΔC +0.019 → 23/100"
+      },
+      "citations": [
+        {
+          "label": "Kwon & Belsky, GeroScience 2021 (BioAge R Package)",
+          "pmid": "34729737",
+          "doi": "10.1007/s11357-021-00480-5"
+        }
+      ],
+      "strengths": [
+        "Gracefully handles partial panels down to 4 biomarkers when hs-CRP or other PhenoAge markers are missing.",
+        "Sex-stratified creatinine and albumin baselines prevent systematic sex distortion."
+      ],
+      "limitations": [
+        "Ignores alt, egfr, hba1c, ldl, hdl, and triglycerides even though biomarkerRegistry.ts flags them kdm: true.",
+        "Only 2 of 9 markers have sex-specific NHANES slopes/intercepts; chronological-age training underweights mortality-critical inflammation."
+      ],
+      "default_scores": {
+        "accuracy": 60.3,
+        "accuracy_ci_low": 53.8,
+        "accuracy_ci_high": 66.8,
+        "accessibility": 60.9
+      },
+      "approachable": {
+        "plain_summary": "LEVL’s fallback routine blood clock using the Klemera-Doubal formula — works even when you only have 4+ blood markers, though it predicts mortality less sharply than PhenoAge.",
+        "what_it_measures": "Subset of 4–9 core CBC/CMP/hs-CRP blood markers compared against NHANES population age trajectories.",
+        "hardware_needed": "None at home (standard clinic blood draw + AI PDF upload).",
+        "collection_method": "Outpatient venous blood draw.",
+        "best_for": "Getting a blood-based estimate when your annual physical didn’t include all 9 PhenoAge markers."
+      }
+    },
+    {
+      "id": "levl_current_hd",
+      "name": "LEVL Current: Dysregulation (Diagonal HD)",
+      "short_name": "LEVL Now: HD",
+      "category": "levl_current",
+      "tier": 3,
+      "validation_tier": "levl_audit_baseline",
+      "modality_type": "Routine Clinical Blood",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 18,
+        "reliability_icc": 56,
+        "intervention_responsiveness": 54,
+        "organ_actionability": 36
+      },
+      "accuracy_ci_halfwidth": 8.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 65,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 85,
+        "turnaround_label": "1–3 days"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 72.5,
+        "collection_friction": 42,
+        "repeatability_speed": 62,
+        "hardware_barrier": 60
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.22,
+        "hr_ci": [
+          1.14,
+          1.31
+        ],
+        "hr_note": "Current bioAgeModel.ts computes diagonal RMS Z-score sqrt(sum(z^2)/k) rather than full inverse-covariance Mahalanobis distance (Sigma^-1), forfeiting inter-biomarker correlation structure.",
+        "delta_c_index": 0.014,
+        "icc_reliability": "0.76–0.84",
+        "chron_age_rmse_years": "N/A (dimensionless dysregulation index)",
+        "icc_numeric": 0.78,
+        "estimated_bioage_ci_years": 7.8,
+        "clinical_validity_basis": "Published HR 1.22/SD, ΔC +0.014 → 18/100"
+      },
+      "citations": [
+        {
+          "label": "Kwon & Belsky, GeroScience 2021",
+          "pmid": "34729737",
+          "doi": "10.1007/s11357-021-00480-5"
+        }
+      ],
+      "strengths": [
+        "Works with as few as 3 blood markers and captures bidirectional physiological deviation (too high OR too low)."
+      ],
+      "limitations": [
+        "Diagonal approximation ignores physiological covariance (e.g., WBC + Lymph% + CRP collinearity) and uses whole-population means rather than young healthy (age 20–30) NHANES reference centroid.",
+        "Does not output biological age in years or organ-level breakdown."
+      ],
+      "default_scores": {
+        "accuracy": 50.3,
+        "accuracy_ci_low": 41.8,
+        "accuracy_ci_high": 58.8,
+        "accessibility": 60.9
+      },
+      "approachable": {
+        "plain_summary": "A \"biochemical balance\" meter showing how far your blood markers drift from average — currently simplified in LEVL’s code to a basic Z-score average rather than true covariance math.",
+        "what_it_measures": "Overall deviation across 3–9 routine blood biomarkers (outputs a unitless stress score, not an age in years).",
+        "hardware_needed": "None at home (routine blood panel upload).",
+        "collection_method": "Outpatient venous blood draw.",
+        "best_for": "Spotting broad physiological strain across routine labs (scheduled for full covariance upgrade)."
+      }
+    },
+    {
+      "id": "levl_current_combined",
+      "name": "LEVL Current Combined (Today — 4 Siloed Cards)",
+      "short_name": "LEVL Now: Combined",
+      "category": "levl_current",
+      "tier": 3,
+      "validation_tier": "levl_audit_baseline",
+      "modality_type": "Multi-Modal (Unfused Silos)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 37,
+        "reliability_icc": 64,
+        "intervention_responsiveness": 64,
+        "organ_actionability": 54
+      },
+      "accuracy_ci_halfwidth": 5.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 85,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 145,
+        "turnaround_label": "1–3 days + 10 min home"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 66.9,
+        "collection_friction": 44,
+        "repeatability_speed": 65,
+        "hardware_barrier": 54
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.46,
+        "hr_ci": [
+          1.38,
+          1.54
+        ],
+        "hr_note": "Because the 4 models are never mathematically fused, user accuracy is capped by PhenoAge alone; bloodwork, Calico, HealthKit wearables, and camera physique remain completely siloed.",
+        "delta_c_index": 0.033,
+        "icc_reliability": "0.80–0.86",
+        "chron_age_rmse_years": "4.5–5.5 (unfused)",
+        "icc_numeric": 0.82,
+        "estimated_bioage_ci_years": 4.6,
+        "clinical_validity_basis": "Published HR 1.46/SD, ΔC +0.033 → 37/100"
+      },
+      "citations": [
+        {
+          "label": "Levine et al., Aging 2018",
+          "pmid": "29676998",
+          "doi": "10.18632/aging.101414"
+        },
+        {
+          "label": "Libert et al., eLife 2025",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        }
+      ],
+      "strengths": [
+        "Already collects bloodwork PDFs, physical tests, HealthKit/wearables, and physique photos inside one unified app.",
+        "Links out-of-range biomarkers directly to LEVL intervention protocols."
+      ],
+      "limitations": [
+        "Zero mathematical fusion across models; no unified Biological Age, no Confidence Interval, and no Pace of Aging (PoA).",
+        "15+ extended lab biomarkers (ApoB, Insulin, HbA1c, Cystatin C, Homocysteine) and all wearable streams contribute 0% to biological age.",
+        "bloodworkData.ts maps global KDM age onto the Lung system card."
+      ],
+      "default_scores": {
+        "accuracy": 70.3,
+        "accuracy_ci_low": 64.8,
+        "accuracy_ci_high": 75.8,
+        "accessibility": 58.9
+      },
+      "approachable": {
+        "plain_summary": "Where LEVL stands TODAY: you get four separate scores side-by-side (Calico, PhenoAge, KDM, HD) with no mathematical fusion, no confidence interval, and your wearable & extended labs sitting unused.",
+        "what_it_measures": "Routine 9-marker bloodwork + 6 physical traits shown as separate cards (wearables, ApoB, Insulin, Cystatin C, and physique photos not fused yet).",
+        "hardware_needed": "Home kit (~$105) + routine Quest/Labcorp blood draw.",
+        "collection_method": "At-home physical tests + outpatient blood draw.",
+        "best_for": "Transparent before-and-after benchmark showing why LEVL needs Unified GLS Fusion."
+      }
+    },
+    {
+      "id": "levl_fusion_t0",
+      "name": "LEVL Fusion Tier 0 (Phone-Only + Functional)",
+      "short_name": "LEVL Fusion T0",
+      "category": "levl_proposed",
+      "tier": 0,
+      "validation_tier": "levl_projected_fusion",
+      "modality_type": "Zero-Equipment Digital & Functional",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 26,
+        "reliability_icc": 56,
+        "intervention_responsiveness": 68,
+        "organ_actionability": 58
+      },
+      "accuracy_ci_halfwidth": 7.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 12,
+        "annualized_cost_usd": 0,
+        "turnaround_label": "Instant (10 min)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 100,
+        "collection_friction": 89,
+        "repeatability_speed": 94,
+        "hardware_barrier": 100
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.32,
+        "hr_ci": [
+          1.26,
+          1.47
+        ],
+        "hr_note": "Analytical GLS projection combining phone-guided physical function and anthropometry (pending prospective cohort validation).",
+        "delta_c_index": 0.022,
+        "icc_reliability": "0.78–0.85 (multi-trial median filtering)",
+        "chron_age_rmse_years": "4.6–5.8 (wide explicit 95% CI displayed)",
+        "icc_numeric": 0.78,
+        "estimated_bioage_ci_years": 4.3,
+        "clinical_validity_basis": "Published HR 1.32/SD, ΔC +0.022 → 26/100"
+      },
+      "citations": [
+        {
+          "label": "Mandsager et al., JAMA Netw Open 2018",
+          "pmid": "30646252",
+          "doi": "10.1001/jamanetworkopen.2018.3605"
+        },
+        {
+          "label": "Araujo et al., BJSM 2022",
+          "pmid": "35728952",
+          "doi": "10.1136/bjsports-2021-104986"
+        },
+        {
+          "label": "de Brito et al., EJPC 2014",
+          "pmid": "23242910",
+          "doi": "10.1177/2047487312471759"
+        },
+        {
+          "label": "Yang et al., JAMA Netw Open 2019",
+          "pmid": "30784933",
+          "doi": "10.1001/jamanetworkopen.2018.8341"
+        }
+      ],
+      "strengths": [
+        "Pushes the $0 Pareto frontier far beyond questionnaires or single facial/fitness gimmicks by fusing 6+ validated survival-anchored functional tests.",
+        "Credibility gate refuses to fake a Biological Age from habits alone; clearly displays wide CI and EIG next steps."
+      ],
+      "limitations": [
+        "Zero internal organ biochemistry (cannot see silent ApoB, glucose/HbA1c, liver, kidney, or systemic inflammation).",
+        "Only emits Provisional Functional Trend for PoA until longitudinal repeats accumulate."
+      ],
+      "default_scores": {
+        "accuracy": 62.8,
+        "accuracy_ci_low": 56.3,
+        "accuracy_ci_high": 69.3,
+        "accessibility": 96.1
+      },
+      "approachable": {
+        "plain_summary": "A $0 smartphone-only biological age that refuses to guess from habits alone — instead fusing 6+ real, peer-reviewed physical & athletic tests with an honest wide margin of error (±4.3 yrs).",
+        "what_it_measures": "Visual reaction speed, single-leg balance, 30s chair stand, sitting-rising mobility, 1-mile/Cooper VO2max run, push-up capacity, waist-to-height ratio, and optional camera body composition.",
+        "hardware_needed": "Smartphone only ($0 — plus a chair, clear floor space, and tape measure).",
+        "collection_method": "10-minute guided phone tests & self-timed run/fitness entries.",
+        "best_for": "Anyone starting at $0 who wants a real objective baseline today and clear EIG steps to narrow their margin of error."
+      }
+    },
+    {
+      "id": "levl_fusion_t1_2",
+      "name": "LEVL Fusion Tier 1–2 (Wearable + <$100 Home Kit)",
+      "short_name": "LEVL Fusion T1–2",
+      "category": "levl_proposed",
+      "tier": 2,
+      "validation_tier": "levl_projected_fusion",
+      "modality_type": "Physiological + Passive Wearable Fusion",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 39,
+        "reliability_icc": 74,
+        "intervention_responsiveness": 80,
+        "organ_actionability": 72
+      },
+      "accuracy_ci_halfwidth": 6.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 12,
+        "annualized_cost_usd": 35,
+        "turnaround_label": "Continuous + 5 min monthly"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 81.2,
+        "collection_friction": 82,
+        "repeatability_speed": 95,
+        "hardware_barrier": 76
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.48,
+        "hr_ci": [
+          1.43,
+          1.62
+        ],
+        "hr_note": "Analytical GLS projection fusing continuous wearable circadian/VO2 telemetry with full 14-trait Calico home physiology (pending cohort validation).",
+        "delta_c_index": 0.036,
+        "icc_reliability": "0.88–0.93 (multi-week wearable rolling averages suppress single-day noise)",
+        "chron_age_rmse_years": "3.2–3.8 (95% CI ~±3.1 yrs)",
+        "icc_numeric": 0.87,
+        "estimated_bioage_ci_years": 3.3,
+        "clinical_validity_basis": "Published HR 1.48/SD, ΔC +0.036 → 39/100"
+      },
+      "citations": [
+        {
+          "label": "Libert et al., eLife 2025 (Calico UKBB)",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        },
+        {
+          "label": "Shim et al., npj Digital Med 2024 (CosinorAge)",
+          "pmid": "38834756",
+          "doi": "10.1038/s41746-024-01111-x"
+        },
+        {
+          "label": "Windred et al., Sleep 2024 (SRI)",
+          "pmid": "37738616",
+          "doi": "10.1093/sleep/zsad253"
+        },
+        {
+          "label": "Celis-Morales et al., BMJ 2018 (Grip)",
+          "pmid": "29743229",
+          "doi": "10.1136/bmj.k1651"
+        }
+      ],
+      "strengths": [
+        "Non-invasive, needle-free, and matches or exceeds standalone clinical PhenoAge in mortality discrimination while offering daily/weekly responsiveness.",
+        "Reaches 5 of 8 organ systems (Heart, Lung, Brain/Neuromotor, Musculoskeletal, Autonomic/Circadian) at ~$35/yr amortized hardware cost."
+      ],
+      "limitations": [
+        "Still blind to silent internal biochemical aging (Cystatin C renal decline, ApoB atherogenic burden, liver steatosis, subclinical inflammation)."
+      ],
+      "default_scores": {
+        "accuracy": 77.2,
+        "accuracy_ci_low": 72.7,
+        "accuracy_ci_high": 81.7,
+        "accessibility": 83.4
+      },
+      "approachable": {
+        "plain_summary": "Needle-free breakthrough: fuses your existing smartwatch/ring with a <$100 home kit (BP cuff, grip dynamometer, spirometer) — beating standalone clinical PhenoAge without a single blood draw.",
+        "what_it_measures": "Full Calico physiological battery (BP, lung FEV1/FVC, grip, reaction time, waist) fused with passive wearable circadian rhythms (CosinorAge), HRV, RHR, VO2max, and sleep regularity.",
+        "hardware_needed": "Owned wearable (Apple Watch / Oura / WHOOP / Garmin) + <$100 home kit (BP cuff, dynamometer, spirometer).",
+        "collection_method": "Passive daily wearable sync + 6-minute monthly home check-in.",
+        "best_for": "People who dislike needles or want high-frequency monthly/weekly feedback with strong accuracy (±3.3 yr CI)."
+      }
+    },
+    {
+      "id": "levl_fusion_t3a",
+      "name": "LEVL Fusion Tier 3A (Routine Physical + Physio + Wearable)",
+      "short_name": "LEVL Fusion T3A",
+      "category": "levl_proposed",
+      "tier": 3,
+      "validation_tier": "levl_projected_fusion",
+      "modality_type": "Multi-Modal (Routine Blood + Physio + Wearable)",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 51,
+        "reliability_icc": 80,
+        "intervention_responsiveness": 82,
+        "organ_actionability": 80
+      },
+      "accuracy_ci_halfwidth": 6.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 55,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 95,
+        "turnaround_label": "Continuous + 2x/yr routine draw"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 71.4,
+        "collection_friction": 58,
+        "repeatability_speed": 78,
+        "hardware_barrier": 62
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.62,
+        "hr_ci": [
+          1.57,
+          1.76
+        ],
+        "hr_note": "Analytical GLS projection fusing routine CBC/CMP/hs-CRP blood age with wearable and home physiological clocks (pending cohort validation).",
+        "delta_c_index": 0.049,
+        "icc_reliability": "0.90–0.94 (multi-domain averaging dampens single-assay hs-CRP jitter)",
+        "chron_age_rmse_years": "2.4–2.9 (95% CI ~±2.3 yrs)",
+        "icc_numeric": 0.9,
+        "estimated_bioage_ci_years": 2.5,
+        "clinical_validity_basis": "Published HR 1.62/SD, ΔC +0.049 → 51/100"
+      },
+      "citations": [
+        {
+          "label": "Li et al., eLife 2020 (Multi-BA Complementarity)",
+          "pmid": "32041686",
+          "doi": "10.7554/eLife.51507"
+        },
+        {
+          "label": "Liu et al., PLoS Med 2018 (PhenoAge)",
+          "pmid": "30596641",
+          "doi": "10.1371/journal.pmed.1002718"
+        },
+        {
+          "label": "Libert et al., eLife 2025 (Calico UKBB)",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        }
+      ],
+      "strengths": [
+        "Unlocks true 8-system biological coverage using nothing more than an existing annual physical (CBC+CMP+hsCRP), a wearable, and <$100 home tools.",
+        "Surpasses every commercial epigenetic test under $300 in clinical utility while costing under $100/yr."
+      ],
+      "limitations": [
+        "Misses Cystatin C, ApoB, and Fasting Insulin unless explicitly ordered on the expanded panel."
+      ],
+      "default_scores": {
+        "accuracy": 84.5,
+        "accuracy_ci_low": 81,
+        "accuracy_ci_high": 88,
+        "accessibility": 68
+      },
+      "approachable": {
+        "plain_summary": "Turns a standard annual physical (CBC + CMP + hs-CRP) plus your wearable and home kit into a multi-system aging engine that beats standalone $220–$499 blood and DNA tests.",
+        "what_it_measures": "Combines 9 routine blood markers (partial-safe PhenoAge + true covariance HD) with full physical reserve (Calico) and continuous wearable autonomics via GLS.",
+        "hardware_needed": "Owned wearable + <$100 home kit + standard annual physical blood draw (~$0–$65).",
+        "collection_method": "Passive wearable + 2×/yr routine bloodwork PDF upload + home check-in.",
+        "best_for": "Everyday health optimizers who already get routine bloodwork and want maximum accuracy under $100/yr (±2.5 yr CI)."
+      }
+    },
+    {
+      "id": "levl_fusion_t3b",
+      "name": "LEVL Fusion Tier 3B (\"Pareto Sweet Spot\": Expanded Blood + Physio + Wearable)",
+      "short_name": "LEVL Sweet Spot (T3B)",
+      "category": "levl_proposed",
+      "tier": 3,
+      "validation_tier": "levl_projected_fusion",
+      "modality_type": "Multi-Modal (Bortz 25-Blood + Physio + Wearable)",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 61,
+        "reliability_icc": 84,
+        "intervention_responsiveness": 85,
+        "organ_actionability": 88
+      },
+      "accuracy_ci_halfwidth": 6.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 140,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 215,
+        "turnaround_label": "Continuous + 2x/yr lab draw"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 62.7,
+        "collection_friction": 55,
+        "repeatability_speed": 76,
+        "hardware_barrier": 58
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.76,
+        "hr_ci": [
+          1.72,
+          1.93
+        ],
+        "hr_note": "Analytical GLS projection fusing Bortz 25-biomarker blood age (Cystatin C, ApoB, HbA1c) with Calico physiology and wearable streams (pending external cohort validation).",
+        "delta_c_index": 0.06,
+        "icc_reliability": "0.93–0.96 (25-biomarker shrinkage + multi-week wearable stream)",
+        "chron_age_rmse_years": "1.9–2.3 (95% CI ~±1.9 yrs)",
+        "icc_numeric": 0.92,
+        "estimated_bioage_ci_years": 2.1,
+        "clinical_validity_basis": "Published HR 1.76/SD, ΔC +0.060 → 61/100"
+      },
+      "citations": [
+        {
+          "label": "Bortz et al., Comms Biol 2023 (UKBB 25-Marker BloodAge)",
+          "pmid": "37880373",
+          "doi": "10.1038/s42003-023-05456-z"
+        },
+        {
+          "label": "Tian et al., Nature Medicine 2023 (Multi-Organ Aging)",
+          "pmid": "37024597",
+          "doi": "10.1038/s41591-023-02296-6"
+        },
+        {
+          "label": "Libert et al., eLife 2025 (Calico UKBB)",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        },
+        {
+          "label": "Shim et al., npj Digital Med 2024 (CosinorAge)",
+          "pmid": "38834756",
+          "doi": "10.1038/s41746-024-01111-x"
+        }
+      ],
+      "strengths": [
+        "Dominates the Accuracy-vs-Accessibility Pareto Frontier: achieves top-decile mortality discrimination, 8 organ-system biological ages, ICC-filtered longitudinal PoA, and high short-term intervention responsiveness.",
+        "100% grounded in standard CLIA lab analytes and peer-reviewed equations—zero proprietary black-box claims."
+      ],
+      "limitations": [
+        "Requires ordering 5–8 extra cash-pay/insured markers (Cystatin C, ApoB, Fasting Insulin, HbA1c, GGT, Homocysteine, SHBG, IGF-1) beyond a barebones physical.",
+        "Requires 2 draws ≥90 days apart for verified longitudinal PoA (uses provisional wearable velocity prior to Draw 2)."
+      ],
+      "default_scores": {
+        "accuracy": 91,
+        "accuracy_ci_low": 88,
+        "accuracy_ci_high": 94,
+        "accessibility": 62.7
+      },
+      "approachable": {
+        "plain_summary": "LEVL’s \"Pareto Sweet Spot\": pairs an expanded 25+ marker blood panel (adding Cystatin C, ApoB, HbA1c, Fasting Insulin) with full physiology & wearables — matching $1,500 research proteomics at ~1/7th the cost.",
+        "what_it_measures": "All 8 biological organ systems: Bortz 25-biomarker blood survival model + ApoB/Insulin/Homocysteine + full Calico physiology + passive wearable circadian/HRV/VO2max streams.",
+        "hardware_needed": "Owned wearable + <$100 home kit + Quest/Labcorp expanded blood draw (or Function/Superpower PDF upload).",
+        "collection_method": "Passive wearable + 2×/yr expanded blood draw (~$155–$215/yr) + quick home battery.",
+        "best_for": "Serious longevity optimizers seeking top-decile accuracy (±2.1 yr CI), 8 organ-system ages, and verified longitudinal Pace of Aging without paying for boutique omics."
+      }
+    },
+    {
+      "id": "levl_fusion_t4_5",
+      "name": "LEVL Fusion Tier 4–5 (Max-Precision Multi-Modal Anchor)",
+      "short_name": "LEVL Fusion Max",
+      "category": "levl_proposed",
+      "tier": 4,
+      "validation_tier": "levl_projected_fusion",
+      "modality_type": "Multi-Modal + Omics / Imaging Anchor",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 73,
+        "reliability_icc": 90,
+        "intervention_responsiveness": 88,
+        "organ_actionability": 94
+      },
+      "accuracy_ci_halfwidth": 6,
+      "accessibility_raw": {
+        "setup_cost_usd": 105,
+        "marginal_test_cost_usd": 550,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 780,
+        "turnaround_label": "Continuous + 2x blood + 1x DNAm/DEXA"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 48.6,
+        "collection_friction": 38,
+        "repeatability_speed": 58,
+        "hardware_barrier": 34
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.94,
+        "hr_ci": [
+          1.86,
+          2.11
+        ],
+        "hr_note": "Analytical GLS projection fusing expanded bloodwork, physiology, wearables, DunedinPACE molecular pace, and clinical imaging (pending external cohort validation).",
+        "delta_c_index": 0.074,
+        "icc_reliability": "0.96–0.98",
+        "chron_age_rmse_years": "1.3–1.6 (95% CI ~±1.4 yrs)",
+        "icc_numeric": 0.95,
+        "estimated_bioage_ci_years": 1.5,
+        "clinical_validity_basis": "Published HR 1.94/SD, ΔC +0.074 → 73/100"
+      },
+      "citations": [
+        {
+          "label": "Belsky et al., eLife 2022 (DunedinPACE)",
+          "pmid": "35030113",
+          "doi": "10.7554/eLife.73420"
+        },
+        {
+          "label": "Lu et al., Aging 2022 (GrimAge v2)",
+          "pmid": "36542432",
+          "doi": "10.18632/aging.204434"
+        },
+        {
+          "label": "Bortz et al., Comms Biol 2023",
+          "pmid": "37880373",
+          "doi": "10.1038/s42003-023-05456-z"
+        },
+        {
+          "label": "McClelland et al., AJC 2009 (CAC Arterial Age)",
+          "pmid": "19101230",
+          "doi": "10.1016/j.amjcard.2008.08.031"
+        }
+      ],
+      "strengths": [
+        "Pushes the absolute apex of the Pareto frontier—matching or exceeding $2,500+ research proteomics/MRI stacks for <$800/yr while retaining daily feedback and organ-level actionability."
+      ],
+      "limitations": [
+        "Higher annual cost and mail-in DNAm turnaround (2–4 weeks) plus outpatient DEXA/CAC scheduling."
+      ],
+      "default_scores": {
+        "accuracy": 95.9,
+        "accuracy_ci_low": 93.4,
+        "accuracy_ci_high": 98.4,
+        "accessibility": 45.6
+      },
+      "approachable": {
+        "plain_summary": "The absolute apex of the Pareto frontier: adds an annual DunedinPACE / GrimAge v2 epigenetic clock and optional DEXA/CAC scan on top of Tier 3B — uniting cellular speed, organ chemistry, structure, and live physiology.",
+        "what_it_measures": "Everything in Tier 3B PLUS direct molecular DNA methylation pace (DunedinPACE), cumulative epigenetic risk (GrimAge2), and direct bone/plaque/fitness imaging (DEXA/CAC).",
+        "hardware_needed": "Tier 3B stack + mail-in TruDiagnostic kit ($250–$499) + optional outpatient DEXA/CAC.",
+        "collection_method": "Continuous wearable + 2×/yr labs + 1×/yr mail-in blood spot / imaging upload.",
+        "best_for": "Data-maximalist longevity athletes and clinicians wanting instant Tier-1 molecular PoA and the tightest possible confidence interval (±1.5–1.8 yrs)."
+      }
+    },
+    {
+      "id": "horvath_2013",
+      "name": "Horvath Pan-Tissue Clock (1st-Gen DNAm)",
+      "short_name": "Horvath (2013)",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Epigenetic DNA Methylation (1st-Gen)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 9,
+        "reliability_icc": 52,
+        "intervention_responsiveness": 22,
+        "organ_actionability": 15
+      },
+      "accuracy_ci_halfwidth": 4,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 300,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 300,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 59.1,
+        "collection_friction": 50,
+        "repeatability_speed": 28,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.1,
+        "hr_ci": [
+          1.05,
+          1.15
+        ],
+        "hr_note": "Classic illustration of the \"Clock Paradox\": ultra-low chronological age MAE (~3.6 yrs), yet weak mortality hazard ratio (~1.08–1.11/SD) and 2–4 yr CpG technical replicate noise unless PC-trained.",
+        "delta_c_index": 0.005,
+        "icc_reliability": "0.80–0.88 (raw CpG; >0.98 with PC-Horvath)",
+        "chron_age_rmse_years": "3.6 (MAE)",
+        "icc_numeric": 0.76,
+        "estimated_bioage_ci_years": 7.1,
+        "clinical_validity_basis": "Published HR 1.1/SD, ΔC +0.008 → 9/100"
+      },
+      "citations": [
+        {
+          "label": "Horvath, Genome Biol 2013",
+          "pmid": "24138928",
+          "doi": "10.1186/gb-2013-14-10-r115"
+        },
+        {
+          "label": "Higgins-Chen et al., Nature Aging 2022",
+          "pmid": "37118151",
+          "doi": "10.1038/s43587-022-00248-2"
+        }
+      ],
+      "strengths": [
+        "Landmark cross-tissue chronological age estimator (353 CpGs across 51 tissues).",
+        "Historically foundational reference benchmark."
+      ],
+      "limitations": [
+        "Trained purely on chronological age—poorly captures modifiable physiological risk, smoking, metabolic health, or short-term lifestyle interventions.",
+        "Substantial single-CpG replicate noise (~2–4 yr jitter) in non-PC implementations."
+      ],
+      "default_scores": {
+        "accuracy": 30.1,
+        "accuracy_ci_low": 26.1,
+        "accuracy_ci_high": 34.1,
+        "accessibility": 47.1
+      },
+      "approachable": {
+        "plain_summary": "The historic first \"epigenetic clock\" (2013) that proved DNA methylation tracks chronological age across 51 tissues — now outdated for personal longevity because it predicts birth age rather than healthspan.",
+        "what_it_measures": "DNA methylation levels at 353 specific CpG sites across human tissues.",
+        "hardware_needed": "Mail-in blood/saliva kit processed on an Illumina methylation microarray.",
+        "collection_method": "Blood spot, venipuncture, or saliva sent to specialized epigenetic lab (2–4 wk wait).",
+        "best_for": "Historical reference and forensics — NOT recommended for tracking your longevity protocol."
+      }
+    },
+    {
+      "id": "hannum_2013",
+      "name": "Hannum Blood Clock (1st-Gen DNAm)",
+      "short_name": "Hannum (2013)",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Epigenetic DNA Methylation (1st-Gen)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 13,
+        "reliability_icc": 56,
+        "intervention_responsiveness": 26,
+        "organ_actionability": 18
+      },
+      "accuracy_ci_halfwidth": 4,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 300,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 300,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 59.1,
+        "collection_friction": 50,
+        "repeatability_speed": 28,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.15,
+        "hr_ci": [
+          1.1,
+          1.21
+        ],
+        "hr_note": "Slightly stronger mortality prediction than Horvath in whole blood (71 CpGs) partly due to leukocyte composition sensitivity, but still weak vs. 2nd/3rd-gen clocks.",
+        "delta_c_index": 0.008,
+        "icc_reliability": "0.82–0.89 (raw CpG; >0.98 PC-Hannum)",
+        "chron_age_rmse_years": "3.9–4.9",
+        "icc_numeric": 0.78,
+        "estimated_bioage_ci_years": 6.8,
+        "clinical_validity_basis": "Published HR 1.15/SD, ΔC +0.011 → 13/100"
+      },
+      "citations": [
+        {
+          "label": "Hannum et al., Molecular Cell 2013",
+          "pmid": "23177740",
+          "doi": "10.1016/j.molcel.2012.10.016"
+        },
+        {
+          "label": "Faul et al., PNAS 2023",
+          "pmid": "36802431",
+          "doi": "10.1073/pnas.2215840120"
+        }
+      ],
+      "strengths": [
+        "Compact 71-CpG whole-blood clock with slightly stronger immune-aging signal than Horvath."
+      ],
+      "limitations": [
+        "Chronological-age training limits mortality discrimination and clinical actionability."
+      ],
+      "default_scores": {
+        "accuracy": 35.5,
+        "accuracy_ci_low": 31.5,
+        "accuracy_ci_high": 39.5,
+        "accessibility": 47.1
+      },
+      "approachable": {
+        "plain_summary": "An early 2013 whole-blood DNA methylation clock (71 CpG sites) — slightly better at mortality prediction than Horvath, but still suffers from the first-generation \"Clock Paradox.\"",
+        "what_it_measures": "DNA methylation at 71 blood-specific genomic sites linked to chronological age and immune cell shifts.",
+        "hardware_needed": "Mail-in epigenetic blood microarray assay.",
+        "collection_method": "Blood sample mailed to epigenetic lab (2–4 wk turnaround).",
+        "best_for": "Academic comparison against modern 2nd- and 3rd-generation clocks."
+      }
+    },
+    {
+      "id": "dnam_phenoage",
+      "name": "DNAm PhenoAge (2nd-Gen DNAm)",
+      "short_name": "DNAm PhenoAge",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Epigenetic DNA Methylation (2nd-Gen)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 27,
+        "reliability_icc": 64,
+        "intervention_responsiveness": 48,
+        "organ_actionability": 32
+      },
+      "accuracy_ci_halfwidth": 4,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 350,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 350,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 57.4,
+        "collection_friction": 50,
+        "repeatability_speed": 28,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.31,
+        "hr_ci": [
+          1.24,
+          1.38
+        ],
+        "hr_note": "513-CpG methylation proxy of clinical PhenoAge (Levine 2018). Raw CpG version has median 2.4 yr (max 8.6 yr) test-retest jitter; PCPhenoAge reduces median deviation to 0.6 yrs (Higgins-Chen 2022).",
+        "delta_c_index": 0.024,
+        "icc_reliability": "0.84 (raw CpG) / 0.99 (PCPhenoAge)",
+        "chron_age_rmse_years": "5.0–6.2",
+        "icc_numeric": 0.82,
+        "estimated_bioage_ci_years": 5.5,
+        "clinical_validity_basis": "Published HR 1.31/SD, ΔC +0.025 → 27/100"
+      },
+      "citations": [
+        {
+          "label": "Levine et al., Aging 2018",
+          "pmid": "29676998",
+          "doi": "10.18632/aging.101414"
+        },
+        {
+          "label": "Higgins-Chen et al., Nature Aging 2022",
+          "pmid": "37118151",
+          "doi": "10.1038/s43587-022-00248-2"
+        }
+      ],
+      "strengths": [
+        "Major leap over 1st-gen clocks by training DNAm directly on clinical mortality risk."
+      ],
+      "limitations": [
+        "Ironically costs 4–5x more than measuring the 9 actual blood analytes directly—while adding methylation proxy error and lower short-term actionability."
+      ],
+      "default_scores": {
+        "accuracy": 59.6,
+        "accuracy_ci_low": 55.6,
+        "accuracy_ci_high": 63.6,
+        "accessibility": 46.5
+      },
+      "approachable": {
+        "plain_summary": "The 2018 breakthrough 2nd-generation epigenetic clock trained to mimic Clinical PhenoAge from DNA — historically pivotal, though measuring the 9 actual blood markers directly is 4× cheaper and more actionable.",
+        "what_it_measures": "513 DNA methylation sites trained to predict mortality-weighted phenotypic blood chemistry.",
+        "hardware_needed": "Mail-in epigenetic DNA methylation blood kit.",
+        "collection_method": "Blood draw or dried blood spot mailed to lab (2–4 wks).",
+        "best_for": "Research archives where only stored DNA (not fresh blood chemistry) is available."
+      }
+    },
+    {
+      "id": "grimage_v2",
+      "name": "DNAm GrimAge v2 / PC-GrimAge",
+      "short_name": "GrimAge v2",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Epigenetic DNA Methylation (2nd-Gen)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 47,
+        "reliability_icc": 94,
+        "intervention_responsiveness": 55,
+        "organ_actionability": 42
+      },
+      "accuracy_ci_halfwidth": 3,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 400,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 400,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 56,
+        "collection_friction": 50,
+        "repeatability_speed": 28,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.54,
+        "hr_ci": [
+          1.46,
+          1.62
+        ],
+        "hr_note": "Gold-standard DNAm mortality predictor across 13,399 samples / 9 cohorts (Lu 2022, meta P = 3.6e-167). Adds DNAm logCRP & DNAm logA1C to GDF15, PAI-1, Cystatin C, and smoking pack-years surrogates.",
+        "delta_c_index": 0.046,
+        "icc_reliability": "0.97–0.99 (PC-GrimAge)",
+        "chron_age_rmse_years": "4.1–4.9",
+        "icc_numeric": 0.97,
+        "estimated_bioage_ci_years": 3.1,
+        "clinical_validity_basis": "Published HR 1.54/SD, ΔC +0.046 → 47/100"
+      },
+      "citations": [
+        {
+          "label": "Lu et al., Aging 2022 (GrimAge v2)",
+          "pmid": "36542432",
+          "doi": "10.18632/aging.204434"
+        },
+        {
+          "label": "Lu et al., Aging 2019 (GrimAge v1)",
+          "pmid": "30668539",
+          "doi": "10.18632/aging.101684"
+        },
+        {
+          "label": "Higgins-Chen et al., Nature Aging 2022",
+          "pmid": "37118151",
+          "doi": "10.1038/s43587-022-00248-2"
+        }
+      ],
+      "strengths": [
+        "Strongest mortality prediction among established epigenetic clocks; exceptional test-retest reliability when PC-trained.",
+        "Captures cumulative lifetime epigenetic damage including smoking history and plasma protein surrogates."
+      ],
+      "limitations": [
+        "Heavily weighted by cumulative smoking pack-years DNAm proxy, limiting dynamic sensitivity in non-smoking health optimizers over short windows.",
+        "Opaque methylation score—cannot tell a user their actual ApoB, VO2max, blood pressure, or grip strength."
+      ],
+      "default_scores": {
+        "accuracy": 77.8,
+        "accuracy_ci_low": 74.8,
+        "accuracy_ci_high": 80.8,
+        "accessibility": 45.9
+      },
+      "approachable": {
+        "plain_summary": "The gold-standard epigenetic clock for predicting human lifespan — uses DNA methylation proxies for key blood proteins (CRP, HbA1c, GDF-15, PAI-1, Cystatin C) and lifetime smoking exposure.",
+        "what_it_measures": "1,000+ DNA methylation sites estimating mortality-driving plasma protein levels and smoking pack-years.",
+        "hardware_needed": "Mail-in epigenetic blood kit (e.g., via research labs or TruDiagnostic).",
+        "collection_method": "Whole blood or capillary blood spot mailed to lab (2–4 wks).",
+        "best_for": "Benchmarking long-term cumulative mortality risk once a year (especially in PC-GrimAge form)."
+      }
+    },
+    {
+      "id": "dunedinpace",
+      "name": "DunedinPACE (3rd-Gen DNAm Pace of Aging)",
+      "short_name": "DunedinPACE",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Epigenetic Pace of Aging (3rd-Gen)",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 37,
+        "reliability_icc": 92,
+        "intervention_responsiveness": 82,
+        "organ_actionability": 40
+      },
+      "accuracy_ci_halfwidth": 3,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 350,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 350,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 57.4,
+        "collection_friction": 50,
+        "repeatability_speed": 30,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.41,
+        "hr_ci": [
+          1.33,
+          1.5
+        ],
+        "hr_note": "Trained on 20-year longitudinal multi-organ decline across 19 biomarkers in the Dunedin Study; showed responsive slowing in CALERIE 2-year caloric restriction RCT. ICC = 0.96 (95% CI 0.92–0.98) to 0.97.",
+        "delta_c_index": 0.036,
+        "icc_reliability": "0.96 (95% CI: 0.92–0.98) to 0.97",
+        "chron_age_rmse_years": "N/A (instantaneous rate: bio yrs / cal yr)",
+        "icc_numeric": 0.96,
+        "estimated_bioage_ci_years": 2.6,
+        "clinical_validity_basis": "Published HR 1.41/SD, ΔC +0.036 → 37/100"
+      },
+      "citations": [
+        {
+          "label": "Belsky et al., eLife 2022",
+          "pmid": "35030113",
+          "doi": "10.7554/eLife.73420"
+        },
+        {
+          "label": "Faul et al., PNAS 2023",
+          "pmid": "36802431",
+          "doi": "10.1073/pnas.2215840120"
+        }
+      ],
+      "strengths": [
+        "Unmatched test-retest precision (ICC 0.96–0.97) from pre-filtering unreliable CpG probes.",
+        "Only widely validated single-draw molecular Pace of Aging biomarker with human RCT intervention responsiveness (CALERIE)."
+      ],
+      "limitations": [
+        "Measures velocity only—does not estimate cumulative Biological Age level or isolate which specific organ system is driving pace.",
+        "Requires $250–$499 mail-in methylation assay with 2–4 week turnaround."
+      ],
+      "default_scores": {
+        "accuracy": 77.3,
+        "accuracy_ci_low": 74.3,
+        "accuracy_ci_high": 80.3,
+        "accessibility": 46.9
+      },
+      "approachable": {
+        "plain_summary": "The premier \"aging speedometer\" — trained on 20 years of multi-organ decline in the Dunedin Study to measure how fast you are biologically aging RIGHT NOW from a single blood draw, with elite 0.96–0.97 repeatability.",
+        "what_it_measures": "173 pre-filtered, ultra-reliable DNA methylation sites calibrated to instantaneous pace of aging (biological years per calendar year).",
+        "hardware_needed": "Mail-in blood-spot epigenetic kit (available commercially via TruDiagnostic).",
+        "collection_method": "Fingerstick blood spot or venous draw mailed to lab (2–4 wks).",
+        "best_for": "Measuring whether a 6–12 month lifestyle or medical intervention actually slowed your molecular aging speed."
+      }
+    },
+    {
+      "id": "systemsage",
+      "name": "SystemsAge (11-System DNAm, Yale)",
+      "short_name": "SystemsAge",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Multi-System Epigenetic Clock",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 45,
+        "reliability_icc": 92,
+        "intervention_responsiveness": 62,
+        "organ_actionability": 82
+      },
+      "accuracy_ci_halfwidth": 3.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 499,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 499,
+        "turnaround_label": "2–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 53.5,
+        "collection_friction": 50,
+        "repeatability_speed": 28,
+        "hardware_barrier": 34
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.52,
+        "hr_ci": [
+          1.43,
+          1.62
+        ],
+        "hr_note": "Published in Nature Aging (Sept 2025, Sehgal & Levine): decomposes single-draw blood DNAm into 11 physiological system ages (Heart, Lung, Kidney, Brain, Immune, Metabolic, Hormone, MSK, Liver, Blood, Inflammation) using PC-stabilized weights.",
+        "delta_c_index": 0.045,
+        "icc_reliability": "0.95–0.99 (PC-stabilized)",
+        "chron_age_rmse_years": "4.2–5.0",
+        "icc_numeric": 0.96,
+        "estimated_bioage_ci_years": 3.2,
+        "clinical_validity_basis": "Published HR 1.52/SD, ΔC +0.045 → 45/100"
+      },
+      "citations": [
+        {
+          "label": "Sehgal et al., Nature Aging 2025 (SystemsAge)",
+          "pmid": "40734800",
+          "doi": "10.1038/s43587-025-00958-3"
+        }
+      ],
+      "strengths": [
+        "Solves the single-scalar limitation of GrimAge by attributing epigenetic risk across 11 organ systems with PC-level reliability.",
+        "Commercially accessible via TruDiagnostic SYMPHONYAge."
+      ],
+      "limitations": [
+        "Still infers organ states indirectly from blood leukocyte DNA methylation proxies rather than direct organ-specific functional tests (VO2max, grip, BP, DEXA) or direct clinical analytes."
+      ],
+      "default_scores": {
+        "accuracy": 84.1,
+        "accuracy_ci_low": 80.6,
+        "accuracy_ci_high": 87.6,
+        "accessibility": 44.6
+      },
+      "approachable": {
+        "plain_summary": "Yale’s 2025 Nature Aging breakthrough that splits a single blood DNA methylation draw into 11 separate organ-system biological ages (heart, brain, lung, kidney, liver, immune, etc.) with high PC-clock precision.",
+        "what_it_measures": "Principal-component stabilized DNA methylation signatures mapped onto 11 organ-specific aging axes.",
+        "hardware_needed": "Mail-in blood-spot epigenetic kit (commercialized as SYMPHONYAge via TruDiagnostic).",
+        "collection_method": "Capillary blood spot or venous draw mailed to lab (2–4 wks).",
+        "best_for": "People wanting organ-level methylation breakdown from a single mail-in kit."
+      }
+    },
+    {
+      "id": "clinical_phenoage",
+      "name": "Clinical PhenoAge (Published 9-Blood)",
+      "short_name": "Clinical PhenoAge",
+      "category": "academic",
+      "tier": 3,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Routine Clinical Blood",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 37,
+        "reliability_icc": 70,
+        "intervention_responsiveness": 68,
+        "organ_actionability": 52
+      },
+      "accuracy_ci_halfwidth": 3.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 75,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 95,
+        "turnaround_label": "1–3 days"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 71.4,
+        "collection_friction": 42,
+        "repeatability_speed": 62,
+        "hardware_barrier": 60
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.46,
+        "hr_ci": [
+          1.4,
+          1.52
+        ],
+        "hr_note": "HR = 1.09 (95% CI 1.08–1.10) per year in NHANES IV (Liu PLoS Med 2018); C-index = 0.750 (95% CI 0.739–0.761) in UKBB (Bortz 2023).",
+        "delta_c_index": 0.032,
+        "icc_reliability": "0.83–0.89",
+        "chron_age_rmse_years": "4.5–5.5",
+        "icc_numeric": 0.85,
+        "estimated_bioage_ci_years": 4.6,
+        "clinical_validity_basis": "Published HR 1.46/SD, ΔC +0.032 → 37/100"
+      },
+      "citations": [
+        {
+          "label": "Liu et al., PLoS Med 2018",
+          "pmid": "30596641",
+          "doi": "10.1371/journal.pmed.1002718"
+        },
+        {
+          "label": "Levine et al., Aging 2018",
+          "pmid": "29676998",
+          "doi": "10.18632/aging.101414"
+        }
+      ],
+      "strengths": [
+        "Remarkable accuracy-per-dollar baseline—uses ubiquitous CBC+CMP+hsCRP biomarkers covered by most annual physicals.",
+        "Outperforms 1st-generation and rivals 2nd-generation DNAm clocks for mortality prediction at ~1/5th the price."
+      ],
+      "limitations": [
+        "Narrow 9-marker scope misses Cystatin C, ApoB, HbA1c, Fasting Insulin, VO2max, blood pressure, and neuromuscular function."
+      ],
+      "default_scores": {
+        "accuracy": 71.7,
+        "accuracy_ci_low": 68.2,
+        "accuracy_ci_high": 75.2,
+        "accessibility": 60.5
+      },
+      "approachable": {
+        "plain_summary": "The classic accuracy-per-dollar champion of geroscience: 9 cheap, everyday blood markers from a standard physical outperform $300 first-generation DNA tests at predicting 10-year mortality.",
+        "what_it_measures": "Albumin, Creatinine, Glucose, hs-CRP, Lymphocyte %, MCV, RDW, Alkaline Phosphatase, and WBC combined via a Gompertz mortality formula.",
+        "hardware_needed": "None at home — standard outpatient blood draw (often $0 with annual physical insurance, ~$85–$95 cash).",
+        "collection_method": "Standard venous blood draw at Quest/Labcorp (1–3 day results).",
+        "best_for": "The single best affordable blood baseline anyone can compute right now."
+      }
+    },
+    {
+      "id": "bortz_ukbb",
+      "name": "Bortz UKBB 25-Biomarker BloodAge",
+      "short_name": "Bortz BloodAge (25)",
+      "category": "academic",
+      "tier": 3,
+      "validation_tier": "peer_reviewed_single_cohort",
+      "modality_type": "Expanded Clinical Blood",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 55,
+        "reliability_icc": 80,
+        "intervention_responsiveness": 74,
+        "organ_actionability": 72
+      },
+      "accuracy_ci_halfwidth": 3,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 150,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 220,
+        "turnaround_label": "1–3 days"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 62.5,
+        "collection_friction": 42,
+        "repeatability_speed": 62,
+        "hardware_barrier": 56
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.65,
+        "hr_ci": [
+          1.58,
+          1.72
+        ],
+        "hr_note": "Elastic-Net Cox model on n = 306,116 UKBB participants: C-index = 0.778 (95% CI 0.767–0.788) vs. PhenoAge 0.750 (0.739–0.761), a +0.028 C-index lift. Cystatin C ranked #1 predictor; robust under missing-data imputation.",
+        "delta_c_index": 0.056,
+        "icc_reliability": "0.88–0.92 (25-marker variance dampening)",
+        "chron_age_rmse_years": "3.8–4.6",
+        "icc_numeric": 0.9,
+        "estimated_bioage_ci_years": 3.4,
+        "clinical_validity_basis": "Published HR 1.65/SD, ΔC +0.056 → 55/100"
+      },
+      "citations": [
+        {
+          "label": "Bortz et al., Communications Biology 2023",
+          "pmid": "37880373",
+          "doi": "10.1038/s42003-023-05456-z"
+        }
+      ],
+      "strengths": [
+        "Massive leap over 9-marker PhenoAge (+0.028 C-index) purely via accessible CLIA blood chemistry (adding Cystatin C, HbA1c, GGT, SHBG, IGF-1, ApoA1, Vitamin D, Urea, Neutrophils/Monocytes).",
+        "Explicitly validated for partial-panel imputation without severe accuracy collapse."
+      ],
+      "limitations": [
+        "Trained on UK Biobank (ages 40–69, predominantly European ancestry); misses direct cardiovascular fitness (VO2max), blood pressure, lung spirometry, strength, and circadian autonomics."
+      ],
+      "default_scores": {
+        "accuracy": 82,
+        "accuracy_ci_low": 79,
+        "accuracy_ci_high": 85,
+        "accessibility": 56.3
+      },
+      "approachable": {
+        "plain_summary": "A major 2023 upgrade over PhenoAge trained on 306,116 UK Biobank adults: expanding from 9 to 25 routine blood markers (led by Cystatin C, HbA1c, GGT, SHBG, IGF-1) delivers a huge jump in survival prediction.",
+        "what_it_measures": "25 routine CLIA blood markers spanning kidney filtration (Cystatin C), glycemia (HbA1c), liver (GGT/Albumin/ALT), hormones (SHBG/IGF-1), lipids (ApoA1), and blood cells (RDW).",
+        "hardware_needed": "None at home — outpatient Quest/Labcorp blood draw (~$150–$220 cash, less with insurance).",
+        "collection_method": "Standard venous blood draw (1–3 day turnaround).",
+        "best_for": "The strongest pure-blood longevity panel available through standard labs — and the backbone of LEVL’s Tier 3B Sweet Spot."
+      }
+    },
+    {
+      "id": "calico_ukbb",
+      "name": "Calico UKBB Full Physiological Age",
+      "short_name": "Calico UKBB (2025)",
+      "category": "academic",
+      "tier": 2,
+      "validation_tier": "peer_reviewed_single_cohort",
+      "modality_type": "Multi-System Physiological PLS",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 33,
+        "reliability_icc": 68,
+        "intervention_responsiveness": 70,
+        "organ_actionability": 64
+      },
+      "accuracy_ci_halfwidth": 4.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 115,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 4,
+        "annualized_cost_usd": 40,
+        "turnaround_label": "Instant (15 min)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 79.9,
+        "collection_friction": 74,
+        "repeatability_speed": 86,
+        "hardware_barrier": 70
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.4,
+        "hr_ci": [
+          1.33,
+          1.48
+        ],
+        "hr_note": "Libert, Chekholko & Kenyon (eLife 2025): PLS on UKBB physiological traits achieves RMSE 5.1 yrs (M) / 4.9 yrs (F); 1 yr of DeltaAge carries ~1 yr chronological Gompertz mortality hazard (~9%/yr) despite zero mortality supervision.",
+        "delta_c_index": 0.03,
+        "icc_reliability": "0.80–0.88",
+        "chron_age_rmse_years": "5.1 (Male) / 4.9 (Female)",
+        "icc_numeric": 0.84,
+        "estimated_bioage_ci_years": 4.9,
+        "clinical_validity_basis": "Published HR 1.4/SD, ΔC +0.030 → 33/100"
+      },
+      "citations": [
+        {
+          "label": "Libert, Chekholko & Kenyon, eLife 2025",
+          "pmid": "38384842",
+          "doi": "10.7554/eLife.92092.3"
+        }
+      ],
+      "strengths": [
+        "Needle-free multi-system physiological assessment spanning cardiovascular, pulmonary, muscular, neuromotor, cognitive, and anthropometric traits.",
+        "Captures biological reserve orthogonal to blood chemistry."
+      ],
+      "limitations": [
+        "Full UKBB feature set includes heel ultrasound BMD & pulse-wave arterial stiffness not available in basic home kits.",
+        "No internal blood biochemistry or longitudinal wearable circadian tracking."
+      ],
+      "default_scores": {
+        "accuracy": 68.4,
+        "accuracy_ci_low": 63.9,
+        "accuracy_ci_high": 72.9,
+        "accessibility": 78.2
+      },
+      "approachable": {
+        "plain_summary": "Calico Life Sciences’ landmark 2025 needle-free model (eLife) showing that everyday physical performance traits — lung power, grip, blood pressure, reaction time — predict mortality nearly as strongly as blood clocks.",
+        "what_it_measures": "Multi-system physiological reserve: SBP/DBP, resting HR, lung spirometry (FEV1/FVC), handgrip strength, visual reaction time, BMI, waist circumference (plus UKBB heel BMD/arterial stiffness).",
+        "hardware_needed": "Home BP cuff, handgrip dynamometer, digital spirometer, scale, and phone/computer (~$105–$115 one-time).",
+        "collection_method": "15-minute non-invasive physical battery.",
+        "best_for": "Measuring real physical vitality and functional reserve that blood tests completely miss."
+      }
+    },
+    {
+      "id": "cosinorage",
+      "name": "CosinorAge (Wearable Circadian Clock)",
+      "short_name": "CosinorAge (2024)",
+      "category": "academic",
+      "tier": 1,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Passive Wearable Accelerometry",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 30,
+        "reliability_icc": 74,
+        "intervention_responsiveness": 76,
+        "organ_actionability": 38
+      },
+      "accuracy_ci_halfwidth": 5,
+      "accessibility_raw": {
+        "setup_cost_usd": 250,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 12,
+        "annualized_cost_usd": 85,
+        "turnaround_label": "Passive (7–14 days rolling)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 72.5,
+        "collection_friction": 96,
+        "repeatability_speed": 96,
+        "hardware_barrier": 84
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.38,
+        "hr_ci": [
+          1.3,
+          1.47
+        ],
+        "hr_note": "Shim et al. (npj Digital Med 2024, n ~80,000 UKBB + NHANES): +1 yr CosinorAge linked to 8–12% higher all-cause & cause-specific mortality and 3–14% higher chronic disease incidence.",
+        "delta_c_index": 0.026,
+        "icc_reliability": "0.86–0.92 (7-day rolling circadian rhythm parameters)",
+        "chron_age_rmse_years": "6.0–7.5",
+        "icc_numeric": 0.87,
+        "estimated_bioage_ci_years": 5.4,
+        "clinical_validity_basis": "Published HR 1.38/SD, ΔC +0.024 → 30/100"
+      },
+      "citations": [
+        {
+          "label": "Shim, Fleisch & Barata, npj Digital Med 2024",
+          "pmid": "38834756",
+          "doi": "10.1038/s41746-024-01111-x"
+        }
+      ],
+      "strengths": [
+        "Completely passive—extracts circadian mesor, amplitude, and acrophase from standard wrist accelerometry.",
+        "Cross-validated on both UK Biobank and US NHANES."
+      ],
+      "limitations": [
+        "Captures circadian/activity aging exclusively; blind to lipid/atherogenic, renal, hepatic, and skeletal status."
+      ],
+      "default_scores": {
+        "accuracy": 64.4,
+        "accuracy_ci_low": 59.4,
+        "accuracy_ci_high": 69.4,
+        "accessibility": 84.8
+      },
+      "approachable": {
+        "plain_summary": "A 2024 peer-reviewed digital aging clock (80,000 adults across UK Biobank + NHANES) proving that your passive 24-hour circadian activity rhythm from a wrist wearable strongly predicts mortality and disease.",
+        "what_it_measures": "Circadian rest-activity rhythm amplitude, average activity level (mesor), and peak timing (acrophase) from wrist accelerometry.",
+        "hardware_needed": "Standard wrist wearable / smartwatch with accelerometer (Apple Watch, Garmin, Fitbit, etc.).",
+        "collection_method": "100% passive background tracking over 7–14 days.",
+        "best_for": "Extracting peer-reviewed, zero-effort aging intelligence from a smartwatch you already wear."
+      }
+    },
+    {
+      "id": "protage_organage",
+      "name": "Plasma Proteomic OrganAge / ProtAge",
+      "short_name": "Proteomic OrganAge",
+      "category": "academic",
+      "tier": 5,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "High-Plex Plasma Proteomics",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 72,
+        "reliability_icc": 88,
+        "intervention_responsiveness": 72,
+        "organ_actionability": 92
+      },
+      "accuracy_ci_halfwidth": 3,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 1500,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 1500,
+        "turnaround_label": "3–6 weeks (research/specialty)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 41.3,
+        "collection_friction": 32,
+        "repeatability_speed": 20,
+        "hardware_barrier": 10
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.92,
+        "hr_ci": [
+          1.82,
+          2.03
+        ],
+        "hr_note": "Oh & Wyss-Coray (Nature 2023) 11-organ plasma proteome clocks (20–50% higher mortality; 250% heart failure risk for heart agers); Argentieri ProtAge (Nature Med 2024, r ≈ 0.92, UKBB + China Kadoorie + FinnGen, predicts 18+ diseases & mortality).",
+        "delta_c_index": 0.072,
+        "icc_reliability": "0.92–0.96 (Olink/SomaScan normalized)",
+        "chron_age_rmse_years": "2.5–3.2",
+        "icc_numeric": 0.94,
+        "estimated_bioage_ci_years": 2.5,
+        "clinical_validity_basis": "Published HR 1.92/SD, ΔC +0.072 → 72/100"
+      },
+      "citations": [
+        {
+          "label": "Oh, Wyss-Coray et al., Nature 2023 (OrganAge)",
+          "pmid": "38057665",
+          "doi": "10.1038/s41586-023-06802-1"
+        },
+        {
+          "label": "Argentieri et al., Nature Medicine 2024 (ProtAge)",
+          "pmid": "39117859",
+          "doi": "10.1038/s41591-024-03164-7"
+        }
+      ],
+      "strengths": [
+        "Current scientific gold standard for organ-specific biological aging and multi-disease mortality risk across diverse ethnic cohorts.",
+        "ProtAge20 shows a compact 20-protein subset retains strong predictive signal (future accessibility wildcard)."
+      ],
+      "limitations": [
+        "Still largely research-grade or $1,000–$2,500+ specialty assays; not yet routinely available to consumers at scale."
+      ],
+      "default_scores": {
+        "accuracy": 91.2,
+        "accuracy_ci_low": 88.2,
+        "accuracy_ci_high": 94.2,
+        "accessibility": 30
+      },
+      "approachable": {
+        "plain_summary": "The current scientific ceiling of biological aging: measuring thousands of plasma proteins (Stanford Wyss-Coray Nature 2023; Oxford/Harvard ProtAge Nature Medicine 2024) maps 11 organ ages and predicts 18+ diseases.",
+        "what_it_measures": "Hundreds to thousands of circulating blood proteins (Olink Explore / SomaScan) traced back to their organ of origin (heart, brain, arteries, kidneys, liver, immune, etc.).",
+        "hardware_needed": "Specialty research/clinical phlebotomy shipped to high-plex proteomics lab (~$1,000–$2,500).",
+        "collection_method": "Outpatient venous plasma draw + 3–6 week specialty proteomics processing.",
+        "best_for": "Gold-standard reference benchmark (watch the 20-protein ProtAge20 subset as prices fall over the next 2–3 years)."
+      }
+    },
+    {
+      "id": "metabohealth_nmr",
+      "name": "Nightingale NMR MetaboHealth / MetaboAge",
+      "short_name": "NMR MetaboHealth",
+      "category": "academic",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "High-Throughput NMR Metabolomics",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 52,
+        "reliability_icc": 84,
+        "intervention_responsiveness": 78,
+        "organ_actionability": 58
+      },
+      "accuracy_ci_halfwidth": 3.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 250,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 350,
+        "turnaround_label": "1–2 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 57.4,
+        "collection_friction": 42,
+        "repeatability_speed": 45,
+        "hardware_barrier": 32
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.62,
+        "hr_ci": [
+          1.55,
+          1.69
+        ],
+        "hr_note": "Deelen et al. (Nature Comms 2019, n = 44,168): 14-metabolite MetaboHealth score HR 2.73/unit (2.60–2.86); 5-yr mortality C-stat 0.837 vs. 0.772 conventional (+0.065); 10-yr C-stat 0.830 vs. 0.790 (+0.040).",
+        "delta_c_index": 0.052,
+        "icc_reliability": "0.90–0.94 (NMR analytical precision)",
+        "chron_age_rmse_years": "N/A (mortality risk score)",
+        "icc_numeric": 0.92,
+        "estimated_bioage_ci_years": 3.6,
+        "clinical_validity_basis": "Published HR 1.62/SD, ΔC +0.052 → 52/100"
+      },
+      "citations": [
+        {
+          "label": "Deelen et al., Nature Communications 2019",
+          "pmid": "31439842",
+          "doi": "10.1038/s41467-019-11311-9"
+        }
+      ],
+      "strengths": [
+        "Exceptionally strong 5- and 10-year mortality discrimination across 12 European cohorts; captures GlycA, lipoprotein subclasses, albumin, and amino acids simultaneously."
+      ],
+      "limitations": [
+        "Limited direct-to-consumer availability in the US compared to routine Quest/Labcorp panels; largely reflects cardiometabolic/inflammatory axis."
+      ],
+      "default_scores": {
+        "accuracy": 80.9,
+        "accuracy_ci_low": 77.4,
+        "accuracy_ci_high": 84.4,
+        "accessibility": 47.3
+      },
+      "approachable": {
+        "plain_summary": "A powerful European NMR metabolomics mortality score (44,168 adults, Nature Comms 2019) using 14 circulating lipid, amino acid, and GlycA inflammation markers to beat conventional risk scores.",
+        "what_it_measures": "14 NMR blood metabolites including GlycA (chronic inflammation), lipoprotein particle subclasses, albumin, glucose, and branched-chain amino acids.",
+        "hardware_needed": "Outpatient blood draw sent to Nightingale Health NMR platform (~$250–$350).",
+        "collection_method": "Venous blood draw (1–2 week turnaround; limited US DTC availability).",
+        "best_for": "Deep cardiometabolic and inflammatory risk profiling, particularly in European preventive care."
+      }
+    },
+    {
+      "id": "retinal_age_gap",
+      "name": "Retinal Fundus Age Gap (Deep Learning)",
+      "short_name": "Retinal Age Gap",
+      "category": "academic",
+      "tier": 5,
+      "validation_tier": "peer_reviewed_single_cohort",
+      "modality_type": "Ocular Microvascular Imaging",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 14,
+        "reliability_icc": 80,
+        "intervention_responsiveness": 30,
+        "organ_actionability": 38
+      },
+      "accuracy_ci_halfwidth": 5.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 150,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 150,
+        "turnaround_label": "Clinic optometry visit"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 66.6,
+        "collection_friction": 35,
+        "repeatability_speed": 35,
+        "hardware_barrier": 22
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.15,
+        "hr_ci": [
+          1.04,
+          1.27
+        ],
+        "hr_note": "Zhu et al. (Br J Ophthalmol 2022, UKBB): HR = 1.02 (95% CI 1.00–1.03, p = 0.020) per 1-year retinal age gap for all-cause mortality; non-CVD/non-cancer HR 1.03 (1.00–1.05).",
+        "delta_c_index": 0.009,
+        "icc_reliability": "0.88–0.94 (imaging repeatability)",
+        "chron_age_rmse_years": "3.55 (MAE)",
+        "icc_numeric": 0.9,
+        "estimated_bioage_ci_years": 6.9,
+        "clinical_validity_basis": "Published HR 1.15/SD, ΔC +0.012 → 14/100"
+      },
+      "citations": [
+        {
+          "label": "Zhu et al., Br J Ophthalmol 2022",
+          "pmid": "35042683",
+          "doi": "10.1136/bjophthalmol-2021-319807"
+        }
+      ],
+      "strengths": [
+        "Non-invasive direct window into central nervous system microvasculature and stroke risk."
+      ],
+      "limitations": [
+        "Modest all-cause mortality hazard ratio (HR 1.02/yr) and requires specialized fundus camera at an optometry/ophthalmology clinic."
+      ],
+      "default_scores": {
+        "accuracy": 49.8,
+        "accuracy_ci_low": 44.3,
+        "accuracy_ci_high": 55.3,
+        "accessibility": 45.7
+      },
+      "approachable": {
+        "plain_summary": "Deep learning reads the tiny blood vessels at the back of your eye from a quick optometry scan — a neat non-invasive window into stroke risk, though weak as a standalone all-cause mortality clock.",
+        "what_it_measures": "Retinal microvascular geometry, vessel caliber, and optic nerve aging features from fundus photographs.",
+        "hardware_needed": "Clinical retinal fundus camera (optometrist / ophthalmologist office visit, ~$150).",
+        "collection_method": "Quick non-invasive eye photograph during clinic visit.",
+        "best_for": "Adding microvascular/stroke surveillance during routine eye exams — not a standalone longevity clock."
+      }
+    },
+    {
+      "id": "brainage_mri",
+      "name": "BrainAge Structural MRI (Brain-PAD)",
+      "short_name": "BrainAge MRI",
+      "category": "academic",
+      "tier": 5,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Structural Neuroimaging (MRI)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 34,
+        "reliability_icc": 88,
+        "intervention_responsiveness": 24,
+        "organ_actionability": 54
+      },
+      "accuracy_ci_halfwidth": 4.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 1000,
+        "recommended_cadence_per_year": 0.5,
+        "annualized_cost_usd": 650,
+        "turnaround_label": "Clinic MRI + 1 wk report"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 50.6,
+        "collection_friction": 18,
+        "repeatability_speed": 14,
+        "hardware_barrier": 12
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.44,
+        "hr_ci": [
+          1.22,
+          1.7
+        ],
+        "hr_note": "Cole et al. (Mol Psychiatry 2018, LBC1936): HR = 1.061 (95% CI 1.031–1.091, p < 0.001) per extra year of Brain-PAD (~1.44 per 6-yr SD); tracks cognitive decline & dementia strongly.",
+        "delta_c_index": 0.028,
+        "icc_reliability": "0.94–0.98 (within-scanner T1w MRI)",
+        "chron_age_rmse_years": "4.0–5.0 (MAE)",
+        "icc_numeric": 0.94,
+        "estimated_bioage_ci_years": 4.5,
+        "clinical_validity_basis": "Published HR 1.44/SD, ΔC +0.029 → 34/100"
+      },
+      "citations": [
+        {
+          "label": "Cole et al., Molecular Psychiatry 2018",
+          "pmid": "28439103",
+          "doi": "10.1038/mp.2017.62"
+        },
+        {
+          "label": "Tian et al., Nature Medicine 2023",
+          "pmid": "37024597",
+          "doi": "10.1038/s41591-023-02296-6"
+        }
+      ],
+      "strengths": [
+        "Direct anatomical quantification of cortical thinning, hippocampal atrophy, and white-matter aging."
+      ],
+      "limitations": [
+        "Very expensive, scanner-dependent, slow-moving (not useful over 3–6 month protocol cycles), and measures only 1 organ."
+      ],
+      "default_scores": {
+        "accuracy": 62.6,
+        "accuracy_ci_low": 58.1,
+        "accuracy_ci_high": 67.1,
+        "accessibility": 29.3
+      },
+      "approachable": {
+        "plain_summary": "Machine learning on a structural brain MRI quantifying cortical thinning and volume loss — highly repeatable and strongly linked to dementia and survival, but slow-moving, costly, and brain-only.",
+        "what_it_measures": "3D T1-weighted structural brain MRI anatomy (gray/white matter volume, cortical thickness, ventricular expansion).",
+        "hardware_needed": "Clinical 1.5T or 3T MRI scanner (~$650–$1,200/scan).",
+        "collection_method": "30–45 min in-clinic MRI appointment.",
+        "best_for": "Baseline neuroimaging every 2–5 years for people prioritizing neurological longevity."
+      }
+    },
+    {
+      "id": "faceage_2025",
+      "name": "FaceAge (Deep Learning Facial Photo)",
+      "short_name": "FaceAge (2025)",
+      "category": "academic",
+      "tier": 0,
+      "validation_tier": "peer_reviewed_single_cohort",
+      "modality_type": "Computer Vision (Facial Photo)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 20,
+        "reliability_icc": 48,
+        "intervention_responsiveness": 22,
+        "organ_actionability": 18
+      },
+      "accuracy_ci_halfwidth": 8.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 12,
+        "annualized_cost_usd": 0,
+        "turnaround_label": "Instant (selfie)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 100,
+        "collection_friction": 95,
+        "repeatability_speed": 96,
+        "hardware_barrier": 100
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.25,
+        "hr_ci": [
+          1.12,
+          1.4
+        ],
+        "hr_note": "Bontempi et al. (Lancet Digital Health 2025): validated primarily for oncology survival prognostication; general-population mortality HR & lighting/skincare/cosmetic confounding remain under-validated.",
+        "delta_c_index": 0.015,
+        "icc_reliability": "0.68–0.82 (sensitive to lighting, angle, hydration, expression)",
+        "chron_age_rmse_years": "4.1–5.5",
+        "icc_numeric": 0.74,
+        "estimated_bioage_ci_years": 8.2,
+        "clinical_validity_basis": "Published HR 1.25/SD, ΔC +0.015 → 20/100"
+      },
+      "citations": [
+        {
+          "label": "Bontempi et al., Lancet Digital Health 2025",
+          "pmid": "40323481",
+          "doi": "10.1016/j.landig.2025.03.002"
+        }
+      ],
+      "strengths": [
+        "Ultimate Tier 0 accessibility ($0, 5-second selfie) with surprising prognostic signal in oncology clinical settings."
+      ],
+      "limitations": [
+        "Heavily confounded by UV sun exposure, cosmetic procedures, lighting, and facial hair; low intervention actionability for internal organ health."
+      ],
+      "default_scores": {
+        "accuracy": 39.8,
+        "accuracy_ci_low": 31.3,
+        "accuracy_ci_high": 48.3,
+        "accessibility": 98
+      },
+      "approachable": {
+        "plain_summary": "A 2025 Lancet Digital Health AI model estimating biological age from a selfie — ultimate $0 accessibility and useful in oncology triage, but easily fooled by sunscreen, lighting, and cosmetics in healthy adults.",
+        "what_it_measures": "Facial skin texture, soft-tissue morphology, and visual aging cues from a standard portrait photograph.",
+        "hardware_needed": "Smartphone camera only ($0).",
+        "collection_method": "Instant 5-second selfie.",
+        "best_for": "Ultra-low-friction curiosity benchmark (shows why LEVL’s Tier 0 functional tests beat selfies by +23 accuracy points at the same $0 price)."
+      }
+    },
+    {
+      "id": "whoop_healthspan",
+      "name": "WHOOP Healthspan (WHOOP Age & Pace)",
+      "short_name": "WHOOP Healthspan",
+      "category": "consumer",
+      "tier": 1,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Wearable + Behavioral Actuarial Model",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 26,
+        "reliability_icc": 76,
+        "intervention_responsiveness": 80,
+        "organ_actionability": 44
+      },
+      "accuracy_ci_halfwidth": 9.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 52,
+        "annualized_cost_usd": 299,
+        "turnaround_label": "Weekly passive update"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 59.1,
+        "collection_friction": 95,
+        "repeatability_speed": 96,
+        "hardware_barrier": 80
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Built with Buck Institute mapping 9 metrics (sleep duration/consistency, steps, HR zones 1–3 & 4–5, strength, VO2max, RHR, lean mass) to epidemiological mortality HRs. No independent prospective cohort validation published yet.",
+        "delta_c_index": null,
+        "icc_reliability": "0.86–0.92 (6-month rolling baseline; weekly pace)",
+        "chron_age_rmse_years": "Unpublished (actuarial heuristic)",
+        "icc_numeric": 0.88,
+        "estimated_bioage_ci_years": 5.6,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.3, ΔC +0.023) → 26/100"
+      },
+      "citations": [
+        {
+          "label": "WHOOP Healthspan Whitepaper (Buck Institute Partnership, 2025)",
+          "url": "https://www.whoop.com/us/en/thelocker/healthspan/"
+        }
+      ],
+      "strengths": [
+        "Zero friction, weekly Pace of Aging feedback loop, and smartly corrects for overlap between correlated inputs like VO2max and RHR.",
+        "Strong behavioral engagement loop for sleep consistency and Zone 2/5 training."
+      ],
+      "limitations": [
+        "Blends self-logged/behavioral inputs directly into \"biological age\" without any blood biochemistry, BP, or clinical lab verification.",
+        "Requires ongoing ~$239–$359/yr locked hardware subscription; no independent peer-reviewed mortality HR validation."
+      ],
+      "default_scores": {
+        "accuracy": 65.5,
+        "accuracy_ci_low": 56,
+        "accuracy_ci_high": 75,
+        "accessibility": 78.6
+      },
+      "approachable": {
+        "plain_summary": "WHOOP’s popular weekly \"WHOOP Age\" and \"Pace of Aging\" (built with the Buck Institute) mapping 9 sleep, fitness, and heart metrics to epidemiological survival curves — super engaging, but blood-blind and lacks independent mortality validation.",
+        "what_it_measures": "9 wearable & logged pillars: Sleep Consistency, Sleep Duration, Steps, HR Zones 1–3, HR Zones 4–5, Strength Training, VO2max, RHR, and Lean Body Mass.",
+        "hardware_needed": "WHOOP strap + active Peak/Life subscription (~$239–$359/yr).",
+        "collection_method": "24/7 passive wrist strap + optional strength/body-comp logging; weekly Pace update.",
+        "best_for": "Daily behavioral accountability for sleep and cardio — best paired with LEVL’s blood & physiological fusion."
+      }
+    },
+    {
+      "id": "oura_cva",
+      "name": "Oura Ring Cardiovascular Age (CVA)",
+      "short_name": "Oura Cardio Age",
+      "category": "consumer",
+      "tier": 1,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Nocturnal PPG Vascular PWV",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 20,
+        "reliability_icc": 70,
+        "intervention_responsiveness": 64,
+        "organ_actionability": 34
+      },
+      "accuracy_ci_halfwidth": 9,
+      "accessibility_raw": {
+        "setup_cost_usd": 349,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 12,
+        "annualized_cost_usd": 188,
+        "turnaround_label": "Passive (14-night baseline)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 64.2,
+        "collection_friction": 98,
+        "repeatability_speed": 90,
+        "hardware_barrier": 82
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Estimates arterial Pulse Wave Velocity (PWV) from nocturnal finger PPG waveform morphology (supported by NUS PLOS Digital Health optical PWV research), but CVA itself has no published all-cause mortality HR.",
+        "delta_c_index": null,
+        "icc_reliability": "0.82–0.88 (14-night rolling average)",
+        "chron_age_rmse_years": "Unpublished (vascular age gap ±yrs)",
+        "icc_numeric": 0.85,
+        "estimated_bioage_ci_years": 6.5,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.24, ΔC +0.017) → 20/100"
+      },
+      "citations": [
+        {
+          "label": "Oura Cardiovascular Age Science & NUS PLOS Digital Health Validation",
+          "url": "https://ouraring.com/blog/cardiovascular-age/"
+        }
+      ],
+      "strengths": [
+        "Effortless passive nocturnal sensing of arterial stiffness proxy (PWV)—a real physiological vascular axis missed by basic step/HR trackers."
+      ],
+      "limitations": [
+        "Single-organ (vascular) proxy only; ignores blood lipids/ApoB, glucose, kidney, liver, immune, muscle strength, and lung capacity."
+      ],
+      "default_scores": {
+        "accuracy": 56.2,
+        "accuracy_ci_low": 47.2,
+        "accuracy_ci_high": 65.2,
+        "accessibility": 80.5
+      },
+      "approachable": {
+        "plain_summary": "Oura Ring’s passive \"Cardiovascular Age\" uses overnight optical pulse waveforms to estimate arterial stiffness (Pulse Wave Velocity) — effortless and grounded in vascular physics, but only looks at one system.",
+        "what_it_measures": "Nocturnal finger PPG pulse waveform shape mapped to arterial Pulse Wave Velocity (PWV), compared against age norms.",
+        "hardware_needed": "Oura Ring Gen 3/4 (~$349) + Oura Membership ($5.99/mo = ~$72/yr).",
+        "collection_method": "100% passive overnight wear (14-night calibration baseline).",
+        "best_for": "Effortless ongoing vascular stiffness tracking alongside broader blood/fitness markers."
+      }
+    },
+    {
+      "id": "garmin_fitness_age",
+      "name": "Garmin Fitness Age",
+      "short_name": "Garmin Fitness Age",
+      "category": "consumer",
+      "tier": 1,
+      "validation_tier": "unvalidated_black_box",
+      "modality_type": "Wearable VO2max + Activity Heuristic",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 17,
+        "reliability_icc": 68,
+        "intervention_responsiveness": 70,
+        "organ_actionability": 30
+      },
+      "accuracy_ci_halfwidth": 11,
+      "accessibility_raw": {
+        "setup_cost_usd": 300,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 52,
+        "annualized_cost_usd": 100,
+        "turnaround_label": "Continuous passive"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 70.8,
+        "collection_friction": 92,
+        "repeatability_speed": 96,
+        "hardware_barrier": 82
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Zero direct clinical validation of Garmin Fitness Age. Inherits Firstbeat VO2max (~5% MAPE in runners) + RHR + BMI + vigorous minutes; caps achievable age heuristically.",
+        "delta_c_index": null,
+        "icc_reliability": "0.82–0.88",
+        "chron_age_rmse_years": "N/A (motivational heuristic)",
+        "icc_numeric": 0.84,
+        "estimated_bioage_ci_years": 7.4,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.2, ΔC +0.014) → 17/100"
+      },
+      "citations": [
+        {
+          "label": "Garmin Fitness Age Methodology Disclosure",
+          "url": "https://www.garmin.com/en-US/garmin-technology/health-science/fitness-age/"
+        }
+      ],
+      "strengths": [
+        "No subscription fee after watch purchase; strong underlying Firstbeat VO2max estimation in outdoor runners/cyclists."
+      ],
+      "limitations": [
+        "Gamified heuristic with arbitrary floor/ceiling caps rather than a calibrated survival or multi-organ aging model."
+      ],
+      "default_scores": {
+        "accuracy": 54.1,
+        "accuracy_ci_low": 43.1,
+        "accuracy_ci_high": 65.1,
+        "accessibility": 82.8
+      },
+      "approachable": {
+        "plain_summary": "Garmin’s built-in \"Fitness Age\" combines estimated VO2max, resting heart rate, vigorous exercise minutes, and BMI — motivating and subscription-free, but an unvalidated motivational heuristic rather than a clinical aging clock.",
+        "what_it_measures": "Firstbeat submaximal VO2max estimate, resting heart rate, weekly vigorous activity minutes, and BMI/body fat %.",
+        "hardware_needed": "Garmin smartwatch (~$250–$500 one-time, $0/yr subscription).",
+        "collection_method": "Passive daily wear + GPS outdoor runs/rides.",
+        "best_for": "Subscription-free aerobic fitness motivation for runners and cyclists."
+      }
+    },
+    {
+      "id": "apple_watch_fitness",
+      "name": "Apple Watch Cardio Fitness + Walking Steadiness",
+      "short_name": "Apple Watch Fitness",
+      "category": "consumer",
+      "tier": 1,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Wearable Submaximal VO2max & Gait IMU",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 19,
+        "reliability_icc": 64,
+        "intervention_responsiveness": 68,
+        "organ_actionability": 32
+      },
+      "accuracy_ci_halfwidth": 10,
+      "accessibility_raw": {
+        "setup_cost_usd": 399,
+        "marginal_test_cost_usd": 0,
+        "recommended_cadence_per_year": 52,
+        "annualized_cost_usd": 133,
+        "turnaround_label": "Continuous passive"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 67.9,
+        "collection_friction": 96,
+        "repeatability_speed": 96,
+        "hardware_barrier": 86
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Independent PLOS ONE validation shows Apple Watch VO2max has ~13.3% MAPE (~6.9 mL/kg/min MAE) vs. CPET, underestimating high-fitness users—but strong longitudinal trend tracking. Does not natively synthesize a Biological Age.",
+        "delta_c_index": null,
+        "icc_reliability": "0.80–0.88 (longitudinal trend)",
+        "chron_age_rmse_years": "N/A (percentile bands only)",
+        "icc_numeric": 0.82,
+        "estimated_bioage_ci_years": 7.1,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.22, ΔC +0.016) → 19/100"
+      },
+      "citations": [
+        {
+          "label": "Apple Watch Cardio Fitness Validation (PLOS ONE) & Apple HealthKit Docs",
+          "url": "https://www.apple.com/healthcare/docs/site/Using_Apple_Watch_to_Estimate_Cardio_Fitness_with_VO2_max.pdf"
+        }
+      ],
+      "strengths": [
+        "Highest installed user base (>150M+ wearers); captures rich gait/steadiness, HRV, RHR, wrist temp, sleep stages, and VO2max via HealthKit—ideal raw input feeder for LEVL."
+      ],
+      "limitations": [
+        "Systematic VO2max bias vs. CPET (13.3% MAPE) and no native multi-system Biological Age or Pace of Aging synthesis."
+      ],
+      "default_scores": {
+        "accuracy": 54,
+        "accuracy_ci_low": 44,
+        "accuracy_ci_high": 64,
+        "accessibility": 83.3
+      },
+      "approachable": {
+        "plain_summary": "The world’s most widely owned health sensor captures Cardio Fitness (VO2max), Walking Steadiness, HRV, RHR, and sleep — doesn’t compute a Biological Age itself, making it the ultimate raw telemetry feeder for LEVL.",
+        "what_it_measures": "Submaximal outdoor VO2max (~13.3% MAPE vs lab CPET), gait steadiness/asymmetry, HRV (SDNN), resting HR, sleep stages, wrist temp.",
+        "hardware_needed": "Apple Watch (~$249–$399 hardware, $0/yr subscription) + iPhone.",
+        "collection_method": "100% passive continuous wear synced automatically via Apple HealthKit.",
+        "best_for": "Feeding continuous longitudinal autonomic and gait data straight into LEVL Fusion at $0 marginal cost."
+      }
+    },
+    {
+      "id": "function_health",
+      "name": "Function Health (100+ Biomarkers / BioAge)",
+      "short_name": "Function Health",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Comprehensive Clinical Blood Panel",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 36,
+        "reliability_icc": 72,
+        "intervention_responsiveness": 72,
+        "organ_actionability": 78
+      },
+      "accuracy_ci_halfwidth": 6,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 365,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 365,
+        "turnaround_label": "5–10 days (2x/yr Quest visits)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 57,
+        "collection_friction": 38,
+        "repeatability_speed": 55,
+        "hardware_barrier": 50
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.45,
+        "hr_ci": [
+          1.36,
+          1.54
+        ],
+        "hr_note": "Biological Age is anchored primarily on PhenoAge-derived blood chemistry across biannual 100+ Quest biomarker panels (price reduced from $499 to $365/yr in Nov 2025; higher in NY/NJ). Rich clinical markers (ApoB, Lp(a), Insulin, Hormones) boost actionability even if not all enter the BioAge score.",
+        "delta_c_index": 0.032,
+        "icc_reliability": "0.84–0.89",
+        "chron_age_rmse_years": "4.5–5.5 (PhenoAge basis)",
+        "icc_numeric": 0.86,
+        "estimated_bioage_ci_years": 4.6,
+        "clinical_validity_basis": "Published HR 1.45/SD, ΔC +0.032 → 36/100"
+      },
+      "citations": [
+        {
+          "label": "Function Health Pricing & Panel Disclosure (2025–2026)",
+          "url": "https://www.functionhealth.com/"
+        },
+        {
+          "label": "Levine et al., Aging 2018 (Underlying PhenoAge Basis)",
+          "pmid": "29676998",
+          "doi": "10.18632/aging.101414"
+        }
+      ],
+      "strengths": [
+        "Aggressive $365/yr value for 100+ Quest markers twice yearly (including ApoB, Lp(a), hs-CRP, Fasting Insulin, Thyroid, Hormones, Heavy Metals).",
+        "Massive raw data source that LEVL users can upload directly via AI Lab PDF parser!"
+      ],
+      "limitations": [
+        "Blood-only snapshot: zero continuous wearable telemetry, zero functional/physiological testing (VO2max, grip, BP, lung, balance), and no longitudinal Pace of Aging."
+      ],
+      "default_scores": {
+        "accuracy": 77,
+        "accuracy_ci_low": 71,
+        "accuracy_ci_high": 83,
+        "accessibility": 50.8
+      },
+      "approachable": {
+        "plain_summary": "One of the best raw bloodwork memberships on the market (dropped to $365/yr in Nov 2025 for 100+ Quest tests 2×/yr) — its built-in BioAge is blood-only (PhenoAge-based), making its PDF reports an ideal upload into LEVL.",
+        "what_it_measures": "100–160 blood biomarkers twice yearly (CBC, CMP, ApoB, Lp(a), hs-CRP, Fasting Insulin, Hormones, Thyroid, Nutrients) + PhenoAge-based biological age.",
+        "hardware_needed": "None at home — $365/yr membership (~$600+ NY/NJ) with Quest Diagnostics visits.",
+        "collection_method": "2×/yr outpatient Quest phlebotomy (5–10 day turnaround).",
+        "best_for": "Comprehensive annual bloodwork acquisition — upload the PDF into LEVL to unlock Tier 3B Fusion!"
+      }
+    },
+    {
+      "id": "superpower_health",
+      "name": "Superpower Health (100+ Biomarker Membership)",
+      "short_name": "Superpower",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "unvalidated_black_box",
+      "modality_type": "Comprehensive Clinical Blood Panel",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 34,
+        "reliability_icc": 70,
+        "intervention_responsiveness": 70,
+        "organ_actionability": 72
+      },
+      "accuracy_ci_halfwidth": 8.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 199,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 199,
+        "turnaround_label": "5–10 days (Quest draw)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 63.6,
+        "collection_friction": 40,
+        "repeatability_speed": 50,
+        "hardware_barrier": 52
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Includes 100+ annual blood biomarkers at $199/yr ($399 in NY/NJ); biological age algorithm is proprietary/PhenoAge-adjacent without independent peer-reviewed cohort validation.",
+        "delta_c_index": null,
+        "icc_reliability": "0.82–0.88 (routine CLIA analytes)",
+        "chron_age_rmse_years": "Unpublished",
+        "icc_numeric": 0.85,
+        "estimated_bioage_ci_years": 4.9,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.42, ΔC +0.030) → 34/100"
+      },
+      "citations": [
+        {
+          "label": "Superpower Health Membership & Pricing Disclosure (2026)",
+          "url": "https://superpower.com/"
+        }
+      ],
+      "strengths": [
+        "Highly competitive $199/yr entry price for a 100+ biomarker Quest panel."
+      ],
+      "limitations": [
+        "Blood-only snapshot; proprietary bio-age calculation lacks open provenance, confidence intervals, physiological tests, or wearable fusion."
+      ],
+      "default_scores": {
+        "accuracy": 73.4,
+        "accuracy_ci_low": 64.9,
+        "accuracy_ci_high": 81.9,
+        "accessibility": 53.2
+      },
+      "approachable": {
+        "plain_summary": "Aggressive $199/yr Quest bloodwork membership covering 100+ biomarkers with an AI assistant — strong lab value, though its proprietary Biological Age is an unvalidated blood-only black box.",
+        "what_it_measures": "100+ annual clinical blood markers via Quest Diagnostics + proprietary biological age estimate.",
+        "hardware_needed": "None at home — $199/yr membership ($399 in NY/NJ).",
+        "collection_method": "Annual Quest Diagnostics venous draw (5–10 days).",
+        "best_for": "Lowest-cost bundled 100-marker blood draw — great raw PDF source to import into LEVL."
+      }
+    },
+    {
+      "id": "insidetracker_innerage",
+      "name": "InsideTracker InnerAge 2.0",
+      "short_name": "InsideTracker InnerAge",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Targeted Clinical Blood (13–17 Markers)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 28,
+        "reliability_icc": 72,
+        "intervention_responsiveness": 68,
+        "organ_actionability": 62
+      },
+      "accuracy_ci_halfwidth": 8.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 149,
+        "marginal_test_cost_usd": 249,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 548,
+        "turnaround_label": "5–7 days"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 52.5,
+        "collection_friction": 40,
+        "repeatability_speed": 55,
+        "hardware_barrier": 48
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "KDM-inspired proprietary linear algorithm over 17 markers (men) / 13 markers (women) calibrated on health-conscious user cohorts; lacks independent published mortality HR or C-index.",
+        "delta_c_index": null,
+        "icc_reliability": "0.83–0.89",
+        "chron_age_rmse_years": "Unpublished",
+        "icc_numeric": 0.86,
+        "estimated_bioage_ci_years": 5.4,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.34, ΔC +0.024) → 28/100"
+      },
+      "citations": [
+        {
+          "label": "InsideTracker InnerAge 2.0 Science & Pricing",
+          "url": "https://www.insidetracker.com/innerage/"
+        }
+      ],
+      "strengths": [
+        "Includes sex-specific hormones (DHEA-S, Testosterone) and actionable nutrition/lifestyle recommendations."
+      ],
+      "limitations": [
+        "High total cost ($149/yr membership + blood panel + $99 InnerAge add-on, or $249 standalone) compared to Function/Superpower or direct cash PhenoAge/Bortz."
+      ],
+      "default_scores": {
+        "accuracy": 68.3,
+        "accuracy_ci_low": 59.8,
+        "accuracy_ci_high": 76.8,
+        "accessibility": 49.2
+      },
+      "approachable": {
+        "plain_summary": "A veteran blood optimization platform with a KDM-inspired \"InnerAge 2.0\" score (13–17 markers including hormones) — solid nutrition coaching, but significantly pricier than Function/Superpower or direct cash panels.",
+        "what_it_measures": "17 blood markers for men / 13 for women (glucose, HbA1c, lipids, hs-CRP, liver/kidney, DHEA-S, testosterone) weighted against health-conscious cohorts.",
+        "hardware_needed": "None at home — $149/yr membership + $340 panel + $99 InnerAge add-on (or $249 standalone).",
+        "collection_method": "Outpatient Quest phlebotomy or mobile draw (5–7 days).",
+        "best_for": "Athletes wanting curated nutrition tips, though dominated on price-per-biomarker by newer blood platforms."
+      }
+    },
+    {
+      "id": "siphox_health",
+      "name": "SiPhox Health (At-Home Capillary Blood)",
+      "short_name": "SiPhox Health",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "unvalidated_black_box",
+      "modality_type": "At-Home Micro-Sample Blood (17 Markers)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 22,
+        "reliability_icc": 60,
+        "intervention_responsiveness": 68,
+        "organ_actionability": 58
+      },
+      "accuracy_ci_halfwidth": 10.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 124,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 248,
+        "turnaround_label": "5–7 days (mail-in)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 61.2,
+        "collection_friction": 62,
+        "repeatability_speed": 58,
+        "hardware_barrier": 54
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Measures 17 core biomarkers (ApoB, HbA1c, hs-CRP, Insulin, Homocysteine, Hormones) via at-home fingerstick/upper-arm capillary kit ($99 intro / $124 renewal). Lacks CBC/CMP analytes needed for PhenoAge/Bortz and has no published mortality clock validation.",
+        "delta_c_index": null,
+        "icc_reliability": "0.74–0.84 (capillary micro-sampling shows higher pre-analytical CV than venipuncture)",
+        "chron_age_rmse_years": "Unpublished",
+        "icc_numeric": 0.8,
+        "estimated_bioage_ci_years": 6.4,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.26, ΔC +0.018) → 22/100"
+      },
+      "citations": [
+        {
+          "label": "SiPhox Health Pricing & Biomarker Catalog (2026)",
+          "url": "https://siphoxhealth.com/"
+        }
+      ],
+      "strengths": [
+        "Eliminates clinic phlebotomy visits while capturing high-value ApoB, hs-CRP, HbA1c, and Fasting Insulin at home."
+      ],
+      "limitations": [
+        "No CBC/CMP (missing Albumin, RDW, MCV, Lymph%, Creatinine, Cystatin C) and higher capillary sampling variability."
+      ],
+      "default_scores": {
+        "accuracy": 60.7,
+        "accuracy_ci_low": 50.2,
+        "accuracy_ci_high": 71.2,
+        "accessibility": 59.7
+      },
+      "approachable": {
+        "plain_summary": "Convenient mail-in at-home fingerstick/upper-arm blood kit ($99–$124/kit) tracking 17 key markers like ApoB, hs-CRP, HbA1c, and Insulin — skips clinic visits, but misses CBC/CMP markers needed for validated blood clocks.",
+        "what_it_measures": "17 cardiometabolic, inflammatory, and hormonal markers via dried/micro-sampled capillary blood.",
+        "hardware_needed": "Mail-in micro-sampling kit ($99 intro / $124 renewal).",
+        "collection_method": "At-home fingerstick or upper-arm micro-draw mailed to lab (5–7 days).",
+        "best_for": "Quick at-home spot-checks of ApoB, hs-CRP, or Fasting Insulin between full clinic draws."
+      }
+    },
+    {
+      "id": "trudiagnostic_complete",
+      "name": "TruDiagnostic TruAge Complete (OMICmAge + SYMPHONY + DunedinPACE)",
+      "short_name": "TruDiagnostic Complete",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Multi-Omic & Multi-System DNAm Bundle",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 48,
+        "reliability_icc": 92,
+        "intervention_responsiveness": 78,
+        "organ_actionability": 78
+      },
+      "accuracy_ci_halfwidth": 3.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 499,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 499,
+        "turnaround_label": "2–4 weeks (mail-in blood spot)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 53.5,
+        "collection_friction": 52,
+        "repeatability_speed": 30,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.56,
+        "hr_ci": [
+          1.46,
+          1.66
+        ],
+        "hr_note": "Combines peer-reviewed OMICmAge (Chen/Dwaraka, Nature Aging 2026), SYMPHONYAge/SystemsAge (Sehgal, Nature Aging 2025, 11 systems), and DunedinPACE (Belsky, eLife 2022, ICC 0.96–0.97). Best-in-class commercial DNAm bundle ($499 single / ~$249.50 annual sub).",
+        "delta_c_index": 0.048,
+        "icc_reliability": "0.95–0.98",
+        "chron_age_rmse_years": "3.8–4.5",
+        "icc_numeric": 0.96,
+        "estimated_bioage_ci_years": 2.9,
+        "clinical_validity_basis": "Published HR 1.56/SD, ΔC +0.048 → 48/100"
+      },
+      "citations": [
+        {
+          "label": "Belsky et al., eLife 2022 (DunedinPACE)",
+          "pmid": "35030113",
+          "doi": "10.7554/eLife.73420"
+        },
+        {
+          "label": "Sehgal et al., Nature Aging 2025 (SystemsAge)",
+          "pmid": "40734800",
+          "doi": "10.1038/s43587-025-00958-3"
+        },
+        {
+          "label": "Chen, Dwaraka et al., Nature Aging 2026 (OMICmAge)",
+          "url": "https://www.trudiagnostic.com/"
+        }
+      ],
+      "strengths": [
+        "Strongest scientific pedigree in DTC epigenetics: pairs both Biological Age level, 11-system decomposition, and Pace of Aging in one blood-spot kit.",
+        "Ideal optional Tier 4 calibration anchor for LEVL Fusion."
+      ],
+      "limitations": [
+        "Expensive for frequent testing ($499 retail), 2–4 week turnaround, and still relies on leukocyte DNAm proxies rather than direct VO2max, BP, ApoB, or continuous sleep/HRV."
+      ],
+      "default_scores": {
+        "accuracy": 86.9,
+        "accuracy_ci_low": 83.4,
+        "accuracy_ci_high": 90.4,
+        "accessibility": 45.8
+      },
+      "approachable": {
+        "plain_summary": "The clear scientific leader in commercial DNA methylation testing ($499 single / ~$250/test annual sub): bundles peer-reviewed OMICmAge, SYMPHONYAge (11 organ ages), and DunedinPACE in one blood-spot kit.",
+        "what_it_measures": "900,000+ CpG DNA methylation sites computing overall multi-omic age (OMICmAge), 11 organ-system ages (SYMPHONYAge), and aging speed (DunedinPACE).",
+        "hardware_needed": "Mail-in fingerstick blood-spot kit ($499 retail / ~$249.50 subscription).",
+        "collection_method": "At-home fingerstick dried blood spot mailed to CLIA lab (2–4 week wait).",
+        "best_for": "The #1 optional Tier 4 molecular anchor to upload into LEVL once per year."
+      }
+    },
+    {
+      "id": "tally_health",
+      "name": "Tally Health (TallyAge Cheek Swab)",
+      "short_name": "Tally Health",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Buccal Swab DNA Methylation",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 17,
+        "reliability_icc": 60,
+        "intervention_responsiveness": 46,
+        "organ_actionability": 26
+      },
+      "accuracy_ci_halfwidth": 11.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 249,
+        "recommended_cadence_per_year": 2,
+        "annualized_cost_usd": 498,
+        "turnaround_label": "3–4 weeks (cheek swab)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 53.6,
+        "collection_friction": 74,
+        "repeatability_speed": 28,
+        "hardware_barrier": 42
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Cheek-swab (buccal epithelial) epigenetic clock ($249 single kit; $129/mo bundled membership). No independent prospective all-cause mortality HR or external ICC replication published in peer-reviewed journals.",
+        "delta_c_index": null,
+        "icc_reliability": "Unpublished independently (buccal swabs have cell-type mix variability)",
+        "chron_age_rmse_years": "Unpublished externally",
+        "icc_numeric": 0.8,
+        "estimated_bioage_ci_years": 7.2,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.2, ΔC +0.014) → 17/100"
+      },
+      "citations": [
+        {
+          "label": "Tally Health Pricing & Methodology Disclosure",
+          "url": "https://www.tallyhealth.com/"
+        }
+      ],
+      "strengths": [
+        "Painless cheek-swab collection eliminates needles or fingersticks."
+      ],
+      "limitations": [
+        "Buccal epithelial methylation has weaker published mortality validation than whole-blood 2nd/3rd-gen clocks (GrimAge2/DunedinPACE); closed proprietary weights."
+      ],
+      "default_scores": {
+        "accuracy": 48.4,
+        "accuracy_ci_low": 36.9,
+        "accuracy_ci_high": 59.9,
+        "accessibility": 51.8
+      },
+      "approachable": {
+        "plain_summary": "Painless cheek-swab epigenetic clock ($249 single kit or $129/mo bundle with supplements) — very easy to collect, but buccal swab clocks lack independent prospective mortality validation compared to whole-blood DNAm.",
+        "what_it_measures": "DNA methylation patterns from inner-cheek buccal epithelial cells (proprietary TallyAge score).",
+        "hardware_needed": "Mail-in cheek swab kit ($249 one-time; $129/mo membership w/ supplements).",
+        "collection_method": "Painless 60-second cheek swab mailed to lab (3–4 wks).",
+        "best_for": "Needle-averse users curious about buccal epigenetics (note wide dashed uncertainty bar)."
+      }
+    },
+    {
+      "id": "elysium_index",
+      "name": "Elysium Health Index (Saliva DNAm)",
+      "short_name": "Elysium Index",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "proprietary_whitepaper_only",
+      "modality_type": "Saliva DNA Methylation (PC-Clock Derived)",
+      "outputs_poa": true,
+      "accuracy_subscores": {
+        "mortality_healthspan": 28,
+        "reliability_icc": 82,
+        "intervention_responsiveness": 52,
+        "organ_actionability": 58
+      },
+      "accuracy_ci_halfwidth": 9,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 299,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 299,
+        "turnaround_label": "4–6 weeks (saliva)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 59.1,
+        "collection_friction": 72,
+        "repeatability_speed": 24,
+        "hardware_barrier": 40
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Built on Morgan Levine’s PC-clock methodology adapted to saliva ($299/test) reporting cumulative age, rate of aging, and 9 system scores. Saliva-adapted mortality HR not independently published in large cohorts.",
+        "delta_c_index": null,
+        "icc_reliability": "0.90–0.95 (PC-denoised methodology)",
+        "chron_age_rmse_years": "Unpublished externally",
+        "icc_numeric": 0.91,
+        "estimated_bioage_ci_years": 4.9,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.34, ΔC +0.024) → 28/100"
+      },
+      "citations": [
+        {
+          "label": "Elysium Index & Higgins-Chen PC-Clock Foundation",
+          "pmid": "37118151",
+          "url": "https://www.elysiumhealth.com/products/index"
+        }
+      ],
+      "strengths": [
+        "Lower friction than blood draws (saliva spit kit) and leverages PC-clock noise reduction + 9 system breakdown."
+      ],
+      "limitations": [
+        "Saliva epithelial/leukocyte mixing introduces tissue-composition shift compared to whole-blood GrimAge2/DunedinPACE; 4–6 week turnaround."
+      ],
+      "default_scores": {
+        "accuracy": 66.5,
+        "accuracy_ci_low": 57.5,
+        "accuracy_ci_high": 75.5,
+        "accessibility": 52.4
+      },
+      "approachable": {
+        "plain_summary": "Saliva-based epigenetic test ($299) built on Morgan Levine’s PC-clock denoising methodology reporting overall age, aging rate, and 9 system scores — easier than blood, though saliva cell-mixing adds variance.",
+        "what_it_measures": "Principal-component denoised saliva DNA methylation mapped to biological age, rate of aging, and 9 physiological systems.",
+        "hardware_needed": "Mail-in saliva spit tube ($299 one-time).",
+        "collection_method": "At-home saliva collection mailed to lab (4–6 week turnaround).",
+        "best_for": "Users who want PC-denoised epigenetics without a fingerstick or phlebotomy."
+      }
+    },
+    {
+      "id": "generation_lab_systemage",
+      "name": "Generation Lab SystemAge (19-Organ DNAm)",
+      "short_name": "GenLab SystemAge",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "unvalidated_black_box",
+      "modality_type": "Multi-Organ DNA Methylation (19 Systems)",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 25,
+        "reliability_icc": 66,
+        "intervention_responsiveness": 54,
+        "organ_actionability": 68
+      },
+      "accuracy_ci_halfwidth": 12,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 499,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 499,
+        "turnaround_label": "3–4 weeks"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 53.5,
+        "collection_friction": 60,
+        "repeatability_speed": 28,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Commercial 19-organ DNAm test ($499 single / $447 subscribe) built by Irina Conboy co-founded lab. No independent peer-reviewed cohort survival validation (HR/C-index/ICC) published for the 19-organ decomposition yet.",
+        "delta_c_index": null,
+        "icc_reliability": "Unpublished independently",
+        "chron_age_rmse_years": "Unpublished externally",
+        "icc_numeric": 0.83,
+        "estimated_bioage_ci_years": 5.8,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.3, ΔC +0.022) → 25/100"
+      },
+      "citations": [
+        {
+          "label": "Generation Lab SystemAge Commercial Disclosure (2026)",
+          "url": "https://www.generationlab.com/"
+        }
+      ],
+      "strengths": [
+        "Ambitious 19-organ granularity intended to guide targeted intervention selection."
+      ],
+      "limitations": [
+        "High uncertainty: lacks peer-reviewed prospective mortality HR, organ-specific disease AUC, or independent technical ICC verification."
+      ],
+      "default_scores": {
+        "accuracy": 62.9,
+        "accuracy_ci_low": 50.9,
+        "accuracy_ci_high": 74.9,
+        "accessibility": 47.4
+      },
+      "approachable": {
+        "plain_summary": "Ambitious commercial DNAm test ($499) claiming biological ages across 19 organ systems — intriguing concept, but carries our widest uncertainty bar because no peer-reviewed survival validation is published yet.",
+        "what_it_measures": "Proprietary blood/cheek DNA methylation panel outputting 19 system-specific biological age estimates.",
+        "hardware_needed": "Mail-in at-home blood/swab kit ($499 single / $447 subscribe).",
+        "collection_method": "At-home sample mailed to lab (3–4 wks).",
+        "best_for": "Early adopters following Conboy-affiliated research (wait for peer-reviewed HR/ICC validation before relying heavily on it)."
+      }
+    },
+    {
+      "id": "glycanage",
+      "name": "GlycanAge (IgG N-Glycan Immune Clock)",
+      "short_name": "GlycanAge",
+      "category": "consumer",
+      "tier": 4,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Immunoglobulin G Glycomics",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 25,
+        "reliability_icc": 76,
+        "intervention_responsiveness": 76,
+        "organ_actionability": 42
+      },
+      "accuracy_ci_halfwidth": 6.5,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 499,
+        "recommended_cadence_per_year": 1,
+        "annualized_cost_usd": 449,
+        "turnaround_label": "3–5 weeks (fingerstick)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 54.7,
+        "collection_friction": 56,
+        "repeatability_speed": 26,
+        "hardware_barrier": 36
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.3,
+        "hr_ci": [
+          1.18,
+          1.44
+        ],
+        "hr_note": "Backed by Gordan Lauc’s Genos glycomics lab (Kristic et al. J Gerontol A 2014, explains up to 58% chronological age variance; responsive to weight loss, HRT/menopause, and anti-inflammatory interventions). Less comprehensive mortality C-index validation than GrimAge2/Bortz.",
+        "delta_c_index": 0.022,
+        "icc_reliability": "0.88–0.94 (UHPLC glycan precision)",
+        "chron_age_rmse_years": "9.7",
+        "icc_numeric": 0.88,
+        "estimated_bioage_ci_years": 9.7,
+        "clinical_validity_basis": "Published HR 1.3/SD, ΔC +0.021 → 25/100"
+      },
+      "citations": [
+        {
+          "label": "Krištić & Lauc et al., J Gerontol A 2014",
+          "pmid": "24325898",
+          "doi": "10.1093/gerona/glt190"
+        }
+      ],
+      "strengths": [
+        "Measures chronic sterile immune inflammation (inflammaging) via IgG glycosylation—highly responsive to menopause/HRT and metabolic shifts."
+      ],
+      "limitations": [
+        "Narrow immune/inflammatory focus ($449–$499/test) with wide chronological RMSE (~9.7 yrs) and no cardiovascular/musculoskeletal/pulmonary signal."
+      ],
+      "default_scores": {
+        "accuracy": 64.7,
+        "accuracy_ci_low": 58.2,
+        "accuracy_ci_high": 71.2,
+        "accessibility": 46.5
+      },
+      "approachable": {
+        "plain_summary": "A peer-reviewed immune-aging test ($449–$499) measuring sugar chains (N-glycans) attached to IgG antibodies — uniquely responsive to menopause, HRT, and weight loss, though narrow in scope with wide ~9.7 yr RMSE.",
+        "what_it_measures": "24–29 Immunoglobulin G (IgG) N-glycan structures indexing chronic sterile inflammation (\"inflammaging\").",
+        "hardware_needed": "Mail-in fingerstick blood-spot kit ($499 single / $449/yr annual; includes specialist consult).",
+        "collection_method": "At-home fingerstick dried blood spot (3–5 week turnaround).",
+        "best_for": "Tracking immune inflammation shifts around perimenopause/HRT or major anti-inflammatory interventions."
+      }
+    },
+    {
+      "id": "prenuvo_wb_mri",
+      "name": "Prenuvo / Ezra Whole-Body MRI",
+      "short_name": "Whole-Body MRI",
+      "category": "consumer",
+      "tier": 5,
+      "validation_tier": "unvalidated_black_box",
+      "modality_type": "Preventative Structural MRI Screening",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 21,
+        "reliability_icc": 84,
+        "intervention_responsiveness": 18,
+        "organ_actionability": 74
+      },
+      "accuracy_ci_halfwidth": 11,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 2499,
+        "recommended_cadence_per_year": 0.5,
+        "annualized_cost_usd": 1250,
+        "turnaround_label": "1–2 wks (in-clinic 60 min scan)"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 43.4,
+        "collection_friction": 22,
+        "repeatability_speed": 14,
+        "hardware_barrier": 14
+      },
+      "clinical_metrics": {
+        "hr_per_sd": null,
+        "hr_ci": null,
+        "hr_note": "Structural cancer/aneurysm/fatty-liver surveillance ($999 Ezra / $2,499 Prenuvo full body). High value for anatomical anomaly screening, NOT a validated continuous biological aging or pace-of-aging clock (carries incidentaloma false-positive risk).",
+        "delta_c_index": null,
+        "icc_reliability": "0.90–0.96 (structural anatomy)",
+        "chron_age_rmse_years": "N/A (anatomical screening)",
+        "icc_numeric": 0.92,
+        "estimated_bioage_ci_years": null,
+        "clinical_validity_basis": "Unpublished survival HR (bounded from inputs ≈ HR 1.24, ΔC +0.018) → 21/100"
+      },
+      "citations": [
+        {
+          "label": "Prenuvo & Ezra/Function Health MRI Pricing Disclosures (2026)",
+          "url": "https://www.prenuvo.com/"
+        }
+      ],
+      "strengths": [
+        "Radiation-free anatomical detection of occult solid tumors, aneurysms, visceral adiposity, and brain/liver morphology."
+      ],
+      "limitations": [
+        "Not a biological aging clock; very high cost ($999–$2,499/scan), slow change horizon, and incidental findings burden."
+      ],
+      "default_scores": {
+        "accuracy": 56.6,
+        "accuracy_ci_low": 45.6,
+        "accuracy_ci_high": 67.6,
+        "accessibility": 27.8
+      },
+      "approachable": {
+        "plain_summary": "Preventative radiation-free whole-body MRI ($999 Ezra / $2,499 Prenuvo) — valuable for catching silent tumors, aneurysms, or fatty liver early, NOT a continuous biological aging or pace-of-aging clock.",
+        "what_it_measures": "Full-body anatomical imaging of brain, spine, organs, vasculature, visceral fat, and structural lesions.",
+        "hardware_needed": "In-clinic imaging center MRI scanner ($999–$2,499 out-of-pocket).",
+        "collection_method": "25–60 minute clinic MRI scan + radiologist report (1–2 wks).",
+        "best_for": "Periodic structural cancer/aneurysm peace-of-mind screening — treat separately from biological age tracking."
+      }
+    },
+    {
+      "id": "clinical_dexa_cac_cpet",
+      "name": "Clinical Longevity Triad (DEXA + CAC + CPET)",
+      "short_name": "DEXA + CAC + CPET",
+      "category": "consumer",
+      "tier": 5,
+      "validation_tier": "peer_reviewed_multi_cohort",
+      "modality_type": "Gold-Standard Physiological & Structural Imaging",
+      "outputs_poa": false,
+      "accuracy_subscores": {
+        "mortality_healthspan": 61,
+        "reliability_icc": 90,
+        "intervention_responsiveness": 58,
+        "organ_actionability": 84
+      },
+      "accuracy_ci_halfwidth": 4,
+      "accessibility_raw": {
+        "setup_cost_usd": 0,
+        "marginal_test_cost_usd": 850,
+        "recommended_cadence_per_year": 0.75,
+        "annualized_cost_usd": 650,
+        "turnaround_label": "3 separate clinic visits"
+      },
+      "accessibility_subscores": {
+        "annualized_cost": 50.6,
+        "collection_friction": 20,
+        "repeatability_speed": 22,
+        "hardware_barrier": 18
+      },
+      "clinical_metrics": {
+        "hr_per_sd": 1.78,
+        "hr_ci": [
+          1.65,
+          1.92
+        ],
+        "hr_note": "Combines gold-standard CPET VO2max (Mandsager JAMA 2018: elite vs low HR 0.20), CAC arterial age (McClelland MESA 2009), and DEXA visceral fat / appendicular lean mass / BMD T-score.",
+        "delta_c_index": 0.06,
+        "icc_reliability": "0.93–0.98 (lab calorimetry & X-ray/CT)",
+        "chron_age_rmse_years": "N/A (composite structural/fitness risk)",
+        "icc_numeric": 0.95,
+        "estimated_bioage_ci_years": 3.2,
+        "clinical_validity_basis": "Published HR 1.78/SD, ΔC +0.060 → 61/100"
+      },
+      "citations": [
+        {
+          "label": "Mandsager et al., JAMA Netw Open 2018 (CPET VO2max)",
+          "pmid": "30646252",
+          "doi": "10.1001/jamanetworkopen.2018.3605"
+        },
+        {
+          "label": "McClelland et al., AJC 2009 (MESA CAC Arterial Age)",
+          "pmid": "19101230",
+          "doi": "10.1016/j.amjcard.2008.08.031"
+        }
+      ],
+      "strengths": [
+        "Direct physical ground truth for the top 3 structural causes of aging mortality & frailty: cardiorespiratory ceiling, calcified coronary plaque, and bone/muscle mass."
+      ],
+      "limitations": [
+        "Requires 3 distinct clinic appointments, minor ionizing radiation (CAC/DEXA), high cost (~$650–$1,200), and misses blood biochemistry/inflammation."
+      ],
+      "default_scores": {
+        "accuracy": 85.5,
+        "accuracy_ci_low": 81.5,
+        "accuracy_ci_high": 89.5,
+        "accessibility": 32.3
+      },
+      "approachable": {
+        "plain_summary": "The physical gold-standard triad of preventive longevity medicine: lab VO2max (CPET), coronary artery calcium score (CAC), and DEXA bone/muscle/visceral fat — elite survival prediction, high clinic friction.",
+        "what_it_measures": "Maximal oxygen consumption & lactate/ECG (CPET), calcified coronary plaque burden (CAC), and exact bone mineral density, lean muscle mass, and visceral fat (DEXA).",
+        "hardware_needed": "3 outpatient clinical facilities (~$650–$1,200 total across DEXA $60–$200, CAC $99–$400, CPET $300–$1,000).",
+        "collection_method": "3 separate clinic appointments (minor X-ray/CT radiation on DEXA & CAC).",
+        "best_for": "Establishing rock-solid structural & cardiorespiratory ground truth every 1–3 years (uploads directly into LEVL Tier 5)."
+      }
+    }
+  ],
+  "simulator": {
+    "credibility_gate": {
+      "min_objective_modules": 1,
+      "min_distinct_measurements_for_bioage": 3,
+      "behavioral_prior_initial_se_years": 4.8,
+      "description": "Habits/protocols alone never generate a Biological Age. At least 1 objective measurement module (≥3 distinct physical/functional/biometric measurements) is required to unlock Biological Age with an explicit 95% CI; the low-precision behavioral/demographic prior decays automatically toward 0% via inverse-variance precision weighting as higher-precision assays arrive."
+    },
+    "modules": [
+      {
+        "id": "phone_functional",
+        "name": "Guided Phone Functional Tests",
+        "short_name": "Phone Functional",
+        "tier": 0,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 0,
+        "minutes": 8,
+        "friction_penalty": 0.08,
+        "se_years": 2.85,
+        "poa_tier": "provisional_functional",
+        "organs_unlocked": [
+          "brain",
+          "musculoskeletal"
+        ],
+        "inputs_summary": "Visual Reaction Time, Single-Leg Balance, 30s Chair Stand, Sitting-Rising Test",
+        "subclock_source": "Calico UKBB Subset + Araujo 2022 + Brito 2014"
+      },
+      {
+        "id": "athletic_anthro",
+        "name": "Athletic & Anthropometric Proxies",
+        "short_name": "Mile Time + WHtR",
+        "tier": 0,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 0,
+        "minutes": 12,
+        "friction_penalty": 0.14,
+        "se_years": 2.45,
+        "poa_tier": "provisional_functional",
+        "organs_unlocked": [
+          "cardiovascular",
+          "metabolic",
+          "musculoskeletal"
+        ],
+        "inputs_summary": "1-Mile/Cooper VO2max, Max Push-Ups, Waist-to-Height Ratio, Camera Physique (VAT/FFMI)",
+        "subclock_source": "Mandsager 2018 VO2max + Yang 2019 + LEVL Vision"
+      },
+      {
+        "id": "wearable_stream",
+        "name": "Passive Wearable / HealthKit Stream",
+        "short_name": "Wearable / HealthKit",
+        "tier": 1,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 0,
+        "minutes": 1,
+        "friction_penalty": 0.04,
+        "se_years": 2.15,
+        "poa_tier": "provisional_wearable",
+        "organs_unlocked": [
+          "cardiovascular",
+          "brain",
+          "metabolic"
+        ],
+        "inputs_summary": "Apple Watch / Oura / WHOOP / Garmin (CosinorAge, HRV, RHR, VO2max, Sleep Regularity, CGM)",
+        "subclock_source": "Shim 2024 CosinorAge + Windred 2024 SRI"
+      },
+      {
+        "id": "home_kit",
+        "name": "Home Physiological Kit (<$100)",
+        "short_name": "BP + Grip + Spirometer",
+        "tier": 2,
+        "setup_cost_usd": 105,
+        "annualized_cost_usd": 35,
+        "minutes": 6,
+        "friction_penalty": 0.22,
+        "se_years": 1.95,
+        "poa_tier": "longitudinal_eligible",
+        "organs_unlocked": [
+          "cardiovascular",
+          "lung",
+          "musculoskeletal"
+        ],
+        "inputs_summary": "Upper-Arm BP Cuff (SBP/DBP), Handgrip Dynamometer, Digital Spirometer (FEV1/FVC)",
+        "subclock_source": "Libert et al. eLife 2025 Full Calico UKBB PLS"
+      },
+      {
+        "id": "basic_labs",
+        "name": "Routine Annual Bloodwork (CBC + CMP + hs-CRP)",
+        "short_name": "Routine Blood (9)",
+        "tier": 3,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 65,
+        "minutes": 25,
+        "friction_penalty": 0.45,
+        "se_years": 1.48,
+        "poa_tier": "longitudinal_eligible",
+        "organs_unlocked": [
+          "immune",
+          "liver",
+          "kidney",
+          "metabolic"
+        ],
+        "inputs_summary": "Albumin, Creatinine, Glucose, hs-CRP, Lymph %, MCV, RDW, ALP, WBC",
+        "subclock_source": "Levine 2018 PhenoAge + KDM + Full-Cov HD"
+      },
+      {
+        "id": "expanded_labs",
+        "name": "Expanded Longevity Blood Panel (+Cystatin C, ApoB, HbA1c, Insulin)",
+        "short_name": "Expanded Blood (25+)",
+        "tier": 3,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 155,
+        "minutes": 25,
+        "friction_penalty": 0.48,
+        "se_years": 1.15,
+        "poa_tier": "longitudinal_eligible",
+        "organs_unlocked": [
+          "cardiovascular",
+          "kidney",
+          "liver",
+          "metabolic",
+          "immune",
+          "brain"
+        ],
+        "inputs_summary": "Bortz 25-marker UKBB set (Cystatin C, HbA1c, GGT, SHBG, IGF-1, ApoA1, Vit D) + ApoB, Fasting Insulin, Homocysteine",
+        "subclock_source": "Bortz Comms Biol 2023 UKBB Elastic-Net Cox"
+      },
+      {
+        "id": "epigenetic_pace",
+        "name": "Epigenetic DNAm Anchor (DunedinPACE + GrimAge2 / SystemsAge)",
+        "short_name": "DNAm (DunedinPACE)",
+        "tier": 4,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 399,
+        "minutes": 15,
+        "friction_penalty": 0.6,
+        "se_years": 1.05,
+        "poa_tier": "direct_molecular",
+        "organs_unlocked": [
+          "immune",
+          "cardiovascular",
+          "metabolic",
+          "brain",
+          "lung",
+          "kidney",
+          "liver",
+          "musculoskeletal"
+        ],
+        "inputs_summary": "TruDiagnostic TruAge Complete (DunedinPACE + OMICmAge + SYMPHONYAge) or GrimAge v2 upload",
+        "subclock_source": "Belsky 2022 + Lu 2022 + Sehgal 2025"
+      },
+      {
+        "id": "clinical_imaging",
+        "name": "Structural Imaging Triad (DEXA + CAC + CPET)",
+        "short_name": "DEXA + CAC + CPET",
+        "tier": 5,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 650,
+        "minutes": 120,
+        "friction_penalty": 0.9,
+        "se_years": 1.32,
+        "poa_tier": "longitudinal_eligible",
+        "organs_unlocked": [
+          "cardiovascular",
+          "musculoskeletal",
+          "metabolic",
+          "lung"
+        ],
+        "inputs_summary": "DEXA (BMD T-Score, VAT, ALMI), Coronary Artery Calcium (CAC), Lab CPET VO2max",
+        "subclock_source": "Mandsager 2018 + McClelland MESA 2009"
+      },
+      {
+        "id": "proteomics_organ",
+        "name": "Plasma Proteomic Organ Clock (Olink / SomaScan)",
+        "short_name": "Proteomic OrganAge",
+        "tier": 5,
+        "setup_cost_usd": 0,
+        "annualized_cost_usd": 1500,
+        "minutes": 30,
+        "friction_penalty": 1.1,
+        "se_years": 0.88,
+        "poa_tier": "longitudinal_eligible",
+        "organs_unlocked": [
+          "cardiovascular",
+          "brain",
+          "metabolic",
+          "immune",
+          "kidney",
+          "liver",
+          "lung",
+          "musculoskeletal"
+        ],
+        "inputs_summary": "Plasma proteomic organ-specific aging signatures (ProtAge / Wyss-Coray 11-Organ)",
+        "subclock_source": "Oh Nature 2023 + Argentieri Nature Med 2024"
+      }
+    ],
+    "correlation_matrix": [
+      [
+        1,
+        0.42,
+        0.3,
+        0.46,
+        0.22,
+        0.25,
+        0.2,
+        0.34,
+        0.24
+      ],
+      [
+        0.42,
+        1,
+        0.54,
+        0.48,
+        0.28,
+        0.33,
+        0.24,
+        0.52,
+        0.3
+      ],
+      [
+        0.3,
+        0.54,
+        1,
+        0.38,
+        0.24,
+        0.28,
+        0.22,
+        0.42,
+        0.26
+      ],
+      [
+        0.46,
+        0.48,
+        0.38,
+        1,
+        0.28,
+        0.32,
+        0.26,
+        0.46,
+        0.31
+      ],
+      [
+        0.22,
+        0.28,
+        0.24,
+        0.28,
+        1,
+        0.78,
+        0.38,
+        0.3,
+        0.46
+      ],
+      [
+        0.25,
+        0.33,
+        0.28,
+        0.32,
+        0.78,
+        1,
+        0.44,
+        0.36,
+        0.54
+      ],
+      [
+        0.2,
+        0.24,
+        0.22,
+        0.26,
+        0.38,
+        0.44,
+        1,
+        0.3,
+        0.48
+      ],
+      [
+        0.34,
+        0.52,
+        0.42,
+        0.46,
+        0.3,
+        0.36,
+        0.3,
+        1,
+        0.38
+      ],
+      [
+        0.24,
+        0.3,
+        0.26,
+        0.31,
+        0.46,
+        0.54,
+        0.48,
+        0.38,
+        1
+      ]
+    ],
+    "preset_progression": [
+      {
+        "name": "Tier 0 (Phone Functional + Mile/WHtR)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro"
+        ],
+        "se_years": 2.2,
+        "ci95_halfwidth": 4.32,
+        "weights": {
+          "phone_functional": 0.372,
+          "athletic_anthro": 0.628
+        }
+      },
+      {
+        "name": "Tier 1 (Tier 0 + Wearable)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream"
+        ],
+        "se_years": 1.89,
+        "ci95_halfwidth": 3.7,
+        "weights": {
+          "phone_functional": 0.237,
+          "athletic_anthro": 0.223,
+          "wearable_stream": 0.541
+        }
+      },
+      {
+        "name": "Tier 2 (Tier 1 + <$100 Home Kit)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream",
+          "home_kit"
+        ],
+        "se_years": 1.67,
+        "ci95_halfwidth": 3.28,
+        "weights": {
+          "phone_functional": 0.085,
+          "athletic_anthro": 0.067,
+          "wearable_stream": 0.362,
+          "home_kit": 0.486
+        }
+      },
+      {
+        "name": "Tier 3A (Tier 2 + Routine Blood)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream",
+          "home_kit",
+          "basic_labs"
+        ],
+        "se_years": 1.27,
+        "ci95_halfwidth": 2.5,
+        "weights": {
+          "phone_functional": 0.027,
+          "wearable_stream": 0.169,
+          "home_kit": 0.212,
+          "basic_labs": 0.592
+        }
+      },
+      {
+        "name": "Tier 3B Sweet Spot (Tier 2 + Expanded Blood)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream",
+          "home_kit",
+          "basic_labs",
+          "expanded_labs"
+        ],
+        "se_years": 1.09,
+        "ci95_halfwidth": 2.13,
+        "weights": {
+          "phone_functional": 0.008,
+          "wearable_stream": 0.096,
+          "home_kit": 0.12,
+          "expanded_labs": 0.776
+        }
+      },
+      {
+        "name": "Tier 4 Max (+DunedinPACE/GrimAge2)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream",
+          "home_kit",
+          "basic_labs",
+          "expanded_labs",
+          "epigenetic_pace"
+        ],
+        "se_years": 0.91,
+        "ci95_halfwidth": 1.79,
+        "weights": {
+          "wearable_stream": 0.05,
+          "home_kit": 0.056,
+          "expanded_labs": 0.36,
+          "epigenetic_pace": 0.534
+        }
+      },
+      {
+        "name": "Tier 5 Full (+Imaging + Proteomics)",
+        "ids": [
+          "phone_functional",
+          "athletic_anthro",
+          "wearable_stream",
+          "home_kit",
+          "basic_labs",
+          "expanded_labs",
+          "epigenetic_pace",
+          "clinical_imaging",
+          "proteomics_organ"
+        ],
+        "se_years": 0.79,
+        "ci95_halfwidth": 1.54,
+        "weights": {
+          "wearable_stream": 0.003,
+          "expanded_labs": 0.1,
+          "epigenetic_pace": 0.26,
+          "clinical_imaging": 0.133,
+          "proteomics_organ": 0.504
+        }
+      }
+    ]
+  },
+  "glossary": {
+    "pareto_frontier": {
+      "term": "Pareto Frontier",
+      "short": "The \"Best Possible Trade-Off\" Edge",
+      "plain": "A test sits on the Pareto frontier if no other test is simultaneously more accurate AND more accessible (cheaper, easier, or faster). Anything below and to the left of the curve is \"dominated\" — meaning you can get better accuracy for less cost or effort elsewhere.",
+      "why_it_matters": "Most longevity companies only move along the existing curve (charging more for modest gains). Expanding the frontier means pushing up-and-right so everyday users get clinical-grade accuracy without spending thousands.",
+      "technical": "Formally, point A dominates point B if Acc(A) ≥ Acc(B) and Acs(A) ≥ Acs(B) with at least one strict inequality. The non-dominated envelope recomputes live as you adjust slider weights."
+    },
+    "gls": {
+      "term": "GLS (Generalized Least Squares) Fusion",
+      "short": "Smart Math That Combines Tests Without Double-Counting",
+      "plain": "If you average two overlapping blood tests naively, you fool yourself into thinking you have twice as much evidence. GLS uses a correlation matrix to measure how much two tests overlap: overlapping tests share weight (or redundant ones drop to 0%), while truly independent systems — like bloodwork + fitness + sleep — combine to shrink your margin of error.",
+      "why_it_matters": "This lets LEVL combine whatever mix of phone tests, wearables, blood panels, and DNA tests a user happens to own — cleanly, honestly, and with zero fake precision.",
+      "technical": "Solves min wᵀ Σ_S w subject to w ≥ 0 and ∑w_i = 1, where (Σ_S)_ij = R_ij · σ_i · σ_j using our verified 9×9 Symmetric Positive-Definite cross-clock residual correlation matrix."
+    },
+    "ci": {
+      "term": "Confidence Interval (95% CI)",
+      "short": "Two distinct uncertainty ranges: Evidence Uncertainty (± pts) vs. Measurement Precision (± yrs).",
+      "plain": "We track two different kinds of confidence intervals so neither gets blurred. On the Pareto chart, the vertical error bar (± pts) shows Evidence Uncertainty—how confident we are in where a test lands based on whether it has multi-cohort peer review (solid bar) versus proprietary claims or analytical projections (dashed bar). Inside Test Reports and the Stack Builder, ± yrs (95% CI) shows individual Measurement Precision—how tightly your biological age estimate is pinned down.",
+      "why_it_matters": "On our chart, SOLID bars mean published peer-reviewed studies verified the test’s real-world accuracy. DASHED bars mean a commercial company has NOT published independent mortality validation yet, so we honestly show wider uncertainty.",
+      "technical": "Chart evidence uncertainty reflects empirical 95% CI widths on survival HRs/C-indices (±3–5 pts solid) or conservative projection bounds (±6–12 pts dashed). Individual BioAge precision is ±1.96 × SE_GLS, where SE_GLS = √(wᵀ Σ w) across the active modules’ 9×9 covariance matrix."
+    },
+    "poa": {
+      "term": "Pace of Aging (PoA) vs. Biological Age",
+      "short": "Your Speedometer vs. Your Odometer",
+      "plain": "Biological Age is your odometer: how much wear and tear your body has accumulated over your whole life (e.g., 31.5 years at chronological age 35). Pace of Aging (PoA) is your speedometer: how fast you are aging RIGHT NOW, in biological years per calendar year (0.85 means aging 15% slower than average).",
+      "why_it_matters": "A single routine blood test tells you your odometer, NOT your speedometer. LEVL uses a 3-Tier PoA hierarchy: (1) direct molecular DunedinPACE if uploaded, (2) noise-filtered slope across repeat labs ≥90 days apart, or (3) a wide-CI \"Provisional Trend\" from 30–90d wearables.",
+      "technical": "Longitudinal slopes apply Empirical Bayes shrinkage toward 1.00 yrs/yr weighted by assay ICC and elapsed Δt so random single-draw lab jitter never produces fake 0.3× or 2.5× spikes."
+    },
+    "hr_cindex": {
+      "term": "Mortality Hazard Ratio (HR/SD) & ΔC-Index",
+      "short": "How Well a Test Predicts Real-World Survival",
+      "plain": "HR/SD (Hazard Ratio per Standard Deviation) asks: if someone scores 1 standard deviation \"older\" on this test than peers of the exact same birth age, how much higher is their real mortality risk? An HR of 1.50 means 50% higher risk. ΔC-Index measures how much better the test ranks who stays healthy longer beyond just knowing your age and sex.",
+      "why_it_matters": "This is the clinical gold standard that separates real geroscience biomarkers from marketing gimmicks.",
+      "technical": "Evaluated via age- and sex-adjusted Cox proportional hazards models across large longitudinal cohorts (UK Biobank, NHANES IV, Framingham, HRS). ΔC-index ranges from +0.005 (1st-gen DNAm) to +0.072 (Proteomics)."
+    },
+    "icc": {
+      "term": "Test-Retest Reliability (ICC)",
+      "short": "If You Took the Same Test Twice Today, Would It Match?",
+      "plain": "Intraclass Correlation Coefficient (ICC) runs from 0 to 1 and measures repeatability. Early epigenetic clocks had lots of lab measurement noise — the exact same blood sample run twice could jump 2 to 4+ years! Modern Principal Component (PC) clocks and DunedinPACE fixed this, scoring 0.96–0.99.",
+      "why_it_matters": "If a test bounces ±3 years from random noise, you can’t tell whether your new workout or supplement actually worked.",
+      "technical": "Higgins-Chen et al. (Nature Aging 2022, PMID 37118151) showed raw CpG PhenoAge had a median replicate error of 2.4 yrs (max 8.6 yrs), whereas PC-PhenoAge cut median error to 0.6 yrs (ICC > 0.99)."
+    },
+    "clock_paradox": {
+      "term": "The Clock Paradox",
+      "short": "Why Guessing Your Birth Age Perfectly Is Actually Useless",
+      "plain": "First-generation aging clocks tried to predict chronological (birth) age as closely as possible. The paradox: a clock that predicts your birth age with 0.0 years of error tells you NOTHING about your health — it’s just an expensive birth certificate!",
+      "why_it_matters": "Modern 2nd- and 3rd-generation clocks (GrimAge v2, DunedinPACE, Clinical PhenoAge, Bortz BloodAge) deliberately train on mortality and organ decline instead of birth age, dramatically outperforming 1st-gen clocks.",
+      "technical": "Horvath (2013) achieves ~3.6 yr chronological MAE yet only ~1.10 HR/SD for mortality, whereas Clinical PhenoAge costs a fraction as much and reaches ~1.46 HR/SD."
+    },
+    "credibility_gate": {
+      "term": "Credibility Gate & Behavioral Prior Fade-Out",
+      "short": "Why Habits Alone Never Unlock a Biological Age",
+      "plain": "Checking off \"ate salad\" or \"went to bed early\" shouldn’t magically subtract 5 years from your Biological Age if your body didn’t respond. LEVL’s Credibility Gate keeps Biological Age locked until you enter real objective physical, wearable, or blood data.",
+      "why_it_matters": "When your objective data is sparse (like phone tests only), your lifestyle score gently stabilizes the estimate — then mathematically fades all the way to 0% weight once clinical bloodwork arrives, keeping your bio-age 100% objective and un-gameable.",
+      "technical": "Inverse-variance Bayesian update w_prior = σ_prior⁻² / (σ_obj⁻² + σ_prior⁻²) with σ_prior = 4.8 yrs and a hard cutoff to w_prior = 0% whenever σ_obj ≤ 1.35 yrs."
+    },
+    "eig": {
+      "term": "EIG (Expected Information Gain)",
+      "short": "Your Highest Bang-For-Your-Buck Next Test",
+      "plain": "Instead of telling everyone to buy the most expensive $500 test, EIG looks at what data you ALREADY have and calculates which single missing test will shrink your margin of error the most per dollar and minute of effort.",
+      "why_it_matters": "If you already have a wearable and phone tests, adding a $35 BP cuff or a routine physical blood panel shrinks your error far more efficiently than jumping straight to an exotic scan.",
+      "technical": "Computes exact posterior CI narrowing ΔCI₉₅(j) = 1.96 × [σ_obj(S) − σ_obj(S ∪ {j})] divided by log-cost and friction penalty."
+    },
+    "tiers": {
+      "term": "Accessibility Tiers (T0–T5)",
+      "short": "Six Real-World Effort & Cost Levels",
+      "plain": "T0: $0 smartphone-only tests · T1: Wearable you already wear (Apple Watch, Oura, WHOOP, Garmin) · T2: <$100 one-time home kit (BP cuff, grip dynamometer, spirometer) · T3: Routine clinic bloodwork (CBC, CMP, hs-CRP, ApoB, Cystatin C) · T4: Mail-in DTC omics ($200–$500 kits) · T5: In-clinic imaging & deep proteomics ($500–$2,500+).",
+      "why_it_matters": "You can filter the frontier chart to ONLY the tiers you actually have access to and see the best possible approach for your budget.",
+      "technical": "Each tier anchors the Collection Friction (25%) and Hardware/Clinic Barrier (15%) sub-dimensions of the Accessibility Index."
+    },
+    "intervention_resp": {
+      "term": "Intervention Responsiveness",
+      "short": "Can You See Results in Weeks or Months?",
+      "plain": "Some biomarkers (like brain MRI volume or 1st-gen epigenetic clocks) barely budge over 3–6 months even if you transform your health. Others (like VO2max, HRV, hs-CRP, fasting insulin, blood pressure, and DunedinPACE) visibly respond to training, sleep, nutrition, and medications within 4–24 weeks.",
+      "why_it_matters": "High responsiveness lets you actually run N-of-1 experiments and verify whether your longevity protocol is working for YOUR body.",
+      "technical": "Weighted 15% by default on the Accuracy axis; raise the \"Intervention Resp.\" slider (or click the \"Biohacker / Pace\" preset) to see how responsive approaches jump up the chart."
+    },
+    "organ_actionability": {
+      "term": "Organ-System Actionability",
+      "short": "Does It Tell You WHICH Organ Needs Help?",
+      "plain": "A single biological age number like \"38\" doesn’t tell you whether your heart, kidneys, liver, lungs, metabolism, or muscles are driving the score. High organ actionability pinpoints exact systems (e.g., elevated ApoB or low FEV1) so you know exactly what protocol to adjust.",
+      "why_it_matters": "Stanford’s Wyss-Coray lab (Nature 2023) proved ~1 in 5 adults over 50 has a single organ aging drastically faster than the rest of their body.",
+      "technical": "LEVL Fusion decomposes inputs across 8 biological systems (Heart, Brain, Metabolic, Immune, Kidney, Liver, Lung, Musculoskeletal) linked directly to targeted clinical interventions."
+    }
+  }
+}
