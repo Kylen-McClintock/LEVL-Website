@@ -32,6 +32,8 @@ export interface NewsletterStudySection {
   journal: string
   publishDate: string
   headline: string
+  socialHeadline?: string
+  socialSummary?: string
   keyStatBadge: string
   themeTag: string
   accentColor: 'emerald' | 'cyan' | 'purple' | 'amber' | 'rose'
@@ -137,6 +139,10 @@ export interface OutpaceAgingIssue {
   levStateOfPlayParagraph: string
   levStateOfPlayExpandedNote?: string
   introSummaryParagraph: string
+  socialLeadHook?: {
+    headline: string
+    subheadline: string
+  }
   themes: { id: string; title: string; summary: string }[]
   studies: NewsletterStudySection[]
   protocolOfTheWeek: NewsletterActionableItem
@@ -4164,6 +4170,11 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
     'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (152 forecasters) held steady near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036, 47.8 percent odds that at least one person alive today crosses it, and 10.6 percent odds before 2030. Combined with five peer-reviewed studies spanning exercise acidification thresholds, TALhesin egg cohesion rescue, and 1.48M-patient proteomic AI inference, our conservative Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept moved 22 days closer to March 2036 (and 14 days closer to November 2041 for Active Health 80th-percentile adopters), improving the Optimal Pace of Aging benchmark by 0.0026 to 0.648 biological years per calendar year (and 0.830 for Active Health adopters).',
   introSummaryParagraph:
     'This week, we examine why moderate exercise decelerates aging whereas excessive muscle acidification sends a secreted protein signal that stresses distant skin, lung, and heart cells, how an engineered molecular glue called TALhesin restored chromosome accuracy in aged mouse eggs from 46.7 percent back to 74.1 percent, and how Stanford researchers inferred plasma proteomes from routine electronic health records across more than 1.48 million patients to capture organ-specific aging. We also compare stem cells, NMN, and rapamycin head to head in 18 aged retired police dogs and uncover how mechanical bone loading protects osteocyte telomeres. At the end of this issue, we translate those mechanisms into our Protocol of the Week (LIFTMOR Osteogenic Loading) and Modality of the Week (Zone 2 Steady-State Cardio) so you can capture mitochondrial and skeletal longevity without overtraining.',
+  socialLeadHook: {
+    headline: 'Can Working Out Too Hard Actually Speed Up Aging?',
+    subheadline:
+      'In ~456,000 adults, moderate exercise consistently slowed biological aging, while extreme, unbuffered endurance stress acidified muscles and sent an aging protein signal (EPDR1) to skin, lungs, and heart.'
+  },
   themes: [
     {
       id: 'theme-dose-calibrated-stress',
@@ -4195,6 +4206,10 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
       publishDate: 'December 2, 2026',
       headline:
         'Population data in ~456,000 adults reveals how excessive muscle acidification triggers EPDR1-driven multi-organ senescence',
+      socialHeadline:
+        'Moderate exercise slows aging, while muscle-acidifying overtraining can speed it up',
+      socialSummary:
+        'Tracking ~456,000 UK Biobank adults and marathon runners revealed a J-shaped aging curve. Extreme muscle acid buildup releases a blood protein (EPDR1) that stresses skin, lung, and heart cells, and buffering that acid with sodium bicarbonate blocked the effect in mice.',
       keyStatBadge: '~456k Cohort • J-Shaped Curve',
       themeTag: 'Exercise Threshold Biology',
       accentColor: 'emerald',
@@ -4366,6 +4381,10 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
       publishDate: 'November 26, 2026',
       headline:
         'Engineered TALhesin molecular glue restores aged mouse egg chromosome cohesion from 46.7 percent back to 74.1 percent',
+      socialHeadline:
+        'Synthetic "molecular glue" lifts chromosome accuracy in older eggs from 46.7% back to 74.1%',
+      socialSummary:
+        'As eggs age, the protein rings holding chromosomes together wear down, driving fertility decline after 35. Researchers engineered a cleavable replacement tether (TALhesin) that restored older mouse egg accuracy to young-egg levels (74.1% vs. 74.7%) and bound donated human eggs.',
       keyStatBadge: '46.7% → 74.1% Cohesion',
       themeTag: 'Reproductive Rejuvenation',
       accentColor: 'cyan',
@@ -4537,6 +4556,10 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
       publishDate: 'November 25, 2026',
       headline:
         'RABIT AI infers blood proteomes from routine health records across 1.48M+ patients, boosting 5-year disease prediction up to 70.3%',
+      socialHeadline:
+        'Stanford AI reads hidden organ aging from routine doctor records across 1.48M+ patients',
+      socialSummary:
+        'Measuring thousands of blood proteins is expensive, yet standard medical records already exist for millions. Stanford’s RABIT model maps routine records into blood-protein aging space, boosting 5-year disease prediction across 14 conditions by up to 70.3%.',
       keyStatBadge: '1.48M+ Patients • +70.3% AUPRC',
       themeTag: 'AI Proteomic Aging Clocks',
       accentColor: 'purple',
@@ -4708,6 +4731,10 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
       publishDate: 'December 1, 2026',
       headline:
         'Head-to-head trial in 18 aged dogs shows stem cells, NMN, and rapamycin lower IL-6 and TNF-alpha while converging on immune youthfulness',
+      socialHeadline:
+        'Stem cells, NMN, and rapamycin all lowered aging inflammation in 18 older police dogs',
+      socialSummary:
+        'In a head-to-head trial in retired working dogs (~65 in human years), all three longevity therapies improved heart resilience and reduced inflammatory markers IL-6 and TNF-alpha, converging on younger immune-cell gene patterns through different pathways.',
       keyStatBadge: '18 Aged Dogs • 3 Geroprotectors',
       themeTag: 'Translational Dog Trial',
       accentColor: 'amber',
@@ -4879,6 +4906,10 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
       publishDate: 'November 26, 2026',
       headline:
         'Mechanical unloading erodes osteocyte telomeres via MACF1 loss, while bone-targeted AAV gene therapy restores TERT and stops bone loss',
+      socialHeadline:
+        'Why heavy weight bearing protects the protective DNA caps inside your bone cells',
+      socialSummary:
+        'When bones stop experiencing physical load, embedded bone cells lose a key structural protein (MACF1), causing their protective telomere DNA caps to shrink faster. Bone-targeted gene therapy restored the pathway and halted disuse bone loss in mice.',
       keyStatBadge: 'MACF1 → TCF7 → TERT Axis',
       themeTag: 'Skeletal Telomere Defense',
       accentColor: 'rose',
