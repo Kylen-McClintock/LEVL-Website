@@ -102,6 +102,17 @@ function stripLeadingEmoji(label: string): string {
   return label.replace(/^[^\w\d~+-]+\s*/u, '').trim()
 }
 
+function stripParensForLabel(label: string): string {
+  return label.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim()
+}
+
+function formatCitationVenue(studyStr: string): string {
+  const afterEtAl = studyStr.split(/et al\.,?\s*/i)[1]
+  if (afterEtAl) return trimCopy(afterEtAl.trim(), 30)
+  const parts = studyStr.split(',')
+  return trimCopy(parts[parts.length - 1].trim(), 30)
+}
+
 function SlideTopBar({
   leftText,
   slideNum,
@@ -308,7 +319,7 @@ function EditorialLightCurveBlock({
             }}
           />
           <span style={{ fontFamily: 'Inter', fontSize: '11px', fontWeight: 600, color: EMERALD_DARK }}>
-            {trimCopy(curveSpec.solidCurve.label, 44)}
+            {trimCopy(stripParensForLabel(curveSpec.solidCurve.label), 48)}
           </span>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -328,7 +339,7 @@ function EditorialLightCurveBlock({
               color: isWarningSecondary ? CRIMSON_DARK : MUTED
             }}
           >
-            {trimCopy(curveSpec.secondaryCurve.label, 42)}
+            {trimCopy(stripParensForLabel(curveSpec.secondaryCurve.label), 46)}
           </span>
         </div>
       </div>
@@ -528,8 +539,8 @@ function EditorialLightCurveBlock({
             justifyContent: 'space-between',
             width: '100%',
             paddingLeft: '96px',
-            paddingRight: '6px',
-            paddingTop: '4px'
+            paddingRight: '4px',
+            paddingTop: '5px'
           }}
         >
           {curveSpec.xAxisLabels.map((lbl, idx) => (
@@ -537,12 +548,12 @@ function EditorialLightCurveBlock({
               key={idx}
               style={{
                 fontFamily: 'Inter',
-                fontSize: '9.5px',
+                fontSize: '9px',
                 fontWeight: 600,
                 color: MUTED
               }}
             >
-              {trimCopy(lbl, 13)}
+              {trimCopy(lbl, 19)}
             </span>
           ))}
         </div>
@@ -557,18 +568,18 @@ function EditorialLightCurveBlock({
           gap: '10px',
           paddingTop: '6px',
           borderTop: `1px solid ${HAIRLINE_SOFT}`,
-          fontSize: '12px',
+          fontSize: '11.5px',
           fontFamily: 'Inter'
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
           <span style={{ fontWeight: 700, color: INK }}>Key finding:</span>
           <span style={{ fontWeight: 400, color: SUBBODY }}>
-            {trimCopy(curveSpec.citation.keyMetric, 72)}
+            {trimCopy(curveSpec.citation.keyMetric, 78)}
           </span>
         </div>
         <span style={{ fontWeight: 600, color: EMERALD_DARK, fontSize: '11px' }}>
-          {trimCopy(curveSpec.citation.study.split(',')[0], 24)}
+          {formatCitationVenue(curveSpec.citation.study)}
         </span>
       </div>
     </div>
@@ -741,7 +752,7 @@ function buildEditionSlides(
                 </span>
               </div>
               <span style={{ fontSize: '12.5px', fontWeight: 700, color: EMERALD_DARK }}>
-                {trimCopy(s.keyStatBadge, 30)}
+                {trimCopy(s.keyStatBadge, 38)}
               </span>
             </div>
           ))}
@@ -773,7 +784,8 @@ function buildEditionSlides(
   // SLIDES 2..6: ONE EDITORIAL LIGHT-MODE SLIDE PER STUDY (GRAPH OR BARS)
   // =========================================================================
   issue.studies.forEach((study, idx) => {
-    const useCurve = study.visualSpec.defaultChartType === 'telemetry_curve'
+    // Slide 1 Cover already showcases Study #1's SVG curve, so Slide 2 displays Study #1's cohort breakdown for visual variety
+    const useCurve = idx > 0 && study.visualSpec.defaultChartType === 'telemetry_curve'
     const displayHeadline = study.socialHeadline || study.headline
     const displaySummary = study.socialSummary || trimCopy(study.paragraphs[2], 270)
 
@@ -889,12 +901,12 @@ function buildEditionSlides(
                 <span
                   style={{
                     fontFamily: 'Newsreader',
-                    fontSize: '19px',
+                    fontSize: '18.5px',
                     fontWeight: 500,
                     color: INK
                   }}
                 >
-                  {trimCopy(study.visualSpec.chartTitle, 68)}
+                  {trimCopy(study.visualSpec.chartTitle, 84)}
                 </span>
               </div>
 
@@ -916,17 +928,19 @@ function buildEditionSlides(
                         justifyContent: 'space-between',
                         alignItems: 'center',
                         width: '100%',
-                        fontSize: '14px'
+                        fontSize: '13.5px'
                       }}
                     >
-                      <span style={{ fontWeight: 600, color: INK }}>{trimCopy(bar.label, 44)}</span>
+                      <span style={{ fontWeight: 600, color: INK }}>
+                        {trimCopy(stripParensForLabel(bar.label), 54)}
+                      </span>
                       <span
                         style={{
                           color: bIdx === 0 ? EMERALD_DARK : BODY,
                           fontWeight: 700
                         }}
                       >
-                        {trimCopy(bar.deltaText, 28)}
+                        {trimCopy(bar.deltaText, 30)}
                       </span>
                     </div>
                     <div
@@ -1128,8 +1142,8 @@ function buildEditionSlides(
                   >
                     {item.name}
                   </div>
-                  <span style={{ fontSize: '13px', lineHeight: 1.4, color: SUBBODY }}>
-                    {trimCopy(item.oneLinePromise, 118)}
+                  <span style={{ fontSize: '13px', lineHeight: 1.42, color: SUBBODY }}>
+                    {trimCopy(item.oneLinePromise, 190)}
                   </span>
                 </div>
 
