@@ -2,7 +2,7 @@
 // Generated verbatim from pareto_frontier_explorer.html (v4.2)
 // Reads pareto_frontier_dataset.json passed in as DATA and mounts natively onto #app-root.
 
-export function mountParetoExplorer(DATA) {
+export function mountParetoExplorer(DATA, options = {}) {
   const ac = new AbortController();
   const { signal } = ac;
 
@@ -41,46 +41,40 @@ const state = {
   rankIncludeCurrentLevl: true,
   rankSearch: '',
   rankPersona: 'balanced_value',
-  themePref: 'auto' // 'auto' | 'light' | 'dark'
+  themePref: options.initialTheme === 'dark' ? 'dark' : 'light' // Direction A Light default; synced with full article page
 };
 
 // ---------------- THEME ENGINE (DIRECTION A LIGHT / DIRECTION B DARK) ----------------
 function detectDarkMode() {
-  if (state.themePref === 'dark') return true;
-  if (state.themePref === 'light') return false;
-  if (IS_ARTIFACT) {
-    if (document.documentElement.classList.contains('light')) return false;
-    if (document.documentElement.classList.contains('dark')) return true;
-  }
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  return state.themePref === 'dark';
 }
 
-function applyTheme() {
+function applyTheme(notify = false) {
   const root = document.getElementById('app-root');
   if (!root) return;
   const dark = detectDarkMode();
-  if (IS_ARTIFACT) {
-    root.dataset.mode = state.themePref === 'auto' ? (dark ? 'auto-dark' : 'auto-light') : state.themePref;
-    root.dataset.effective = dark ? 'dark' : 'light';
-  } else {
-    // Theme tokens are scoped directly on #app-root[data-effective]
-    root.dataset.effective = dark ? 'dark' : 'light';
-  }
+  const effective = dark ? 'dark' : 'light';
+  root.dataset.effective = effective;
   const btn = document.getElementById('btn-theme-toggle');
   if (btn) {
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.setAttribute('aria-label', dark ? 'Switch to Light Mode' : 'Switch to Dark Mode');
     btn.innerHTML = dark
       ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span class="btn-lbl-sm">Light</span>'
       : '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span class="btn-lbl-sm">Dark</span>';
     btn.title = dark ? 'Switch to Editorial Daylight (Direction A)' : 'Switch to Precision Obsidian (Direction B)';
   }
   renderChart();
+  if (notify && typeof options.onThemeChange === 'function') {
+    options.onThemeChange(effective);
+  }
 }
 
 function toggleTheme() {
   const currentlyDark = detectDarkMode();
   state.themePref = currentlyDark ? 'light' : 'dark';
   try { localStorage.setItem('levl_frontier_theme_v4', state.themePref); } catch (_) {}
-  applyTheme();
+  applyTheme(true);
 }
 
 // ---------------- HELPERS ----------------
@@ -1869,10 +1863,14 @@ function renderAll() {
 }
 
 function initControls() {
-  try {
-    const saved = localStorage.getItem('levl_frontier_theme_v4');
-    if (saved === 'light' || saved === 'dark') state.themePref = saved;
-  } catch (_) {}
+  if (options.initialTheme === 'light' || options.initialTheme === 'dark') {
+    state.themePref = options.initialTheme;
+  } else {
+    try {
+      const saved = localStorage.getItem('levl_frontier_theme_v4');
+      if (saved === 'light' || saved === 'dark') state.themePref = saved;
+    } catch (_) {}
+  }
 
   document.querySelectorAll('[data-tab-btn]').forEach(btn => {
     btn.addEventListener('click', () => { state.activeTab = btn.dataset.tabBtn; syncTabs(); }, { signal });
@@ -2011,34 +2009,32 @@ function initControls() {
     if (e.key === 'Escape') { closeGlossary(); closeMethodology(); closeChecklistModal(); closeAllDrawers(); }
   }, { signal });
 
-  if (IS_ARTIFACT) {
-    window.addEventListener('themechange', applyTheme, { signal });
-  }
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
-      if (state.themePref === 'auto') applyTheme();
-    }, { signal });
-  }
-
   applyUrlParams();
   bindTermLinks(document);
   syncTabs();
-  applyTheme();
+  applyTheme(false);
   renderAll();
   if (state.detailOpen) renderDetailSheet();
 }
 
-
-
-  
-
   initControls();
 
-  return () => {
-    ac.abort();
-    closeGlossary();
-    closeMethodology();
-    closeChecklistModal();
-    closeAllDrawers();
+  return {
+    setTheme(nextTheme) {
+      const normalized = nextTheme === 'dark' ? 'dark' : 'light';
+      const root = document.getElementById('app-root');
+      if (state.themePref === normalized && root && root.dataset.effective === normalized) {
+        return;
+      }
+      state.themePref = normalized;
+      applyTheme(false);
+    },
+    cleanup() {
+      ac.abort();
+      closeGlossary();
+      closeMethodology();
+      closeChecklistModal();
+      closeAllDrawers();
+    }
   };
 }

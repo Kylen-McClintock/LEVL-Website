@@ -21,10 +21,12 @@ const navLinks = [
 export function Navbar({
     showCart = true,
     forceSolidDark = false,
+    editorialTheme,
     subBar,
 }: {
     showCart?: boolean;
     forceSolidDark?: boolean;
+    editorialTheme?: "light" | "dark";
     subBar?: React.ReactNode;
 } = {}) {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -37,6 +39,10 @@ export function Navbar({
     useMotionValueEvent(scrollY, "change", (latest) => {
         setIsScrolled(latest > 15);
     });
+
+    const isEditorialLight = editorialTheme === "light";
+    const isEditorialDark = editorialTheme === "dark";
+    const isEditorial = Boolean(editorialTheme);
 
     const totalQuantity = cart?.totalQuantity || 0;
     const isActivatePage = pathname?.startsWith("/activate");
@@ -53,16 +59,40 @@ export function Navbar({
         }
     };
 
+    const navSurfaceClass = isEditorialLight
+        ? "bg-[#F8F9F7]/92 backdrop-blur-xl border-b border-[#E2E6E2] py-1"
+        : isEditorialDark
+        ? "bg-[#070A0F]/92 backdrop-blur-xl border-b border-white/[0.08] py-1"
+        : forceSolidDark
+        ? "bg-[#07090E]/95 backdrop-blur-xl border-b border-white/10 pt-1.5 shadow-lg shadow-black/25"
+        : isScrolled
+        ? "bg-[#07090E]/60 backdrop-blur-xl border-b border-white/10 py-1 shadow-lg shadow-black/20"
+        : "bg-transparent py-2 md:py-3";
+
+    const desktopLinkClass = isEditorialLight
+        ? "text-xs md:text-sm font-medium text-[#64706B] hover:text-[#141918] transition-colors"
+        : isEditorialDark
+        ? "text-xs md:text-sm font-medium text-[#7D8A9C] hover:text-[#F3F5F7] transition-colors"
+        : "text-xs md:text-sm font-medium text-white/70 hover:text-white transition-colors";
+
+    const ctaLinkClass = isActivatePage
+        ? "flex items-center gap-1.5 px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-[linear-gradient(to_right,rgba(221,77,14,1)_0%,rgba(246,149,32,1)_32%,rgba(99,149,208,1)_68%,rgba(51,130,199,1)_100%)] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] font-bold text-xs md:text-sm hover:brightness-110 transition-all shadow-[0_0_18px_rgba(246,149,32,0.4)] cursor-pointer tracking-tight whitespace-nowrap"
+        : isEditorialLight
+        ? "flex items-center gap-1.5 px-3.5 py-1.5 md:px-4 md:py-1.5 rounded-full bg-[#141918] text-[#F8F9F7] font-semibold text-xs md:text-sm hover:bg-[#232C2A] transition-colors cursor-pointer tracking-tight whitespace-nowrap"
+        : isEditorialDark
+        ? "flex items-center gap-1.5 px-3.5 py-1.5 md:px-4 md:py-1.5 rounded-full bg-[#10B981] text-[#070A0F] font-semibold text-xs md:text-sm hover:bg-[#34D399] transition-colors cursor-pointer tracking-tight whitespace-nowrap"
+        : "flex items-center gap-1.5 px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-[var(--color-levl-cyan)] text-black font-bold text-xs md:text-sm hover:bg-[var(--color-levl-cyan)]/90 transition-all shadow-[0_0_15px_rgba(14,165,233,0.3)] cursor-pointer tracking-tight whitespace-nowrap";
+
+    const cartBtnClass = isEditorialLight
+        ? "flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-1.5 rounded-full bg-[#FFFFFF] border border-[#CBD3CD] hover:border-[#059669] text-[#141918] transition-all cursor-pointer"
+        : isEditorialDark
+        ? "flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-1.5 rounded-full bg-[#0E131B] border border-white/[0.16] hover:border-[#10B981] text-[#F3F5F7] transition-all cursor-pointer"
+        : "flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-1.5 rounded-full bg-white/10 border border-white/20 hover:border-[var(--color-levl-cyan)] text-white hover:text-[var(--color-levl-cyan)] transition-all cursor-pointer shadow-lg";
+
     return (
         <>
             <nav
-                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-                    forceSolidDark
-                        ? "bg-[#07090E]/95 backdrop-blur-xl border-b border-white/10 pt-1.5 shadow-lg shadow-black/25"
-                        : isScrolled
-                        ? "bg-[#07090E]/60 backdrop-blur-xl border-b border-white/10 py-1 shadow-lg shadow-black/20"
-                        : "bg-transparent py-2 md:py-3"
-                }`}
+                className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${navSurfaceClass}`}
             >
                 {/* Top Founder Announcement Strip (Shown ONLY when founder access is active) */}
                 {isFounder && (
@@ -102,7 +132,7 @@ export function Navbar({
                         <Link
                             key={link.name}
                             href={link.href}
-                            className="text-xs md:text-sm font-medium text-white/70 hover:text-white transition-colors"
+                            className={desktopLinkClass}
                         >
                             {link.name}
                         </Link>
@@ -122,12 +152,12 @@ export function Navbar({
                                 transition={{ duration: 0.2 }}
                                 id="cart-trigger"
                                 onClick={openCart}
-                                className="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-1.5 rounded-full bg-white/10 border border-white/20 hover:border-[var(--color-levl-cyan)] text-white hover:text-[var(--color-levl-cyan)] transition-all cursor-pointer shadow-lg"
+                                className={cartBtnClass}
                                 aria-label="Open Cart"
                             >
-                                <ShoppingBag className="w-4 h-4 text-[var(--color-levl-cyan)]" />
-                                <span className="text-xs font-bold text-white">Cart</span>
-                                <span className="bg-[var(--color-levl-cyan)] text-black font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center shadow-[0_0_8px_var(--color-levl-cyan)] ml-0.5">
+                                <ShoppingBag className={`w-4 h-4 ${isEditorialLight ? "text-[#059669]" : isEditorialDark ? "text-[#10B981]" : "text-[var(--color-levl-cyan)]"}`} />
+                                <span className={`text-xs font-bold ${isEditorialLight ? "text-[#141918]" : isEditorialDark ? "text-[#F3F5F7]" : "text-white"}`}>Cart</span>
+                                <span className={`${isEditorialLight ? "bg-[#059669] text-white" : isEditorialDark ? "bg-[#10B981] text-[#070A0F]" : "bg-[var(--color-levl-cyan)] text-black shadow-[0_0_8px_var(--color-levl-cyan)]"} font-extrabold text-[10px] w-4 h-4 rounded-full flex items-center justify-center ml-0.5`}>
                                     {totalQuantity}
                                 </span>
                             </motion.button>
@@ -143,11 +173,7 @@ export function Navbar({
                                 <Link
                                     href={isProductPage ? "#purchase-section" : "/products/longevity/#purchase-section"}
                                     onClick={handleActionClick}
-                                    className={
-                                        isActivatePage
-                                            ? "flex items-center gap-1.5 px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-[linear-gradient(to_right,rgba(221,77,14,1)_0%,rgba(246,149,32,1)_32%,rgba(99,149,208,1)_68%,rgba(51,130,199,1)_100%)] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] font-bold text-xs md:text-sm hover:brightness-110 transition-all shadow-[0_0_18px_rgba(246,149,32,0.4)] cursor-pointer tracking-tight whitespace-nowrap"
-                                            : "flex items-center gap-1.5 px-3.5 py-1.5 md:px-5 md:py-2 rounded-full bg-[var(--color-levl-cyan)] text-black font-bold text-xs md:text-sm hover:bg-[var(--color-levl-cyan)]/90 transition-all shadow-[0_0_15px_rgba(14,165,233,0.3)] cursor-pointer tracking-tight whitespace-nowrap"
-                                    }
+                                    className={ctaLinkClass}
                                 >
                                     <span>{isActivatePage ? "Join Waitlist" : "Get DeepCell"}</span>
                                     <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4" />
@@ -158,7 +184,13 @@ export function Navbar({
 
                     {/* Mobile Hamburger Menu Toggle */}
                     <button
-                        className="md:hidden text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+                        className={`md:hidden p-1 rounded-lg transition-colors cursor-pointer ${
+                            isEditorialLight
+                                ? "text-[#141918] hover:bg-[#F0F2EE]"
+                                : isEditorialDark
+                                ? "text-[#F3F5F7] hover:bg-[#141B26]"
+                                : "text-white hover:bg-white/10"
+                        }`}
                         onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                         aria-label="Toggle menu"
                     >
@@ -176,7 +208,13 @@ export function Navbar({
                     initial={{ opacity: 0, y: -10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -10 }}
-                    className="absolute top-full left-0 right-0 bg-[#07090E]/95 backdrop-blur-xl border-b border-white/10 p-5 md:hidden flex flex-col gap-3 shadow-2xl"
+                    className={`absolute top-full left-0 right-0 backdrop-blur-xl border-b p-5 md:hidden flex flex-col gap-3 ${
+                        isEditorialLight
+                            ? "bg-[#FFFFFF]/98 border-[#E2E6E2] shadow-lg"
+                            : isEditorialDark
+                            ? "bg-[#0E131B]/98 border-white/[0.08] shadow-2xl"
+                            : "bg-[#07090E]/95 border-white/10 shadow-2xl"
+                    }`}
                 >
                     {navLinks.map((link) => {
                         if (link.hiddenOnMobile) return null;
@@ -184,7 +222,13 @@ export function Navbar({
                             <Link
                                 key={link.name}
                                 href={link.href}
-                                className="text-base font-medium text-white/90 py-2 border-b border-white/5 hover:text-[var(--color-levl-cyan)] transition-colors"
+                                className={`text-base font-medium py-2 border-b transition-colors ${
+                                    isEditorialLight
+                                        ? "text-[#141918] border-[#E2E6E2] hover:text-[#047857]"
+                                        : isEditorialDark
+                                        ? "text-[#F3F5F7] border-white/[0.08] hover:text-[#10B981]"
+                                        : "text-white/90 border-white/5 hover:text-[var(--color-levl-cyan)]"
+                                }`}
                                 onClick={() => setIsMobileMenuOpen(false)}
                             >
                                 {link.name}
@@ -197,6 +241,12 @@ export function Navbar({
                         className={
                             isActivatePage
                                 ? "w-full mt-2 py-3 rounded-full bg-[linear-gradient(to_right,rgba(221,77,14,1)_0%,rgba(246,149,32,1)_32%,rgba(99,149,208,1)_68%,rgba(51,130,199,1)_100%)] text-white [text-shadow:0_1px_2px_rgba(0,0,0,0.35)] font-bold text-sm text-center shadow-lg block"
+                                : isEditorialLight
+                                ? "w-full mt-2 py-3 rounded-full bg-[#141918] text-[#F8F9F7] font-semibold text-sm text-center block"
+                                : isEditorialDark
+                                ? "w-full mt-2 py-3 rounded-full bg-[#10B981] text-[#070A0F] font-semibold text-sm text-center block"
+                                : isEditorial
+                                ? "w-full mt-2 py-3 rounded-full bg-[#141918] text-white font-semibold text-sm text-center block"
                                 : "w-full mt-2 py-3 rounded-full bg-[var(--color-levl-cyan)] text-black font-bold text-sm text-center shadow-lg block"
                         }
                     >

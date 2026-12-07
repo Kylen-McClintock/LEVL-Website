@@ -1055,11 +1055,14 @@
 
   
 
-/* Frame integration inside article flow while preserving Light/Dark surface fidelity */
+/* Seamless full-page canvas integration: crisp hairline top/bottom dividers, zero nested card box */
 #app-root {
-  border-radius: 18px;
-  border: 1px solid var(--v-border);
-  box-shadow: var(--v-shadow);
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-top: 1px solid var(--v-border);
+  border-bottom: 1px solid var(--v-border);
+  box-shadow: none;
   text-align: left;
 }
 
