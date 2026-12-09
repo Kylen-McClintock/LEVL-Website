@@ -32,10 +32,52 @@ import NewsletterSignupBanner, {
 
 type CatalogTab = 'editions' | 'studies' | 'protocols'
 
+type FrontierDomainId =
+  | 'all'
+  | 'brain_sleep'
+  | 'senolytics_immune'
+  | 'reprogramming_cellular'
+  | 'organ_metabolic'
+  | 'clocks_trials'
+
+const FRONTIER_DOMAINS: { id: FrontierDomainId; label: string }[] = [
+  { id: 'all', label: 'All' },
+  { id: 'brain_sleep', label: 'Brain & Sleep' },
+  { id: 'senolytics_immune', label: 'Senolytics & Immune' },
+  { id: 'reprogramming_cellular', label: 'Reprogramming & Cellular' },
+  { id: 'organ_metabolic', label: 'Organ & Metabolic' },
+  { id: 'clocks_trials', label: 'Clocks & Clinical Trials' }
+]
+
+function matchDomain(text: string): Exclude<FrontierDomainId, 'all'> | null {
+  const s = text.toLowerCase()
+  if (/clock|endpoint|trial|biomarker/.test(s)) return 'clocks_trials'
+  if (/senolyt|senolysis|immune|immunotherap|cancer|chromatin|macrophage|nanovaccine/.test(s)) {
+    return 'senolytics_immune'
+  }
+  if (/brain|sleep|glial|cognit|circadian|neuro|dementia|hypothalam|csf/.test(s)) {
+    return 'brain_sleep'
+  }
+  if (/reprogramm|epigenetic|nad\+|proteostasis|telomere|cellular|stem cell/.test(s)) {
+    return 'reprogramming_cellular'
+  }
+  if (/cardiac|heart|microbiome|exercise|metabolic|reproduct|muscle|organ|liver|kidney|gut/.test(s)) {
+    return 'organ_metabolic'
+  }
+  return null
+}
+
+function classifyStudyDomain(study: {
+  themeTag: string
+  headline: string
+}): Exclude<FrontierDomainId, 'all'> {
+  return matchDomain(study.themeTag) || matchDomain(study.headline) || 'organ_metabolic'
+}
+
 export default function OutpaceAgingCatalogPage() {
   const [activeTab, setActiveTab] = useState<CatalogTab>('editions')
   const [searchQuery, setSearchQuery] = useState('')
-  const [selectedTheme, setSelectedTheme] = useState<string>('all')
+  const [selectedTheme, setSelectedTheme] = useState<FrontierDomainId>('all')
   const [copiedSlug, setCopiedSlug] = useState<string | null>(null)
   const [isLightMode, setIsLightMode] = useState<boolean>(false)
   const [expandedEditions, setExpandedEditions] = useState<Record<string, boolean>>(() => {
@@ -73,12 +115,27 @@ export default function OutpaceAgingCatalogPage() {
     })
   }, [])
 
-  const allThemes = useMemo(() => {
-    const tags = new Set<string>()
+  const totalStudiesCount = useMemo(
+    () => OUTPACE_AGING_ISSUES.reduce((acc, issue) => acc + issue.studies.length, 0),
+    []
+  )
+
+  const domainCounts = useMemo(() => {
+    const counts: Record<FrontierDomainId, number> = {
+      all: 0,
+      brain_sleep: 0,
+      senolytics_immune: 0,
+      reprogramming_cellular: 0,
+      organ_metabolic: 0,
+      clocks_trials: 0
+    }
     OUTPACE_AGING_ISSUES.forEach(issue => {
-      issue.studies.forEach(s => tags.add(s.themeTag))
+      issue.studies.forEach(s => {
+        counts.all += 1
+        counts[classifyStudyDomain(s)] += 1
+      })
     })
-    return ['all', ...Array.from(tags)]
+    return counts
   }, [])
 
   const filteredIssues = useMemo(() => {
@@ -86,7 +143,7 @@ export default function OutpaceAgingCatalogPage() {
     return OUTPACE_AGING_ISSUES.filter(issue => {
       const matchesTheme =
         selectedTheme === 'all' ||
-        issue.studies.some(s => s.themeTag === selectedTheme)
+        issue.studies.some(s => classifyStudyDomain(s) === selectedTheme)
       if (!matchesTheme) return false
       if (!q) return true
       const hay = [
@@ -114,7 +171,8 @@ export default function OutpaceAgingCatalogPage() {
     }[] = []
     OUTPACE_AGING_ISSUES.forEach(issue => {
       issue.studies.forEach(study => {
-        const matchesTheme = selectedTheme === 'all' || study.themeTag === selectedTheme
+        const matchesTheme =
+          selectedTheme === 'all' || classifyStudyDomain(study) === selectedTheme
         const q = searchQuery.trim().toLowerCase()
         const matchesQuery =
           !q ||
@@ -412,7 +470,7 @@ export default function OutpaceAgingCatalogPage() {
           }`}
         >
           <div
-            className={`flex flex-col md:flex-row md:items-end justify-between gap-3 ${
+            className={`flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
               isLightMode ? 'border-b border-[#E5E7E3] pb-0' : ''
             }`}
           >
@@ -422,8 +480,8 @@ export default function OutpaceAgingCatalogPage() {
               aria-label="Catalog views"
               className={
                 isLightMode
-                  ? 'flex flex-wrap items-center gap-6'
-                  : 'inline-flex rounded-xl p-1 border self-start bg-slate-950 border-white/10'
+                  ? 'flex flex-wrap items-center gap-6 shrink-0'
+                  : 'inline-flex flex-wrap rounded-xl p-1 border self-start shrink-0 bg-slate-950 border-white/10'
               }
             >
               <button
@@ -433,12 +491,12 @@ export default function OutpaceAgingCatalogPage() {
                 onClick={() => setActiveTab('editions')}
                 className={
                   isLightMode
-                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                         activeTab === 'editions'
                           ? 'border-[#111827] text-[#111827] font-semibold'
                           : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
                       }`
-                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         activeTab === 'editions'
                           ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
                           : 'text-slate-300 hover:text-white'
@@ -446,7 +504,7 @@ export default function OutpaceAgingCatalogPage() {
                 }
               >
                 <BookOpen className="w-3.5 h-3.5" />
-                Weekly Editions ({OUTPACE_AGING_ISSUES.length})
+                Editions ({OUTPACE_AGING_ISSUES.length})
               </button>
               <button
                 type="button"
@@ -455,12 +513,12 @@ export default function OutpaceAgingCatalogPage() {
                 onClick={() => setActiveTab('studies')}
                 className={
                   isLightMode
-                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                         activeTab === 'studies'
                           ? 'border-[#111827] text-[#111827] font-semibold'
                           : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
                       }`
-                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         activeTab === 'studies'
                           ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
                           : 'text-slate-300 hover:text-white'
@@ -468,7 +526,7 @@ export default function OutpaceAgingCatalogPage() {
                 }
               >
                 <Microscope className="w-3.5 h-3.5" />
-                Breakthrough Studies Vault ({allStudiesFlattened.length})
+                Studies Vault ({totalStudiesCount})
               </button>
               <button
                 type="button"
@@ -477,12 +535,12 @@ export default function OutpaceAgingCatalogPage() {
                 onClick={() => setActiveTab('protocols')}
                 className={
                   isLightMode
-                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 transition-colors cursor-pointer ${
+                    ? `inline-flex items-center gap-1.5 pb-3 -mb-px text-xs sm:text-sm border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
                         activeTab === 'protocols'
                           ? 'border-[#111827] text-[#111827] font-semibold'
                           : 'border-transparent text-[#6B7280] hover:text-[#111827] font-medium'
                       }`
-                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                    : `inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                         activeTab === 'protocols'
                           ? 'bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow'
                           : 'text-slate-300 hover:text-white'
@@ -490,12 +548,12 @@ export default function OutpaceAgingCatalogPage() {
                 }
               >
                 <Zap className="w-3.5 h-3.5" />
-                Featured Protocols &amp; Modalities ({OUTPACE_AGING_ISSUES.length * 2})
+                Protocols &amp; Modalities ({OUTPACE_AGING_ISSUES.length * 2})
               </button>
             </div>
 
             {/* Search Input */}
-            <div className={`relative flex-1 max-w-md ${isLightMode ? 'pb-2.5' : ''}`}>
+            <div className={`relative w-full lg:w-80 xl:w-96 ${isLightMode ? 'pb-2.5' : ''}`}>
               <Search
                 className={`w-4 h-4 absolute left-3.5 ${
                   isLightMode ? 'text-[#9CA3AF] top-[calc(50%-5px)]' : 'text-slate-400 top-1/2'
@@ -505,7 +563,7 @@ export default function OutpaceAgingCatalogPage() {
                 type="text"
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Search studies, molecules (SRSF1, NAD+, vanadyl, CSF), journals, or protocols..."
+                placeholder="Search studies, molecules, or protocols..."
                 className={`w-full pl-9 pr-4 py-2 rounded-xl border text-xs sm:text-sm focus:outline-none transition-colors ${
                   isLightMode
                     ? 'bg-[#F8F9F7] border-[#D8DCD6] text-[#111827] placeholder:text-[#9CA3AF] focus:bg-white focus:border-[#059669]'
@@ -515,33 +573,50 @@ export default function OutpaceAgingCatalogPage() {
             </div>
           </div>
 
-          {/* Theme Filter Pills */}
+          {/* Canonical 5-Pillar Topic Filter (Always Stays 1 Clean Row) */}
           <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
             <span
               className={`text-[11px] font-semibold uppercase tracking-[0.08em] mr-1 ${
                 isLightMode ? 'text-[#6B7280]' : 'text-slate-400 tracking-wider'
               }`}
             >
-              Filter by Frontier Theme:
+              Topic:
             </span>
-            {allThemes.map(theme => (
-              <button
-                key={theme}
-                type="button"
-                onClick={() => setSelectedTheme(theme)}
-                className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer ${
-                  selectedTheme === theme
-                    ? isLightMode
-                      ? 'bg-[#059669] text-white border border-[#059669] font-semibold'
-                      : 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 font-semibold'
-                    : isLightMode
-                      ? 'bg-[#F8F9F7] text-[#4B5563] hover:text-[#111827] hover:bg-[#ECEEE9] border border-[#E5E7E3] font-medium'
-                      : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-white/5 font-semibold'
-                }`}
-              >
-                {theme === 'all' ? 'All Themes' : theme}
-              </button>
-            ))}
+            {FRONTIER_DOMAINS.map(domain => {
+              const count = domainCounts[domain.id]
+              const isSelected = selectedTheme === domain.id
+              return (
+                <button
+                  key={domain.id}
+                  type="button"
+                  onClick={() => setSelectedTheme(domain.id)}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer ${
+                    isSelected
+                      ? isLightMode
+                        ? 'bg-[#059669] text-white border border-[#059669] font-semibold'
+                        : 'bg-cyan-500/25 text-cyan-200 border border-cyan-400/50 font-semibold'
+                      : isLightMode
+                        ? 'bg-[#F8F9F7] text-[#4B5563] hover:text-[#111827] hover:bg-[#ECEEE9] border border-[#E5E7E3] font-medium'
+                        : 'bg-slate-950/70 text-slate-400 hover:text-slate-200 border border-white/10 font-semibold'
+                  }`}
+                >
+                  <span>{domain.label}</span>
+                  <span
+                    className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                      isSelected
+                        ? isLightMode
+                          ? 'bg-white/20 text-white'
+                          : 'bg-cyan-400/20 text-cyan-100'
+                        : isLightMode
+                          ? 'bg-slate-200/70 text-slate-600'
+                          : 'bg-white/5 text-slate-500'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </section>
 
