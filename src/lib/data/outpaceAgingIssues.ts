@@ -5485,7 +5485,1350 @@ export const OUTPACE_AGING_ISSUE_04: OutpaceAgingIssue = {
     'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
 }
 
+export const OUTPACE_AGING_ISSUE_05: OutpaceAgingIssue = {
+  issueNumber: 5,
+  shortSlug: 'edition-5',
+  slug: 'issue-05-cgas-sting-hfpef-dectin1-calerie-ligstroside',
+  title: 'Outpace Aging: LEVL Weekly Longevity Roundup',
+  catalogHeadline:
+    'Brain Plaque Cleanup Restored via STING Blockade, Cardiac Epigenetics Reverses Stiff Heart Failure, Blood-Pressure Immune Memory, 177-Adult CALERIE Trial & Olive Polyphenol Healthspan',
+  subtitle:
+    'Microglial Brain Cleanup, Heart Muscle Epigenetic Reset, Vascular Immune Memory, 24-Month Human Calorie Restriction & Daily Vascular Protocols for Longevity Escape Velocity',
+  dateLabel: 'December 10, 2026',
+  isoDate: '2026-12-10',
+  readTimeLabel: '8 min read',
+  levSnapshot: {
+    optimalDate: 'March 2036',
+    optimalShiftText: '20 days closer this week',
+    activeDate: 'October 2041',
+    activeShiftText: '13 days closer this week',
+    poaOptimal: '0.645',
+    poaActive: '0.828',
+    poaShiftText: '-0.0026 yr/yr this week'
+  },
+  levStateOfPlayParagraph:
+    'Aging organs rarely fail because a single part wears out; more often, chronic alarm signals lock healthy cells into defensive, energy-wasting states. Over the past ten days, five peer-reviewed studies in Nature, Cell, Nature Cardiovascular Research, and Aging Cell pinpointed exact molecular switches behind brain plaque buildup, stiff aging hearts, lingering blood-pressure risk, 24-month human calorie restriction, and olive-oil polyphenol protection. Together, they show that quieting misplaced immune alarms and resetting cellular metabolism can restore youthful organ repair.',
+  levStateOfPlayExpandedNote:
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (152 forecasters, 679 forecasts) held steady near mid-2053 while Manifold Markets priced a 33.9 percent chance of frontier escape velocity by 2036, 47.8 percent odds that at least one person alive today crosses it, 10.6 percent odds before 2030, and 30.0 percent odds for 12-month Robust Mouse Rejuvenation. Combined with five peer-reviewed breakthroughs spanning brain microglial plaque clearing, cardiac epigenome remodeling, vascular trained immunity, 24-month human CALERIE serum testing, and olive polyphenol PRDX1 activation, our conservative Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept moved 20 days closer to March 2036 (and 13 days closer into October 2041 for Active Health 80th-percentile adopters), lowering the Optimal Pace of Aging benchmark by 0.0026 to 0.645 biological years per calendar year (and 0.828 for Active Health adopters).',
+  introSummaryParagraph:
+    'This week, we explore how shutting down an overactive DNA-sensing alarm in the brain restores the cleanup cells that clear Alzheimer plaques, and how dialing back methionine recycling resets heart gene activity to reverse stiff, aging-related heart failure. We also examine why past high blood pressure leaves a 14-week inflammatory imprint inside bone marrow stem cells that accelerates artery plaque even after pressure drops, what blood serum from 177 adults in the landmark two-year CALERIE trial reveals about human mitochondrial energy conservation, and how the extra-virgin olive oil compound ligstroside boosts cellular antioxidant defenses by more than threefold to extend worm lifespan and sharpen aged mouse memory. At the end of this issue, we connect these discoveries to two daily vascular habits: our Protocol of the Week (ApoB & Endothelial Reversal) and our Modality of the Week (5-Minute Resistive Breath Training, IMST).',
+  socialLeadHook: {
+    headline: 'Recharging Brain Cleanup Cells & Reversing Stiff Aging Hearts',
+    subheadline:
+      'In Nature and Cell this week, blocking a misplaced brain immune alarm restored plaque clearing and memory, while tuning heart gene methylation reversed stiff heart failure (HFpEF).'
+  },
+  themes: [
+    {
+      id: 'theme-silencing-chronic-alarms',
+      title: '1. Silencing Misplaced Immune Alarms Restores Repair',
+      summary:
+        'Blocking brain cGAS-STING restores microglial plaque cleanup via MEF2C, while blocking Dectin-1 erases hypertension-trained artery inflammation.'
+    },
+    {
+      id: 'theme-metabolic-epigenome-reset',
+      title: '2. Metabolic Switches Reset Heart & Energy Programs',
+      summary:
+        'Slowing cardiac methionine salvage reverses stiff heart failure (HFpEF), while 24-month human calorie restriction lowers T3 by 22.7% to conserve cellular energy.'
+    },
+    {
+      id: 'theme-olive-polyphenol-vascular-defense',
+      title: '3. Polyphenol Antioxidants & Daily Vascular Hygiene',
+      summary:
+        'Olive-oil ligstroside boosts PRDX1 antioxidant defense to 327.9%, pairing naturally with ApoB clearance, EVOO, and 5-minute IMST blood-pressure training.'
+    }
+  ],
+  studies: [
+    // =========================================================================
+    // STUDY 1: Nature — cGAS-STING-MEF2C Microglial Amyloid Clearance
+    // =========================================================================
+    {
+      number: 1,
+      id: 'study-1-cgas-sting-microglia-clearance',
+      journal: 'Nature',
+      publishDate: 'December 9, 2026',
+      headline:
+        'Blocking an age-activated brain immune alarm (cGAS-STING) restores plaque-clearing microglia and improves spatial memory',
+      socialHeadline:
+        'Switching off an aging brain alarm lets cleanup cells clear plaques and sharpen memory',
+      socialSummary:
+        'In Nature, researchers showed that aging locks brain cleanup cells (microglia) into an inflammatory loop via the cGAS-STING alarm, shutting down the MEF2C cleanup switch. Blocking STING in aged mice shrank plaques and restored spatial memory.',
+      keyStatBadge: 'MEF2C Switch Restored • Nature',
+      themeTag: 'Brain Immune Clearance',
+      accentColor: 'purple',
+      paragraphs: [
+        'Advancing age is the single largest risk factor for Alzheimer\'s disease, yet scientists have struggled to explain why microglia (the brain\'s resident immune cleanup cells) stop clearing toxic amyloid-beta plaques as decades pass. Publishing in Nature, Seoyeon Lee, Nathan Zemke, Bing Ren, Xiangmin Xu, and colleagues profiled gene activity and chromatin accessibility (how tightly DNA is packed or open for reading) across aging and amyloid-prone mouse hippocampi, alongside postmortem human Alzheimer\'s brain tissue and stem-cell-derived human microglia.',
+        'They discovered that aging triggers progressive activation of cGAS-STING, a cellular DNA-sensing immune alarm normally built to fight viruses. When cGAS-STING stays switched on inside older microglia, it forces those cells into a chronic interferon-driven inflammatory state. Instead of patrolling and engulfing protein debris, alarmed microglia shut down MEF2 (myocyte enhancer factor 2) and its human counterpart MEF2C, master gene switches that keep DNA enhancers open for garbage-clearing phagocytosis.',
+        'When the team treated aged mice with a pharmacological STING inhibitor, microglia shifted cleanly out of their inflammatory stall and back into active plaque-clearing mode, shrinking brain amyloid-beta plaque load and improving spatial memory performance. Confirming human relevance, hippocampal microglia from people with Alzheimer\'s disease showed the exact same combination of elevated inflammatory IRF3 signaling and depleted nuclear MEF2C, and STING blockade failed to rescue amyloid clearance in human stem-cell microglia engineered without MEF2C.'
+      ],
+      limits:
+        'Spatial memory improvement and plaque clearance were demonstrated using a small-molecule STING inhibitor in mouse models of aging and amyloid pathology rather than in a human clinical trial. Because cGAS-STING also defends against viral infections and tumors, systemic dosing windows and brain-selective targeting require careful clinical safety testing.',
+      futureImplications:
+        'By linking age-related DNA leakage and cGAS-STING activation directly to MEF2C loss, this study shifts neurodegeneration therapy from passively absorbing plaques to recharging the brain\'s own cellular janitors. Brain-penetrant STING inhibitors and therapies that preserve nuclear MEF2C offer a concrete strategy to keep microglial clearance youthful.',
+      studyUrl: 'https://doi.org/10.1038/s41586-026-11362-1',
+      doiLabel: 'Nature • 10.1038/s41586-026-11362-1',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Microglial Reprogramming: Silencing cGAS-STING Restores MEF2C Plaque Cleanup',
+        chartSubtitle: 'Mouse Hippocampus, Human Alzheimer\'s Microglia & Human iPSC Microglia Validation',
+        sourceFigureBadge: 'SOURCE: Nature (Dec 9, 2026) • DOI: 10.1038/s41586-026-11362-1 • PMID: 43161474',
+        curveSpec: {
+          id: 'study1_cgas_sting_microglia_curve',
+          tabLabel: '🧠 Microglial Cleanup Reset',
+          title: 'Brain Aging & Amyloid Clearance: Untreated STING Alarm vs. STING Blockade',
+          subtitle: 'Restoring Nuclear MEF2C Enhancer Access Reverses Microglial Stalling',
+          yAxisLabel: 'Phagocytic Cleanup',
+          yAxisTicks: ['Youthful Cleanup', 'Declining', 'Inflammatory Stall'],
+          xAxisLabels: ['Young Brain', 'Early Aging', 'cGAS-STING Rise', 'MEF2C Loss', 'STING Blockade', 'Memory Rescue'],
+          colorScheme: 'purple_cyan',
+          phaseZones: [
+            { x: 52, width: 165, label: 'YOUTHFUL MEF2C ACCESS', tint: 'cyan' },
+            { x: 217, width: 145, label: 'cGAS-STING STALL', tint: 'amber' },
+            { x: 362, width: 163, label: 'STING INHIBITOR RESCUE', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'STING Inhibition Trajectory (Restores MEF2C, Clears Plaques, Improves Memory)',
+            path: 'M 52,42 C 135,54 205,94 275,126 C 345,112 425,64 525,44',
+            areaPath:
+              'M 52,42 C 135,54 205,94 275,126 C 345,112 425,64 525,44 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 275,126 C 345,112 425,64 525,44'
+          },
+          secondaryCurve: {
+            label: 'Untreated Aging Trajectory (Chronic Interferon State & Plaque Accumulation)',
+            path: 'M 205,94 C 285,128 385,148 525,158',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 245,
+              y: 114,
+              curve: 'solid',
+              badge: '🚨 cGAS-STING Activation',
+              valueTag: 'IRF3 ↑ / MEF2C ↓',
+              mechanismDetail:
+                'Age-driven cGAS-STING signaling pushes microglia into an interferon-responsive state and depletes MEF2C at phagocytosis enhancers.'
+            },
+            {
+              x: 375,
+              y: 96,
+              curve: 'solid',
+              badge: '💊 Pharmacological STING Blockade',
+              valueTag: 'MEF2C Restored',
+              mechanismDetail:
+                'Inhibiting STING in aged mice restores MEF2 enhancer occupancy and shifts microglia back into amyloid-clearing phagocytes.'
+            },
+            {
+              x: 525,
+              y: 44,
+              curve: 'solid',
+              badge: '🧠 Functional Rescue',
+              valueTag: 'Plaques ↓ / Memory ↑',
+              mechanismDetail:
+                'Aged mice show lower plaque burden and improved spatial memory; MEF2C-deficient human iPSC microglia confirm MEF2C dependency.'
+            }
+          ],
+          citation: {
+            study: 'Lee, Zemke, Ren, Xu et al., Nature (2026)',
+            pmid: '43161474',
+            url: 'https://doi.org/10.1038/s41586-026-11362-1',
+            keyMetric: 'STING Inhibition Restores MEF2C-Driven Microglial Plaque Clearance & Spatial Memory'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Hippocampal cGAS-STING & Interferon Surge With Aging',
+            deltaText: 'Accelerated Activation',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-rose-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Aged Mouse Plaque Reduction & Spatial Memory Rescue (STING Inhibitor)',
+            deltaText: 'Cleanup & Memory Restored',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          },
+          {
+            label: 'Human Alzheimer\'s & iPSC Microglia MEF2C Validation',
+            deltaText: 'MEF2C Essential',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Age-Linked DNA Alarm (cGAS-STING)',
+            detail:
+              'Aging and amyloid pathology chronically activate cGAS-STING DNA sensing inside hippocampal microglia.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'MEF2C Cleanup Switch Shut Off',
+            detail:
+              'Heightened interferon signaling reduces nuclear MEF2C availability and occupancy at phagocytosis enhancers.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 3,
+            title: 'STING Blockade Reopens Enhancers',
+            detail:
+              'Pharmacological STING inhibition suppresses interferon locking and restores MEF2C-regulated cleanup genes.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Plaque Clearance & Spatial Memory',
+            detail:
+              'Recharged microglia clear amyloid plaques and rescue spatial memory in aged mice.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #1 Cross-Species Brain Microglia Validation (Nature, Dec 9, 2026)',
+          headers: ['Experimental Layer', 'Primary Finding', 'Mechanistic Requirement'],
+          rows: [
+            {
+              col1: 'Aged & AD Mouse Hippocampus',
+              col2: 'Progressive cGAS-STING & IRF3 surge',
+              col3: 'Losses in phagocytosis enhancer access',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'STING Inhibitor Treatment',
+              col2: 'Lower plaques & better spatial memory',
+              col3: 'Restores MEF2 enhancer occupancy',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Human AD & iPSC Microglia',
+              col2: 'High IRF3 + low nuclear MEF2C',
+              col3: 'MEF2C required for STING-block rescue',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 2: Cell — Methionine Salvage Pathway & HFpEF Cardiac Epigenome
+    // =========================================================================
+    {
+      number: 2,
+      id: 'study-2-methionine-salvage-hfpef',
+      journal: 'Cell',
+      publishDate: 'December 7, 2026',
+      headline:
+        'Slowing methionine recycling resets heart cell gene controls and reverses stiff aging heart failure (HFpEF)',
+      socialHeadline:
+        'Tuning one amino-acid recycling loop reversed stiff aging heart failure in preclinical models',
+      socialSummary:
+        'Heart failure with preserved ejection fraction (HFpEF, where stiff heart muscle cannot relax) is the most common form of heart failure. Cell showed that inhibiting methionine salvage resets cardiac epigenetics and reverses HFpEF.',
+      keyStatBadge: 'HFpEF Reversed • Cell',
+      themeTag: 'Cardiac Epigenome Reset',
+      accentColor: 'emerald',
+      paragraphs: [
+        'Heart failure with preserved ejection fraction (HFpEF) is now the most prevalent form of heart failure in aging adults. Unlike classic heart failure where the heart pumps too weakly, an HFpEF heart squeezes normally but grows metabolically rigid and stiff, failing to relax and fill with blood. Because no single metabolic pathway had previously explained this stiffening, treatment options have remained limited.',
+        'In Cell, Qihao Sun, Lianjiu Su, Arjun Deb, and colleagues at UCLA uncovered an unexpected culprit: the methionine salvage pathway, a biochemical recycling loop that recovers the essential amino acid methionine and supplies methyl groups used to tag DNA and histone proteins across the epigenome (the chemical switches that control which heart genes stay active). Using isotope metabolic tracing and single-nucleus multi-omics, the team showed that excessive methionine salvage drives harmful chromatin methylation patterns and energetic failure inside stressed heart muscle cells.',
+        'Remarkably, interrupting this pathway both prevented and reversed established HFpEF in rodent models. Deleting the pathway\'s rate-limiting enzyme MTAP (methylthioadenosine phosphorylase) remodeled cardiac chromatin, restored healthy gene expression, and corrected metabolic defects. Even more promising for human translation, both a methionine-restricted diet and systemic administration of methylthioadenosine (MTA, a natural metabolite that slows methionine salvage) reproduced the epigenetic reset and reversed HFpEF heart dysfunction.'
+      ],
+      limits:
+        'Prevention and reversal of HFpEF via MTAP deletion, dietary methionine restriction, and systemic MTA were demonstrated in mouse and rat models rather than in human heart failure patients. Because methionine is an essential amino acid needed for protein synthesis and tissue maintenance, safe long-term human dosing thresholds for MTA or methionine restriction must be established in clinical trials.',
+      futureImplications:
+        'Linking a single druggable amino-acid recycling enzyme (MTAP) directly to cardiac chromatin remodeling turns stiff aging heart failure from a mechanical dead end into a reversible epigenetic problem. Selective MTAP-modulating drugs and timed nutritional strategies could soon complement existing cardiometabolic therapies for older adults.',
+      studyUrl: 'https://doi.org/10.1016/j.cell.2026.11.021',
+      doiLabel: 'Cell • 10.1016/j.cell.2026.11.021',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Cardiac Epigenetic Remodeling: Methionine Salvage Blockade Reverses HFpEF',
+        chartSubtitle: 'MTAP Deletion, Dietary Methionine Restriction & Systemic MTA in Preclinical HFpEF',
+        sourceFigureBadge: 'SOURCE: Cell (Dec 7, 2026) • DOI: 10.1016/j.cell.2026.11.021 • PMID: 43148566',
+        curveSpec: {
+          id: 'study2_methionine_hfpef_curve',
+          tabLabel: '🫀 Heart Epigenome Reset',
+          title: 'Cardiac Diastolic Relaxation & Metabolic Rescue via MSP Tuning',
+          subtitle: 'Pathological Methionine Salvage Overdrive vs. MTAP / MTA / Methionine Restriction',
+          yAxisLabel: 'Cardiac Relaxation',
+          yAxisTicks: ['Restored Function', 'Mild Stiffness', 'HFpEF Failure'],
+          xAxisLabels: ['Healthy Heart', 'Metabolic Stress', 'MSP / SAM Overdrive', 'MTAP / MTA Reset', 'Chromatin Remodel', 'HFpEF Reversed'],
+          colorScheme: 'emerald_teal',
+          phaseZones: [
+            { x: 52, width: 170, label: 'METHIONINE SALVAGE DRIVE', tint: 'amber' },
+            { x: 222, width: 150, label: 'MTAP / MTA BLOCKADE', tint: 'cyan' },
+            { x: 372, width: 153, label: 'EPIGENOME & HFpEF RESCUE', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'MSP Intervention (MTAP Deletion, Methionine Restriction, or Systemic MTA)',
+            path: 'M 52,36 C 125,52 195,98 265,134 C 335,112 425,58 525,38',
+            areaPath:
+              'M 52,36 C 125,52 195,98 265,134 C 335,112 425,58 525,38 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 265,134 C 335,112 425,58 525,38'
+          },
+          secondaryCurve: {
+            label: 'Untreated HFpEF Progression (Abnormal Methylation & Diastolic Stiffness)',
+            path: 'M 195,98 C 285,138 395,154 525,162',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 245,
+              y: 126,
+              curve: 'solid',
+              badge: '⚠️ Stiff Heart Failure',
+              valueTag: 'Excess MSP Methylation',
+              mechanismDetail:
+                'Overactive methionine salvage feeds excess methyl donors into cardiac chromatin, locking cardiomyocytes into metabolic rigidity.'
+            },
+            {
+              x: 375,
+              y: 92,
+              curve: 'solid',
+              badge: '🧬 MTAP / MTA Intervention',
+              valueTag: 'Chromatin Reset',
+              mechanismDetail:
+                'Deleting MTAP, restricting methionine, or administering MTA lowers pathological methylation and reprograms cardiac gene transcription.'
+            },
+            {
+              x: 525,
+              y: 38,
+              curve: 'solid',
+              badge: '💚 Functional Reversal',
+              valueTag: 'HFpEF Attenuated',
+              mechanismDetail:
+                'Single-nucleus multi-omics and isotope tracing confirm restored fuel metabolism and reversal of HFpEF.'
+            }
+          ],
+          citation: {
+            study: 'Sun, Su, Deb et al., Cell (2026)',
+            pmid: '43148566',
+            url: 'https://doi.org/10.1016/j.cell.2026.11.021',
+            keyMetric: 'MTAP Deletion, Methionine Restriction & MTA Reverse Preclinical HFpEF'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Genetic MTAP Deletion (Prevents & Reverses Rodent HFpEF)',
+            deltaText: 'Full Rescue',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Dietary Methionine Restriction (Recapitulates Cardiac Protection)',
+            deltaText: 'Metabolic Reset',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Systemic Methylthioadenosine / MTA Therapy (Pharmacologic Rescue)',
+            deltaText: 'Epigenome Remodeled',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Methionine Salvage Overdrive',
+            detail:
+              'HFpEF hearts over-activate MTAP-driven methionine recycling, altering methyl-donor pools.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Cardiac Chromatin Stiffening',
+            detail:
+              'Excess methylation represses metabolic flexibility genes and impairs diastolic heart relaxation.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 3,
+            title: 'MTAP / MTA Pathway Inhibition',
+            detail:
+              'Genetic MTAP loss, methionine restriction, or MTA treatment normalizes epigenome methylation.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Metabolic & Diastolic Recovery',
+            detail:
+              'Heart muscle restores energy flux and reverses established HFpEF pathology.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #2 Three-Pronged Cardiac Epigenetic Rescue (Cell, Dec 7, 2026)',
+          headers: ['Intervention', 'Mechanism', 'HFpEF Outcome'],
+          rows: [
+            {
+              col1: 'Mtap Gene Deletion',
+              col2: 'Blocks rate-limiting salvage enzyme',
+              col3: 'Prevents & reverses HFpEF',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Methionine-Restricted Diet',
+              col2: 'Lowers substrate flux into pathway',
+              col3: 'Recapitulates cardiac protection',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'Systemic MTA Administration',
+              col2: 'Pharmacologically inhibits salvage loop',
+              col3: 'Remodels epigenome & rescues heart',
+              col3ColorClass: 'text-purple-300 font-semibold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 3: Nature Cardiovascular Research — Ang II Trained Immunity
+    // =========================================================================
+    {
+      number: 3,
+      id: 'study-3-angii-trained-immunity-atherosclerosis',
+      journal: 'Nature Cardiovascular Research',
+      publishDate: 'December 9, 2026',
+      headline:
+        'Past high blood pressure stamps a 14-week inflammatory memory onto bone marrow stem cells that accelerates plaque',
+      socialHeadline:
+        'Why past high blood pressure keeps raising heart risk even after numbers normalize',
+      socialSummary:
+        'Nature Cardiovascular Research found that blood-pressure hormone angiotensin II reprograms bone marrow stem cells via the Dectin-1 receptor for 14+ weeks. Standard blood-pressure pills did not erase it, but blocking Dectin-1 stopped plaque progression.',
+      keyStatBadge: '14-Wk Immune Memory',
+      themeTag: 'Vascular Immune Memory',
+      accentColor: 'cyan',
+      paragraphs: [
+        'Cardiologists have long noticed a frustrating clinical puzzle: people with a history of high blood pressure still carry elevated heart attack and stroke risk years after medications bring their blood pressure back into the healthy range. Publishing in Nature Cardiovascular Research, Matthew Dungan, Emma Hope, Amanda Doran, and colleagues uncovered a biological explanation rooted inside bone marrow stem cells.',
+        'The team discovered that transient surges of angiotensin II (a hormone that constricts blood vessels and drives hypertension) trigger trained immunity (a lasting inflammatory "memory" inside innate immune cells, distinct from antibody immunity) inside bone marrow blood-forming stem cells. Even when researchers transplanted bone marrow from angiotensin-II-exposed mice into atherosclerosis-prone recipients with zero ongoing angiotensin II exposure, the recipient mice produced hyper-inflammatory monocytes that retained altered gene activity for up to 14 weeks and accelerated artery plaque buildup.',
+        'Crucially, standard angiotensin receptor blocker blood-pressure drugs failed to prevent this stem-cell reprogramming. Instead, the researchers traced the signal to Dectin-1, an innate immune receptor typically known for sensing fungal cell walls. Deleting Dectin-1 genetically or blocking it with an antibody completely erased the persistent inflammatory memory and halted accelerated atherosclerosis, revealing a blood-pressure-independent target for lifelong vascular protection.'
+      ],
+      limits:
+        'Durable 14-week trained immunity transfer and Dectin-1 antibody rescue were established in bone marrow transplantation and atherosclerosis mouse models rather than in human clinical trials. Whether human hypertensive patients show identical bone-marrow Dectin-1 programming over multi-year timescales remains to be measured directly.',
+      futureImplications:
+        'Explaining residual post-hypertension heart risk as a reversible stem-cell immune memory opens two immediate priorities: keeping systolic blood pressure low early in life before angiotensin II imprints marrow progenitors, and testing targeted Dectin-1 blockers alongside lipid-lowering care for patients with prior hypertension.',
+      studyUrl: 'https://doi.org/10.1038/s44161-026-00915-2',
+      doiLabel: 'Nature Cardiovascular Research • 10.1038/s44161-026-00915-2',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Hypertension-Trained Immunity: Residual Atherosclerosis Risk Beyond Blood Pressure',
+        chartSubtitle: '14-Week Monocyte Reprogramming vs. Standard ARB Drugs & Dectin-1 Blockade',
+        sourceFigureBadge: 'SOURCE: Nat Cardiovasc Res (Dec 9, 2026) • DOI: 10.1038/s44161-026-00915-2 • PMID: 43161428',
+        curveSpec: {
+          id: 'study3_angii_dectin1_curve',
+          tabLabel: '🛡️ Erasing Plaque Memory',
+          title: 'Post-Hypertension Immune Memory Over 14 Weeks: ARB vs. Dectin-1 Blockade',
+          subtitle: 'Transferable Bone Marrow Monocyte Inflammation After Angiotensin II Exposure',
+          yAxisLabel: 'Monocyte Inflammation',
+          yAxisTicks: ['Accelerated Plaque', 'Residual Risk', 'Baseline Quiet'],
+          xAxisLabels: ['Ang II Exposure', 'BP Normalized', 'Week 4', 'Week 8', 'Week 12', 'Week 14'],
+          colorScheme: 'cyan_emerald',
+          phaseZones: [
+            { x: 52, width: 135, label: 'ANG II MARROW IMPRINT', tint: 'amber' },
+            { x: 187, width: 175, label: '14-WEEK TRAINED IMMUNITY', tint: 'purple' },
+            { x: 362, width: 163, label: 'DECTIN-1 BLOCKADE', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Untreated / ARB-Only Trajectory (14-Week Persistent Monocyte Memory & Plaque)',
+            path: 'M 52,148 C 105,64 165,40 245,42 C 335,44 435,50 525,54',
+            areaPath:
+              'M 52,148 C 105,64 165,40 245,42 C 335,44 435,50 525,54 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 165,40 C 245,42 335,44 435,50'
+          },
+          secondaryCurve: {
+            label: 'Dectin-1 Deletion or Antibody Blockade (Abrogates Trained Immunity)',
+            path: 'M 52,148 C 135,142 255,144 385,146 L 525,148',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 115,
+              y: 56,
+              curve: 'solid',
+              badge: '🩸 Ang II Surge',
+              valueTag: 'HSPC Rewired',
+              mechanismDetail:
+                'Angiotensin II signals through Dectin-1 on bone marrow stem cells to imprint long-lasting inflammatory metabolism.'
+            },
+            {
+              x: 345,
+              y: 45,
+              curve: 'solid',
+              badge: '🧬 14-Wk Residual Risk',
+              valueTag: 'ARB-Resistant',
+              mechanismDetail:
+                'Even after transplant without ongoing Ang II or with ARB blockade, monocytes retain inflammatory transcription for 14 weeks.'
+            },
+            {
+              x: 475,
+              y: 147,
+              curve: 'secondary',
+              badge: '🛡️ Dectin-1 Blockade',
+              valueTag: 'Plaque Surge Blocked',
+              mechanismDetail:
+                'Genetic deletion or antibody inhibition of Dectin-1 prevents trained immunity and halts accelerated atherosclerosis.'
+            }
+          ],
+          citation: {
+            study: 'Dungan, Hope, Doran et al., Nat Cardiovasc Res (2026)',
+            pmid: '43161428',
+            url: 'https://doi.org/10.1038/s44161-026-00915-2',
+            keyMetric: 'Dectin-1 Mediates 14-Week Hypertension Immune Memory & Residual Plaque Risk'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Bone Marrow Transplant Monocyte Memory Persistence (No Ongoing Ang II)',
+            deltaText: '14 Weeks Sustained',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-rose-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Standard Angiotensin Receptor Blocker (ARB) Effect on Memory',
+            deltaText: 'Failed to Prevent',
+            percentWidth: 28,
+            barColorClass: 'bg-slate-600',
+            textColorClass: 'text-slate-300'
+          },
+          {
+            label: 'Genetic Deletion or Anti-Dectin-1 Antibody Blockade',
+            deltaText: 'Memory & Plaque Abrogated',
+            percentWidth: 95,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Hypertensive Ang II Exposure',
+            detail:
+              'Blood-pressure hormone angiotensin II engages bone marrow blood-forming stem cells.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Noncanonical Dectin-1 Activation',
+            detail:
+              'Dectin-1 rewires cellular metabolism and imprints durable inflammatory trained immunity.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: '14-Week Hyper-Inflammatory Monocytes',
+            detail:
+              'Progeny monocytes drive vascular plaque growth for months even after blood pressure normalizes.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Dectin-1 Antibody Protection',
+            detail:
+              'Inhibiting Dectin-1 erases trained immunity and prevents accelerated atherosclerosis.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #3 Blood-Pressure-Independent Vascular Risk Pathways (Nat Cardiovasc Res, Dec 9, 2026)',
+          headers: ['Treatment Arm', 'Immune Memory Status', 'Atherosclerosis Trajectory'],
+          rows: [
+            {
+              col1: 'Ang II Marrow → Ldlr-/- Mice',
+              col2: '14-week persistent inflammatory profile',
+              col3: 'Accelerated arterial plaque',
+              col3ColorClass: 'text-rose-300 font-bold'
+            },
+            {
+              col1: 'Angiotensin Receptor Blocker',
+              col2: 'Trained immunity persists',
+              col3: 'Residual vascular risk remains',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'Anti-Dectin-1 Antibody / KO',
+              col2: 'Reprogramming completely blocked',
+              col3: 'Plaque progression halted',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 4: Aging Cell — 177-Adult CALERIE 24-Month Calorie Restriction
+    // =========================================================================
+    {
+      number: 4,
+      id: 'study-4-calerie-human-mitochondria-t3',
+      journal: 'Aging Cell',
+      publishDate: 'December 2026',
+      headline:
+        'Two-year human calorie restriction (n = 177) cuts thyroid T3 by 22.7% and shifts young cells into low-wear energy mode',
+      socialHeadline:
+        'In 177 adults over 2 years, calorie restriction reprogrammed blood signals to save cellular energy',
+      socialSummary:
+        'Testing serum from the 24-month CALERIE randomized trial showed calorie restriction lowered T3 thyroid hormone by 22.7% and shifted young human cells into a stress-free energy-conserving state, while 72-year-old donor cells lost sensitivity.',
+      keyStatBadge: '177 Adults • 24-Mo RCT Serum',
+      themeTag: 'Human Calorie Restriction',
+      accentColor: 'amber',
+      paragraphs: [
+        'Calorie restriction without malnutrition extends lifespan across nearly every animal species tested, yet how sustained human calorie restriction reshapes cellular energy engines has remained debated. In Aging Cell, Lek Wei Seow, Stephen Dozier, and colleagues tested blood serum collected from 177 healthy, non-obese adults (mean age 38 years; 121 randomized to ~25 percent calorie restriction and 56 eating normally) in the landmark two-year CALERIE 2 randomized clinical trial.',
+        'By bathing primary human fibroblasts (connective tissue cells) from a 33-year-old donor and a 72-year-old donor in participant serum from baseline, Month 12, and Month 24, the team isolated the systemic signals circulating in human blood. After 24 months, serum from calorie-restricted adults significantly lowered both basal mitochondrial oxygen burn (p = 0.0174) and maximal respiratory capacity (p = 0.0092) in young donor cells compared to normal-diet serum. Crucially, ATP-making coupling efficiency stayed high (84.0 percent vs. 86.3 percent) and inner-membrane proton leak did not rise (p = 0.782), proving this was healthy energy conservation rather than mitochondrial damage.',
+        'Searching for the blood signals driving this shift, the researchers found that 24 months of calorie restriction lowered circulating triiodothyronine (T3, the active thyroid hormone that paces cellular metabolic rate) by 22.7 percent, making residual T3 and growth-factor carrier IGFBP-3 direct predictors of respiration. Strikingly, when the exact same 24-month serum bathed fibroblasts from a 72-year-old donor, the cells showed no respiratory shift at all, revealing that cell-intrinsic aging eventually blunts how tissues respond to youthful blood signals.'
+      ],
+      limits:
+        'Recipient cellular bioenergetics were measured ex vivo in primary skin fibroblasts from two male donors (ages 33 and 72) rather than directly inside living human muscle or heart biopsies. Because only two donor cell lines were tested, larger multi-donor studies are needed to confirm when and why older cells lose hormone sensitivity.',
+      futureImplications:
+        'Demonstrating that human calorie restriction tunes down metabolic wear through circulating hormones like T3 and IGFBP-3, while older cells grow resistant to those cues, reinforces two longevity principles: start mild metabolic pacing earlier in adulthood, and pair systemic protocols with cell-level rejuvenation so aging tissues can still hear healthy signals.',
+      studyUrl: 'https://doi.org/10.1111/acel.70867',
+      doiLabel: 'Aging Cell • 10.1111/acel.70867',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'CALERIE 24-Month Human Serum Assay: Metabolic Pacing by Donor Cell Age',
+        chartSubtitle: '177 Non-Obese Adults (121 CR vs. 56 Control) Tested on Age-33 vs. Age-72 Human Cells',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 2026) • DOI: 10.1111/acel.70867 • PMID: 43149971',
+        curveSpec: {
+          id: 'study4_calerie_human_serum_curve',
+          tabLabel: '⚡ 24-Mo CR Energy Shift',
+          title: 'CALERIE 2 Serum Effects on Mitochondrial Burn: Month 0 to Month 24',
+          subtitle: 'Young Cells Enter Stress-Free Energy Conservation; Older Cells Resist Signal',
+          yAxisLabel: 'Mitochondrial Burn',
+          yAxisTicks: ['Baseline Control', '12-Mo Trend', '24-Mo Conserved'],
+          xAxisLabels: ['Baseline (M0)', 'Month 6', 'Month 12 (Trend)', 'Month 18', 'Month 24 (Sig.)', 'Coupling >84%'],
+          colorScheme: 'amber_cyan',
+          phaseZones: [
+            { x: 52, width: 155, label: 'EARLY T3 ADAPTATION', tint: 'cyan' },
+            { x: 207, width: 165, label: '24-MO SERUM REMODELING', tint: 'amber' },
+            { x: 372, width: 153, label: 'INTACT EFFICIENCY (>84%)', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Young Human Cells (33yo) + 24-Mo CR Serum (Lower Basal & Max Burn, Intact Coupling)',
+            path: 'M 52,48 C 145,54 225,74 305,98 C 385,126 455,140 525,144',
+            areaPath:
+              'M 52,48 C 145,54 225,74 305,98 C 385,126 455,140 525,144 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 305,98 C 385,126 455,140 525,144'
+          },
+          secondaryCurve: {
+            label: 'Older Human Cells (72yo) + 24-Mo CR Serum (No Respiratory Response)',
+            path: 'M 52,52 C 165,52 315,54 525,56',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 245,
+              y: 80,
+              curve: 'solid',
+              badge: '📉 Month 12 Trend',
+              valueTag: 'Max Resp p = 0.062',
+              mechanismDetail:
+                'By Month 12, circulating T3 declines and CR serum shows a downward trend in maximal mitochondrial respiration.'
+            },
+            {
+              x: 425,
+              y: 134,
+              curve: 'solid',
+              badge: '🔋 Month 24 Conservation',
+              valueTag: 'T3 -22.7% • p = 0.0092',
+              mechanismDetail:
+                '24 months of CR lowers circulating T3 by 22.7% and reduces basal (p = 0.0174) and maximal (p = 0.0092) respiration with unchanged proton leak (p = 0.782).'
+            },
+            {
+              x: 475,
+              y: 55,
+              curve: 'secondary',
+              badge: '🧱 72yo Cell Resistance',
+              valueTag: 'Intrinsic Age Gate',
+              mechanismDetail:
+                '72-year-old fibroblasts fail to shift respiration in response to CR serum, highlighting cell-intrinsic aging barriers.'
+            }
+          ],
+          citation: {
+            study: 'Seow, Dozier et al., Aging Cell (2026)',
+            pmid: '43149971',
+            url: 'https://doi.org/10.1111/acel.70867',
+            keyMetric: '24-Mo CALERIE Serum Lowers T3 -22.7% & Conserves Young Cell Respiration'
+          }
+        },
+        cohortBars: [
+          {
+            label: '24-Month CR Serum: Circulating Thyroid T3 Reduction (n = 177 RCT)',
+            deltaText: '-22.7% T3 Drop',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-emerald-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Young Donor Cells (33yo): Basal & Maximal Respiration Shift',
+            deltaText: 'p = 0.0174 / 0.0092',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Mitochondrial Coupling Efficiency Preserved (No Membrane Leak)',
+            deltaText: '84.0% Intact (p = 0.782 leak)',
+            percentWidth: 86,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-sky-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: '24-Month ~25% Calorie Restriction',
+            detail:
+              '121 healthy adults sustain calorie reduction vs. 56 normal-diet controls in CALERIE 2.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'T3 (-22.7%) & IGFBP-3 Remodeling',
+            detail:
+              'Circulating metabolic pacemaker hormone T3 drops, tying residual T3 and IGFBP-3 directly to cell respiration.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Energy-Conserving Mitochondrial Shift',
+            detail:
+              'Young fibroblasts lower basal and maximal oxygen burn while maintaining >84% ATP coupling and stable proton leak.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Age-72 Intrinsic Responsiveness Barrier',
+            detail:
+              'Older 72-year-old fibroblasts do not respond to CR serum, showing why cellular aging also needs direct repair.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #4 CALERIE 2 Bioenergetic Assay Comparison (Aging Cell, Dec 2026)',
+          headers: ['Assay Condition', 'Mitochondrial Shift', 'Membrane & Signal Status'],
+          rows: [
+            {
+              col1: 'Young Cells + 12-Mo CR Serum',
+              col2: 'Trend to lower max burn (p = 0.062)',
+              col3: 'Coupling intact (84.9%)',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Young Cells + 24-Mo CR Serum',
+              col2: 'Basal p = 0.0174; Max p = 0.0092',
+              col3: 'T3 -22.7%; no proton leak (p = 0.782)',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Older Cells (72yo) + 24-Mo Serum',
+              col2: 'No significant respiration change',
+              col3: 'Intrinsic cell age blocks cue',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 5: Aging Cell — Olive Polyphenol Ligstroside Binds PRDX1
+    // =========================================================================
+    {
+      number: 5,
+      id: 'study-5-ligstroside-olive-prdx1-healthspan',
+      journal: 'Aging Cell',
+      publishDate: 'December 2026',
+      headline:
+        'Olive-oil polyphenol ligstroside boosts antioxidant enzyme PRDX1 to 327.9%, extending worm lifespan and aged mouse healthspan',
+      socialHeadline:
+        'An olive-oil compound boosts cellular antioxidant defense 3.3× to extend healthspan across species',
+      socialSummary:
+        'In Aging Cell, olive-oil polyphenol ligstroside bound directly to the antioxidant enzyme PRDX1, boosting activity to 327.9%, extending C. elegans lifespan (+25% oxidative survival), and improving memory and coat health in aged mice.',
+      keyStatBadge: '327.9% PRDX1 • Healthspan ↑',
+      themeTag: 'Olive Polyphenol Healthspan',
+      accentColor: 'rose',
+      paragraphs: [
+        'Extra virgin olive oil is a cornerstone of Mediterranean longevity diets, yet scientists have only begun isolating which specific olive molecules actively slow cellular aging. In Aging Cell, Yajie Hu, Jintao He, and colleagues at Fudan University investigated ligstroside, a naturally occurring phenolic compound in olives and extra virgin olive oil, across roundworms (Caenorhabditis elegans), human vascular cells, and three distinct mouse aging models.',
+        'In C. elegans, 200 µM ligstroside extended median lifespan, cut age-related senescence staining, and lifted acute oxidative-stress survival by roughly 25 percent during initial hydrogen peroxide exposure. In mice exposed to premature-aging chemotherapy (doxorubicin) or whole-body radiation, oral ligstroside reduced senescent cell accumulation across kidney, liver, and lung tissue. Most impressively, when 16-month-old naturally aged mice (roughly equivalent to 60-year-old humans) received oral ligstroside every other day for three months, they retained thicker coats, shifted lung gene expression closer to young mice, and scored significantly higher on novel-object memory tests.',
+        'Using chemical proteomics and surface plasmon resonance (a physical laser-binding assay that measures how tightly a drug grips a protein), the team pinpointed peroxiredoxin 1 (PRDX1, a frontline cellular enzyme that neutralizes toxic hydrogen peroxide before it triggers cellular senescence) as ligstroside\'s direct target. Ligstroside bound PRDX1 with high affinity (KD = 397.4 nM), stabilized its 3D structure against heat stress, and boosted its peroxide-clearing enzyme speed to 327.9 percent of baseline.'
+      ],
+      limits:
+        'Naturally aged mouse experiments were conducted exclusively in 16-month-old male mice using oral gavage at 100 mg/kg every other day rather than in female cohorts or human randomized trials. Behavioral testing focused primarily on novel object recognition, and human blood bioavailability from culinary olive oil versus purified ligstroside supplements still requires direct pharmacokinetic comparison.',
+      futureImplications:
+        'Identifying PRDX1 activation (327.9 percent peak activity) as a direct molecular target of olive-oil ligstroside explains why high-polyphenol extra virgin olive oil consistently outperforms refined fats in human longevity studies. It also gives longevity medicine a concrete biomarker and natural scaffold for next-generation antioxidant geroprotectors.',
+      studyUrl: 'https://doi.org/10.1111/acel.70879',
+      doiLabel: 'Aging Cell • 10.1111/acel.70879',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Ligstroside PRDX1 Enzyme Activation & Multi-Species Healthspan Protection',
+        chartSubtitle: 'C. elegans Survival (+25% Oxidative Rescue), 3-Month Aged Mouse Trial & PRDX1 Binding',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 2026) • DOI: 10.1111/acel.70879 • PMID: 43145035',
+        curveSpec: {
+          id: 'study5_ligstroside_prdx1_curve',
+          tabLabel: '🫒 PRDX1 & Healthspan',
+          title: 'PRDX1 Antioxidant Amplification & Multi-Organ Senescence Suppression',
+          subtitle: 'Olive Polyphenol Ligstroside (KD = 397.4 nM) vs. Untreated Aging Trajectory',
+          yAxisLabel: 'Antioxidant & Healthspan',
+          yAxisTicks: ['327.9% PRDX1', 'Youthful Buffer', 'Aged Decline'],
+          xAxisLabels: ['Baseline', 'PRDX1 Bind', '327.9% Peroxidase', 'ROS & p16 ↓', 'Worm Survival', '3-Mo Mouse Memory'],
+          colorScheme: 'rose_amber',
+          phaseZones: [
+            { x: 52, width: 155, label: 'DIRECT PRDX1 BINDING', tint: 'amber' },
+            { x: 207, width: 155, label: '327.9% ROS CLEARANCE', tint: 'cyan' },
+            { x: 362, width: 163, label: 'MULTI-ORGAN HEALTHSPAN', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Ligstroside-Treated Trajectory (PRDX1 Boost → Lower Organ Senescence & Better Memory)',
+            path: 'M 52,138 C 125,112 195,54 275,34 C 355,32 435,44 525,48',
+            areaPath:
+              'M 52,138 C 125,112 195,54 275,34 C 355,32 435,44 525,48 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 195,54 C 275,34 355,32 435,44'
+          },
+          secondaryCurve: {
+            label: 'Untreated Aging Control (Rising ROS, SA-β-gal & Tissue Senescence)',
+            path: 'M 52,138 C 165,144 315,154 525,162',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 195,
+              y: 54,
+              curve: 'solid',
+              badge: '🔬 Direct Target Grip',
+              valueTag: 'PRDX1 KD = 397.4 nM',
+              mechanismDetail:
+                'Chemical proteomics, CETSA thermal shift, and SPR confirm direct ligstroside binding to PRDX1.'
+            },
+            {
+              x: 295,
+              y: 33,
+              curve: 'solid',
+              badge: '⚡ 3.3× Peroxidase Speed',
+              valueTag: '327.9% PRDX1 Activity',
+              mechanismDetail:
+                'Ligstroside accelerates PRDX1 hydrogen-peroxide detoxification to 327.9% of control, cutting senescence markers across kidney, lung, liver, and brain.'
+            },
+            {
+              x: 525,
+              y: 48,
+              curve: 'solid',
+              badge: '🧠 3-Mo Aged Mouse Win',
+              valueTag: 'Memory & Fur ↑',
+              mechanismDetail:
+                '16-month-old mice treated every other day for 3 months show better novel-object memory, healthier coat score, and youthful lung transcription.'
+            }
+          ],
+          citation: {
+            study: 'Hu, He et al., Aging Cell (2026)',
+            pmid: '43145035',
+            url: 'https://doi.org/10.1111/acel.70879',
+            keyMetric: 'Ligstroside Boosts PRDX1 to 327.9% & Extends Worm Lifespan and Mouse Healthspan'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Recombinant Human PRDX1 Peroxidase Enzyme Activity',
+            deltaText: '327.9% Peak Activity',
+            percentWidth: 97,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: 'C. elegans Acute Oxidative Stress Survival (Initial 5h)',
+            deltaText: '+25% Higher Survival',
+            percentWidth: 84,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-emerald-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: '16-Month Aged Mice (3-Month Every-Other-Day Oral Dose)',
+            deltaText: 'Memory, Fur & Lung Reset',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Olive Polyphenol Ligstroside Entry',
+            detail:
+              'Orally delivered ligstroside enters systemic circulation and crosses into brain, lung, kidney, and liver tissues.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Direct PRDX1 Enzyme Binding',
+            detail:
+              'Binds peroxiredoxin 1 (KD = 397.4 nM), thermally stabilizing the antioxidant enzyme.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 3,
+            title: '327.9% Peroxide Clearance Surge',
+            detail:
+              'Accelerates Trx-TrxR-NADPH peroxide neutralization and suppresses p16, Il6, and SA-β-gal senescence.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Organ & Cognitive Healthspan',
+            detail:
+              'Extends C. elegans median lifespan and preserves memory, coat health, and youthful gene profiles in aged mice.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #5 Multi-Model Ligstroside Healthspan Results (Aging Cell, Dec 2026)',
+          headers: ['Model System', 'Dosing Protocol', 'Key Longevity Outcome'],
+          rows: [
+            {
+              col1: 'C. elegans Roundworms',
+              col2: '200 µM continuous',
+              col3: 'Median lifespan ↑ & +25% oxidative survival',
+              col3ColorClass: 'text-amber-300 font-bold'
+            },
+            {
+              col1: 'Chemo / Irradiated Mice',
+              col2: '100 mg/kg/day oral (10–35d)',
+              col3: 'Lower kidney, lung & liver senescence',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: '16-Mo Naturally Aged Mice',
+              col2: '100 mg/kg q48h for 3 months',
+              col3: 'Higher memory index & youthful lung genes',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  // ===========================================================================
+  // PROTOCOL OF THE WEEK: Dayspring & Attia ApoB & Endothelial Reversal
+  // ===========================================================================
+  protocolOfTheWeek: {
+    kind: 'protocol',
+    id: 'dayspring_attia_apob_vascular_protocol',
+    discoverFamilyKey: 'protocol_dayspring_vascular',
+    exploreDeepLink: '/explore?mode=discover&tab=protocols&item=dayspring_attia_apob_vascular_protocol&type=protocol',
+    name: 'ApoB & Endothelial Vascular Reversal Protocol',
+    badgeText: '4-Step Lipid & Heart Protocol • Bridges Studies #2, #3 & #5',
+    stepsAndTimeBadge: '4 Steps • Daily Nutrition + 5× Cardio/Wk',
+    creatorName: 'Dr. Thomas Dayspring & Dr. Peter Attia',
+    creatorAffiliation: 'Clinical Lipidology & Early Medical',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_apob_vascular.jpg',
+    hookStats: [
+      {
+        value: '-22%',
+        label: 'ApoB Clearance',
+        sublabel: 'Viscous soluble fiber + <15g saturated fat upregulate liver LDL docking receptors',
+        accent: 'emerald'
+      },
+      {
+        value: '<60',
+        label: 'ApoB Target (mg/dL)',
+        sublabel: 'Flattens cumulative decades-long arterial plaque exposure before events occur',
+        accent: 'cyan'
+      },
+      {
+        value: '30 mL',
+        label: 'Polyphenol EVOO',
+        sublabel: 'Daily high-polyphenol olive oil supplies ligstroside & oleic acid for endothelial health',
+        accent: 'purple'
+      }
+    ],
+    keyBenefits: [
+      'Cuts circulating ApoB (the protein tag on every plaque-forming cholesterol particle) by 15%–24% through bile-acid trapping and liver receptor activation',
+      'Directly delivers 30 mL daily high-polyphenol extra virgin olive oil containing ligstroside from Study #5',
+      'Combines Zone 2 aerobic flow and weekly 4×4 intervals to stimulate eNOS (the artery-relaxing nitric oxide enzyme) and protect stiff aging hearts (Study #2)',
+      'Reduces arterial inflammation that compounds post-hypertension monocyte plaque risk highlighted in Study #3'
+    ],
+    oneLinePromise:
+      'Combine <15 g/day saturated fat, ≥15 g viscous soluble fiber, 30 mL high-polyphenol extra virgin olive oil, 3 g marine omega-3s, and polarized aerobic training to drive ApoB below 60 mg/dL and protect blood vessels.',
+    whyIncluded:
+      'Studies #2, #3, and #5 this week highlight how stiff aging hearts, lingering blood-pressure immune memory, and oxidative vessel damage converge on cardiovascular aging. Dr. Thomas Dayspring and Dr. Peter Attia\'s 8-week vascular protocol attacks all three levers simultaneously: lowering saturated fat while trapping gut bile acids clears plaque-forming ApoB particles, Zone 2 and 4×4 cardio tune heart relaxation and nitric oxide, and 30 mL of high-polyphenol extra virgin olive oil supplies natural ligstroside to boost PRDX1 antioxidant defense.',
+    pubmedLinks: [
+      {
+        label: 'Jovanovski et al., Am J Clin Nutr (PMID: 30239559)',
+        pmid: '30239559',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30239559/'
+      },
+      {
+        label: 'Estruch et al., N Engl J Med PREDIMED (PMID: 29897866)',
+        pmid: '29897866',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/29897866/'
+      },
+      {
+        label: 'San-Millán & Brooks, Sports Med (PMID: 28623613)',
+        pmid: '28623613',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/'
+      }
+    ],
+    levlScoreOptimal: '+6.1 LEVL',
+    levlScoreBeginner: '+4.0 LEVL',
+    curveKey: 'apob_cumulative_plaque_exposure',
+    curveSpec: {
+      id: 'newsletter_protocol_apob_vascular',
+      tabLabel: '🩸 Cumulative ApoB Slope',
+      title: 'Lifetime Arterial Cholesterol Exposure ("ApoB Pack-Years")',
+      subtitle: 'Total ApoB Particles × Decades vs. Clinical Artery-Plaque Threshold (ASCVD)',
+      yAxisLabel: 'Coronary Plaque Burden',
+      yAxisTicks: ['Heart Event Line', 'Early Plaque', 'Clean Arteries'],
+      xAxisLabels: ['Age 25', 'Age 35', 'Age 45 (Lower ApoB)', 'Age 55', 'Age 65', 'Age 75', 'Age 85'],
+      colorScheme: 'cyan_emerald',
+      thresholdLine: {
+        y: 54,
+        label: '🚨 Clinical ASCVD Event Line (Cumulative Plaque / Heart-Attack Risk Zone)',
+        color: '#f43f5e'
+      },
+      solidCurve: {
+        label: 'Optimal ApoB (<60 mg/dL • Keeps Lifetime Plaque Below Danger Zone)',
+        path: 'M 52,162 C 115,150 175,134 235,118 C 315,110 415,102 525,94',
+        areaPath:
+          'M 52,162 C 115,150 175,134 235,118 C 315,110 415,102 525,94 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 235,118 C 315,110 415,102 525,94'
+      },
+      secondaryCurve: {
+        label: 'Untreated "Average" ApoB (>105 mg/dL • Crosses Event Line at Age 62)',
+        path: 'M 52,162 C 135,142 215,118 295,88 C 365,58 435,34 525,18',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 235,
+          y: 118,
+          curve: 'solid',
+          badge: '🎯 Target ApoB <60 mg/dL',
+          valueTag: 'Slope Flattened',
+          mechanismDetail:
+            'Keeping ApoB below 60 mg/dL drastically reduces the daily headcount of lipoprotein particles entering artery walls.'
+        },
+        {
+          x: 375,
+          y: 105,
+          curve: 'solid',
+          badge: '🫒 Fiber + EVOO + Omega-3',
+          valueTag: '-15% to -24% ApoB',
+          mechanismDetail:
+            'Soluble psyllium traps bile acids to boost liver LDL receptors while EVOO polyphenols protect particles from oxidation.'
+        },
+        {
+          x: 495,
+          y: 96,
+          curve: 'solid',
+          badge: '🫀 Decades Below Threshold',
+          valueTag: 'Clean Vessel Span',
+          mechanismDetail:
+            'Combining low ApoB with steady Zone 2 and weekly 4×4 intervals preserves arterial compliance and microvascular flow.'
+        }
+      ],
+      citation: {
+        study: 'Jovanovski et al. (2018) & Estruch et al. PREDIMED (2018)',
+        pmid: '30239559',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30239559/',
+        keyMetric: '-15% to -24% ApoB & LDL-C Via Bile-Acid Sequestration + MUFA/EVOO Substitution'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Bile-Acid Trapping & Fat Swap',
+        window: 'Weeks 1 to 2',
+        detail:
+          'Capping saturated fat below 15 g/day and adding viscous soluble fiber begins upregulating liver LDL clearance receptors.'
+      },
+      {
+        phase: 'Phase 2: Triglyceride & Endothelial Reset',
+        window: 'Weeks 3 to 5',
+        detail:
+          'Zone 2 sessions and 3 g/day marine omega-3s lower fasting triglycerides and boost nitric-oxide vessel dilation.'
+      },
+      {
+        phase: 'Phase 3: Week-8 ApoB Blood Re-Test',
+        window: 'Weeks 6 to 8+',
+        detail:
+          'Repeat fasting ApoB, hs-CRP, and triglyceride panels confirm particle drop toward the <60 mg/dL optimal zone.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Heart Health', score: 98, effectStat: '-15% to -24% ApoB & Triglyceride Drop', color: '#10b981' },
+      { vectorName: 'Metabolic Health', score: 90, effectStat: 'Lower Post-Meal Glucose & Liver Fat', color: '#06b6d4' },
+      { vectorName: 'Brain Longevity', score: 84, effectStat: 'Protects Cerebral Small-Vessel Flow', color: '#38bdf8' },
+      { vectorName: 'Chronic Inflammation', score: 82, effectStat: '-22% hs-CRP & Lower OxLDL Stress', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Viscous Soluble Fiber + <15g Saturated Fat + EVOO',
+        timingAndFrequency: 'Pre-Meal & Main Meals • Daily',
+        optimalDoseBadge: '<15 g Sat Fat + 15 g Soluble Fiber + 30 mL EVOO',
+        beginnerDoseBadge: '5 g Psyllium + Swap Butter for EVOO',
+        optimalInstruction:
+          'Mix 5 g whole psyllium husk in 12 oz water 10 minutes before lunch and dinner alongside oat beta-glucan (totaling ≥15 g viscous soluble fiber), keep saturated fat under 15 g/day, and drizzle 30 mL high-polyphenol extra virgin olive oil (rich in ligstroside from Study #5) onto finished meals.',
+        beginnerInstruction:
+          'Start with 5 g psyllium husk once daily before dinner with plenty of water and replace butter or coconut oil with 1 to 2 tablespoons of fresh extra virgin olive oil.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Zone 2 Steady-State Vascular Flow',
+        timingAndFrequency: 'Morning or Midday • 4×/Week',
+        optimalDoseBadge: '45–60 min @ 65%–75% HRmax',
+        beginnerDoseBadge: '25–30 min Conversational Walk/Cycle',
+        optimalInstruction:
+          'Perform 45 to 60 minutes of conversational Zone 2 cycling, rowing, or incline walking four days per week to activate muscle lipoprotein lipase and clear triglyceride-rich VLDL remnants.',
+        beginnerInstruction:
+          'Begin with 25 to 30 minutes of brisk walking or easy cycling three times weekly at a pace where full sentences feel comfortable.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Weekly Norwegian 4×4 Arterial Shear Intervals',
+        timingAndFrequency: 'Morning (Friday) • 1×/Week',
+        optimalDoseBadge: '4 × 4 min @ 90%–95% HRmax (3m Easy)',
+        beginnerDoseBadge: '4 × 2 min Brisk Uphill Intervals',
+        optimalInstruction:
+          'After an 8-minute warmup, complete four 4-minute intervals at 90% to 95% peak heart rate separated by 3 minutes of easy movement to generate brisk blood-flow shear that keeps large arteries elastic.',
+        beginnerInstruction:
+          'Wait 4 to 6 weeks on Zone 2 before adding four gentle 2-minute brisk uphill efforts with 3 minutes of easy walking between rounds.'
+      },
+      {
+        stepNumber: 4,
+        title: 'High-Dose Marine Omega-3 (EPA + DHA)',
+        timingAndFrequency: 'With Lunch or Dinner • Daily',
+        optimalDoseBadge: '2,000 mg EPA + 1,000 mg DHA Daily',
+        beginnerDoseBadge: '1,000–1,500 mg EPA/DHA With Dinner',
+        optimalInstruction:
+          'Take 3,000 mg combined EPA and DHA fish oil (or purified ethyl ester/re-esterified triglyceride form) with a fat-containing meal to lower liver VLDL secretion and target an Omega-3 Index above 8%.',
+        beginnerInstruction:
+          'Start with 1,000 to 1,500 mg combined EPA/DHA alongside dinner or eat wild fatty fish three times per week.'
+      }
+    ],
+    beginnerScalingNote:
+      'Introduce viscous soluble fiber gradually over 10 days with extra hydration to avoid bloating, and test baseline fasting ApoB and hs-CRP before Week 1 so you can verify your exact 8-week drop.',
+    cautions:
+      'Separate psyllium husk by at least 2 hours from prescription medications so fiber does not impair drug absorption. Individuals with coronary disease, bleeding disorders, or on blood thinners should consult their physician before high-dose omega-3s or vigorous intervals.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  // ===========================================================================
+  // MODALITY OF THE WEEK: High-Resistance IMST Breath Training
+  // ===========================================================================
+  modalityOfTheWeek: {
+    kind: 'modality',
+    id: 'high_resistance_imst_30_breaths',
+    discoverFamilyKey: 'imst_handgrip',
+    exploreDeepLink: '/explore?mode=discover&tab=modalities&item=high_resistance_imst_30_breaths&type=modality',
+    name: 'High-Resistance Inspiratory Muscle Strength Training (IMST)',
+    badgeText: '5 Min/Day Vascular Reset • Bridges Studies #1 & #3',
+    stepsAndTimeBadge: '4 Steps • 5 Min/Day (30 Breaths)',
+    creatorName: 'Dr. Daniel Craighead & Prof. Douglas Seals',
+    creatorAffiliation: 'University of Colorado Boulder',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_imst_vascular.jpg',
+    hookStats: [
+      {
+        value: '-9.0',
+        label: 'Systolic BP (mmHg)',
+        sublabel: '6-week randomized trial lowered casual systolic blood pressure on par with medications',
+        accent: 'emerald'
+      },
+      {
+        value: '+45%',
+        label: 'Artery Dilation (FMD)',
+        sublabel: 'Boosts vessel-relaxing endothelial nitric oxide (eNOS) and cerebral blood-flow reactivity',
+        accent: 'cyan'
+      },
+      {
+        value: '5 Min',
+        label: 'Daily Commitment',
+        sublabel: '30 resisted inhales per day with 75% of BP gains retained 6 weeks after tapering',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Lowers casual systolic blood pressure by 9 mmHg in 6 weeks, helping prevent the hypertension-driven stem-cell immune memory uncovered in Study #3',
+      'Increases endothelial flow-mediated dilation by +45% and boosts cerebral artery reactivity (PMID 37682232), supporting brain vascular health tied to Study #1',
+      'Requires just 5 minutes per day (30 resisted inhales) with high clinical adherence (>95%) and minimal joint stress',
+      'Reduces circulating vascular inflammation markers and sympathetic blood-vessel tightening signals'
+    ],
+    oneLinePromise:
+      'Perform 30 brisk resisted inhales (5 sets of 6 breaths, ~5 minutes/day) at 75% of your maximal inspiratory pressure to drop systolic blood pressure by 9 mmHg and restore artery-relaxing nitric oxide.',
+    whyIncluded:
+      'Study #3 (Nature Cardiovascular Research, December 9, 2026) proved that episodes of high blood pressure imprint a 14-week inflammatory memory onto bone marrow stem cells that keeps accelerating artery plaque even later. Dr. Daniel Craighead\'s randomized human trials (JAHA 2021; AJP Heart 2023) show that just 5 minutes a day of high-resistance IMST breath training lowers systolic blood pressure by 9 mmHg, boosts endothelial nitric oxide dilation by 45 percent, and sharpens brain blood-vessel reactivity.',
+    pubmedLinks: [
+      {
+        label: 'Craighead et al., J Am Heart Assoc (PMID: 34184544)',
+        pmid: '34184544',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34184544/'
+      },
+      {
+        label: 'Craighead et al., Am J Physiol Heart Circ Physiol (PMID: 37682232)',
+        pmid: '37682232',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/37682232/'
+      }
+    ],
+    levlScoreOptimal: '+4.8 LEVL',
+    levlScoreBeginner: '+3.2 LEVL',
+    curveKey: 'imst_handgrip_bp_reduction',
+    curveSpec: {
+      id: 'newsletter_modality_imst_bp',
+      tabLabel: '🫀 -9 mmHg Systolic BP',
+      title: 'Resistive Breath Training (IMST): 6-Week Blood Pressure & Nitric Oxide Curve',
+      subtitle: '5 Mins/Day Resistive Inhales (75% Max Effort) • +45% Artery Flexibility (FMD)',
+      yAxisLabel: 'Systolic BP (mmHg)',
+      yAxisTicks: ['136 mmHg', '127 mmHg (-9)', '120 mmHg'],
+      xAxisLabels: ['Baseline', 'Week 1', 'Week 2', 'Week 4', 'Week 6 (-9 mmHg)', 'Week 8+ (Retained)'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 135, label: 'ENDOTHELIAL SHEAR PRIME', tint: 'cyan' },
+        { x: 187, width: 175, label: 'NO SURGE (+45% FMD)', tint: 'emerald' },
+        { x: 362, width: 163, label: '-9 mmHg BP & RETENTION', tint: 'amber' }
+      ],
+      solidCurve: {
+        label: '5-Min/Day High-Resistance IMST (-9 mmHg Systolic Blood Pressure)',
+        path: 'M 52,38 C 125,48 195,78 275,112 C 345,138 415,148 525,152',
+        areaPath:
+          'M 52,38 C 125,48 195,78 275,112 C 345,138 415,148 525,152 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 195,78 C 275,112 345,138 415,148'
+      },
+      secondaryCurve: {
+        label: 'Endothelial Nitric Oxide (eNOS) & Flow-Mediated Dilation (+45% FMD)',
+        path: 'M 52,148 C 125,132 195,95 275,62 C 345,38 415,28 525,24',
+        style: 'crossover_partner'
+      },
+      nodes: [
+        {
+          x: 52,
+          y: 38,
+          curve: 'solid',
+          badge: '💨 30 Resistive Breaths',
+          valueTag: '75% PImax (5 Min)',
+          mechanismDetail:
+            'Inhaling strongly against calibrated resistance creates chest pressure swings that drive brisk arterial shear waves.'
+        },
+        {
+          x: 275,
+          y: 62,
+          curve: 'secondary',
+          badge: '🧪 Nitric Oxide Boost',
+          valueTag: '+45% FMD Dilation',
+          mechanismDetail:
+            'Shear stress activates endothelial nitric oxide synthase (eNOS), boosting nitric oxide bioavailability and cerebrovascular reactivity.'
+        },
+        {
+          x: 475,
+          y: 150,
+          curve: 'solid',
+          badge: '📉 Week 6 Clinical Drop',
+          valueTag: '-9.0 mmHg SBP',
+          mechanismDetail:
+            'Randomized JAHA trial showed -9 mmHg systolic BP reduction at Week 6, with ~75% retained 6 weeks after cessation.'
+        }
+      ],
+      citation: {
+        study: 'Craighead et al., J Am Heart Assoc (2021) & AJP Heart (2023)',
+        pmid: '34184544',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/34184544/',
+        keyMetric: '-9.0 mmHg Systolic Blood Pressure & +45% Endothelial Dilation in 5 Min/Day'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Technique & Pressure Calibration',
+        window: 'Weeks 1 to 2',
+        detail:
+          'Establish maximal inspiratory pressure (PImax) and complete 30 smooth breaths daily at 55% ramping toward 75%.'
+      },
+      {
+        phase: 'Phase 2: Nitric Oxide & BP Drop',
+        window: 'Weeks 3 to 5',
+        detail:
+          'Endothelial nitric oxide bioavailability rises while morning resting systolic blood pressure trends down 4 to 7 mmHg.'
+      },
+      {
+        phase: 'Phase 3: Peak Vascular Remodeling',
+        window: 'Weeks 6 to 8+',
+        detail:
+          'Full -9 mmHg systolic reduction and +45% arterial dilation plateau, with durable benefit even on a 3×/week maintenance cadence.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Heart Health', score: 95, effectStat: '-9 mmHg SBP & +45% Artery Dilation', color: '#10b981' },
+      { vectorName: 'Brain Longevity', score: 85, effectStat: 'Higher Cerebrovascular Reactivity', color: '#06b6d4' },
+      { vectorName: 'Cellular Longevity', score: 74, effectStat: 'Lower Vascular Oxidative Stress', color: '#38bdf8' },
+      { vectorName: 'Chronic Inflammation', score: 70, effectStat: 'Suppresses Endothelial Adhesion', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Calibrate Inspiratory Trainer Resistance',
+        timingAndFrequency: 'Morning (Seated) • Week 1 Setup',
+        optimalDoseBadge: '75% Max Inspiratory Pressure (PImax)',
+        beginnerDoseBadge: '55% PImax Ramp in Week 1',
+        optimalInstruction:
+          'Sit upright with a calibrated inspiratory muscle trainer (such as a mechanical threshold or electronic POWERbreathe device) and set resistance to 75% of your measured maximal inspiratory pressure (PImax).',
+        beginnerInstruction:
+          'Start at 50% to 55% resistance during Week 1 while learning crisp diaphragmatic inhalation without neck tension, then increase to 65% in Week 2 and 75% in Week 3.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Execute 5 Sets of 6 Crisp Resisted Inhales',
+        timingAndFrequency: 'Morning or Midday Break • 5–6×/Week',
+        optimalDoseBadge: '30 Breaths Total (5 × 6, 1-Min Rest)',
+        beginnerDoseBadge: '20–30 Breaths @ Moderate Resistance',
+        optimalInstruction:
+          'Pull a fast, deep breath inward against the valve over ~2 seconds, then exhale gently and completely without resistance. Complete 5 sets of 6 breaths with 60 seconds of quiet breathing between sets (about 5 minutes total).',
+        beginnerInstruction:
+          'Take 3 to 4 slow recovery breaths between each resisted inhale if you feel mild lightheadedness, keeping sets calm and unhurried.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Log Weekly Seated Blood Pressure Trends',
+        timingAndFrequency: 'Sunday Morning Pre-Caffeine • Weekly',
+        optimalDoseBadge: '2× Cuff Readings After 5-Min Rest',
+        beginnerDoseBadge: 'Weekly Morning BP Baseline',
+        optimalInstruction:
+          'Measure seated upper-arm blood pressure twice (1 minute apart) before morning coffee each week to track systolic downward drift alongside resting heart rate.',
+        beginnerInstruction:
+          'Record a baseline blood pressure average during Week 1 before adjusting resistance so you can clearly observe your 6-week change.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Transition to Maintenance After Week 6',
+        timingAndFrequency: 'Weeks 7+ • 3–6×/Week',
+        optimalDoseBadge: '3–6×/Wk @ 75% PImax',
+        beginnerDoseBadge: '3×/Wk Maintenance Habit',
+        optimalInstruction:
+          'After completing the 6-week induction block, maintain 3 to 6 five-minute sessions weekly; Craighead et al. showed roughly 75% of the blood-pressure drop persists even 6 weeks after stepping down frequency.',
+        beginnerInstruction:
+          'Lock in a sustainable 3-day-per-week morning routine paired with brisk walking or Zone 2 cardio.'
+      }
+    ],
+    beginnerScalingNote:
+      'Start at 50% to 55% resistance for the first 7 days so your diaphragm and ribcage adapt comfortably before stepping up to the 75% clinical trial target in Week 3.',
+    cautions:
+      'Avoid high-resistance IMST if you have a history of spontaneous pneumothorax, recent thoracic or eye surgery, perforated eardrum, active severe asthma exacerbation, or unrepaired aortic aneurysm. Stop immediately if dizziness or chest pain occurs.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  closingParagraph:
+    'From silencing chronic cGAS-STING brain alarms to recharge amyloid-clearing microglia in Nature and tuning methionine salvage in Cell to reverse stiff aging hearts, to uncovering 14-week post-hypertension immune memory in Nature Cardiovascular Research, decoding 24-month human calorie restriction across 177 CALERIE adults, and proving olive-oil ligstroside boosts PRDX1 antioxidant defense to 327.9 percent in Aging Cell, longevity science is locking onto actionable cellular switches. By pairing the ApoB & Endothelial Vascular Reversal Protocol (including 30 mL daily polyphenol-rich extra virgin olive oil) with five minutes a day of high-resistance IMST breath training, you can protect your arteries, heart, and brain today while clinical rejuvenation therapies accelerate closer.',
+  aboutLevlParagraph:
+    'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
+}
+
 export const OUTPACE_AGING_ISSUES: OutpaceAgingIssue[] = [
+  OUTPACE_AGING_ISSUE_05,
   OUTPACE_AGING_ISSUE_04,
   OUTPACE_AGING_ISSUE_03,
   OUTPACE_AGING_ISSUE_02,
