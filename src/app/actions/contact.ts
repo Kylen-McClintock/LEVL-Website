@@ -9,12 +9,11 @@ export async function sendPartnerEmail(formData: {
   message: string;
 }) {
   try {
-    // Use hardcoded key for sandbox as seen in actions.ts
-    const resendApiKey = process.env.RESEND_API_KEY || 're_9NzQCJPJ_3L3vDgUYWTUFHJ9ZMsmFdXnK';
+    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
     
     if (!resendApiKey) {
-      console.warn("RESEND_API_KEY is not set. Simulating email send for:", formData);
-      return { success: true, message: "Email simulated (no API key)" };
+      console.error("RESEND_API_KEY is not configured.");
+      return { success: false, error: "Email service is temporarily unavailable. Please try again shortly." };
     }
 
     const resend = new Resend(resendApiKey);

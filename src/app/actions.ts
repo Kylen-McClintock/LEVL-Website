@@ -2,8 +2,7 @@
 
 import { Resend } from 'resend';
 
-const resend = new Resend('re_9NzQCJPJ_3L3vDgUYWTUFHJ9ZMsmFdXnK');
-const AUDIENCE_ID = '442c6812-7d1d-44c2-866f-922b4d8f5349';
+const DEFAULT_AUDIENCE_ID = '442c6812-7d1d-44c2-866f-922b4d8f5349';
 
 export async function subscribeUser(formData: FormData) {
     const email = formData.get('email') as string;
@@ -12,12 +11,21 @@ export async function subscribeUser(formData: FormData) {
         return { success: false, message: 'Email is required' };
     }
 
+    const resendApiKey = (process.env.RESEND_API_KEY || '').trim();
+    if (!resendApiKey) {
+        console.error('RESEND_API_KEY is not configured');
+        return { success: false, message: 'Email service is temporarily unavailable. Please try again shortly.' };
+    }
+
+    const audienceId = (process.env.RESEND_AUDIENCE_ID || DEFAULT_AUDIENCE_ID).trim();
+    const resend = new Resend(resendApiKey);
+
     try {
         // 1. Add to Audience (Capture)
         await resend.contacts.create({
             email: email,
             unsubscribed: false,
-            audienceId: AUDIENCE_ID,
+            audienceId,
         });
 
         // 2. Send Notification to Kylen
