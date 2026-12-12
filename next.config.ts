@@ -29,6 +29,18 @@ const nextConfig: NextConfig = {
       ],
       fallback: [
         {
+          source: '/whitepaper',
+          destination: 'https://2026-levl-protocols-app.vercel.app/app/whitepaper/',
+        },
+        {
+          source: '/whitepaper/',
+          destination: 'https://2026-levl-protocols-app.vercel.app/app/whitepaper/',
+        },
+        {
+          source: '/whitepaper/:path*',
+          destination: 'https://2026-levl-protocols-app.vercel.app/app/whitepaper/:path*',
+        },
+        {
           source: '/app/:path+/',
           destination: 'https://2026-levl-protocols-app.vercel.app/app/:path+',
         },
