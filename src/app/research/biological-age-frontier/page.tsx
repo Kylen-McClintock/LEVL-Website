@@ -16,7 +16,7 @@ const inter = Inter({
 });
 
 const ARTICLE_TITLE =
-  "The Biological Age Frontier: Benchmarking 40 Clinical Clocks & Consumer Tests";
+  "Which Biological Age Tests Actually Work? Benchmarking 40 Clocks, Blood Panels & Wearables";
 const ARTICLE_DESCRIPTION =
   "Why accurate, accessible biological age clocks are essential for verifying longevity protocols and reaching Longevity Escape Velocity—plus an FDA-NIH BEST benchmark of 40 clinical and consumer tests you can explore locally in your browser.";
 const ARTICLE_URL = "https://www.levlhealth.com/research/biological-age-frontier/";
@@ -493,15 +493,15 @@ export default function BiologicalAgeFrontierArticlePage() {
 
             <h1
               className="bio-h1 mb-5"
-              style={{ fontSize: "clamp(2.25rem, 1.5rem + 3vw, 3.75rem)" }}
+              style={{ fontSize: "clamp(2.125rem, 1.4rem + 2.6vw, 3.25rem)" }}
             >
-              The Biological Age Frontier
+              Which Biological Age Tests Actually Work?
             </h1>
 
             <p className="bio-deck text-lg sm:text-[1.2rem] mb-6">
-              Why accurate, accessible biological age clocks are essential to
-              verifying longevity protocols—and how 40 clinical and consumer
-              tests actually compare.
+              Benchmarking 40 clocks, blood panels, and wearables—why accurate,
+              accessible biological age tests are essential to verifying
+              longevity protocols, and how they actually compare.
             </p>
 
             <div className="bio-meta flex flex-wrap items-center gap-x-3.5 gap-y-2 text-[0.84rem]">
