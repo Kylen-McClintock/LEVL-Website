@@ -11,6 +11,10 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useNewsletterSubscriptionState } from "@/components/newsletter/NewsletterSignupWidget";
+import {
+  HONEYPOT_CONTAINER_STYLE,
+  useNewsletterSubmit,
+} from "@/lib/newsletter/clientSubscribe";
 
 interface NewsletterCtaCardProps {
   source?: string;
@@ -43,7 +47,9 @@ export function NewsletterCtaCard({
   const { isSubscribed, subscribedEmail, hydrated, markSubscribed } =
     useNewsletterSubscriptionState();
 
+  const { submit } = useNewsletterSubmit();
   const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
   const [hasBlurred, setHasBlurred] = useState(false);
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "error"
@@ -103,25 +109,17 @@ export function NewsletterCtaCard({
     setErrorMessage("");
 
     try {
-      const res = await fetch("/api/newsletter/subscribe/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: trimmed,
-          source,
-          issueSlug: "latest",
-        }),
+      await submit({
+        email: trimmed,
+        source,
+        issueSlug: "latest",
+        company,
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.ok === false) {
-        throw new Error(
-          data.message || "Could not complete signup. Please try again."
-        );
-      }
 
       markSubscribed(trimmed);
       setStatus("success");
       setEmail("");
+      setCompany("");
       setHasBlurred(false);
     } catch (err: unknown) {
       setStatus("error");
@@ -274,15 +272,26 @@ export function NewsletterCtaCard({
           </div>
         ) : (
           <form
-            method="POST"
-            action="/api/newsletter/subscribe/"
             onSubmit={handleSubmit}
             noValidate
             aria-labelledby={headingId}
             className="space-y-3"
           >
-            <input type="hidden" name="source" value={source} />
-            <input type="hidden" name="issueSlug" value="latest" />
+            <div aria-hidden="true" style={HONEYPOT_CONTAINER_STYLE}>
+              <label htmlFor={`${inputId}-company`}>Company website</label>
+              <input
+                id={`${inputId}-company`}
+                name="company"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                spellCheck={false}
+                data-1p-ignore="true"
+                data-lpignore="true"
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+              />
+            </div>
 
             <div className="space-y-1.5">
               <label

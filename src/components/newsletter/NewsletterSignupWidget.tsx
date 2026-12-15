@@ -2,6 +2,10 @@
 
 import React, { useState, useEffect, useId, useCallback } from 'react'
 import { Mail, CheckCircle2, Sparkles, ArrowRight, AlertCircle } from 'lucide-react'
+import {
+  HONEYPOT_CONTAINER_STYLE,
+  useNewsletterSubmit
+} from '@/lib/newsletter/clientSubscribe'
 
 const STORAGE_KEY = 'levl_newsletter_subscribed_email'
 const SUBSCRIBED_EVENT = 'levl_newsletter_subscribed'
@@ -129,8 +133,8 @@ export function NewsletterHeaderSubscribeButton({
 export default function NewsletterSignupBanner({
   isLightMode = false,
   variant = 'hero',
-  issueSlug = 'edition-1',
-  source = 'newsletter_web'
+  issueSlug = 'latest',
+  source = 'newsletter_catalog_hero'
 }: {
   isLightMode?: boolean
   variant?: 'hero' | 'closing'
@@ -142,7 +146,9 @@ export default function NewsletterSignupBanner({
   const { isSubscribed, subscribedEmail, hydrated, markSubscribed, clearSubscribed } =
     useNewsletterSubscriptionState()
 
+  const { submit } = useNewsletterSubmit()
   const [email, setEmail] = useState('')
+  const [company, setCompany] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
   const [forceShowForm, setForceShowForm] = useState(false)
@@ -185,23 +191,17 @@ export default function NewsletterSignupBanner({
     setErrorMessage('')
 
     try {
-      const res = await fetch('/api/newsletter/subscribe/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: trimmed,
-          source,
-          issueSlug
-        })
+      await submit({
+        email: trimmed,
+        source,
+        issueSlug,
+        company
       })
-      const data = await res.json().catch(() => ({}))
-      if (!res.ok || data.ok === false) {
-        throw new Error(data.message || 'Could not complete signup. Please try again.')
-      }
 
       markSubscribed(trimmed)
       setStatus('success')
       setEmail('')
+      setCompany('')
       setForceShowForm(false)
     } catch (err: unknown) {
       setStatus('error')
@@ -294,12 +294,25 @@ export default function NewsletterSignupBanner({
         </div>
       ) : (
         <form
-          method="POST"
-          action="/api/newsletter/subscribe/"
           onSubmit={handleSubmit}
           noValidate
           className="space-y-2.5"
         >
+          <div aria-hidden="true" style={HONEYPOT_CONTAINER_STYLE}>
+            <label htmlFor={`${inputId}-company`}>Company website</label>
+            <input
+              id={`${inputId}-company`}
+              name="company"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              spellCheck={false}
+              data-1p-ignore="true"
+              data-lpignore="true"
+              value={company}
+              onChange={(e) => setCompany(e.target.value)}
+            />
+          </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <label
               htmlFor={inputId}
