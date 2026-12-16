@@ -205,11 +205,16 @@ interface ModalityAppletCardSpec {
   id: string;
   emoji: string;
   title: string;
+  mobileTitle: string;
   subtitle: string;
   detailsPlain: string;
   detailsScience: string;
   badges: string[];
   slug: ShowcaseSlug;
+  /** Filename (without .png) in /images/app-showcase/ for Zen Mode; omit if applet has no Zen Mode */
+  zenImage?: string;
+  /** Left offset (%) of the in-screenshot ✨ Zen pill when in Standard Mode */
+  zenButtonLeftPct?: number;
   caption: string;
   hasVideo?: boolean;
 }
@@ -219,6 +224,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "breathwork",
     emoji: "🌬️",
     title: "Guided Breathwork",
+    mobileTitle: "Breathwork",
     subtitle: "4-7-8 Zen · Cyclic Sigh · Box",
     detailsPlain:
       "Tap Zen Mode to fade out every button and breathe with a warm, blue-light-free Silk Lotus for 4-7-8 sleep (4s in · 7s hold · 8s out)—or switch to Cyclic Sighing for a fast daytime stress brake. Syncs live to your watch.",
@@ -230,6 +236,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Zero Blue Light at Night",
     ],
     slug: "applet-breathwork",
+    zenImage: "applet-breathwork-cyclic-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Guided Breathwork • Live 4-7-8 Zen Mode (Phone) & Synced Watch",
     hasVideo: true,
@@ -238,6 +246,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "fasting",
     emoji: "⏳",
     title: "24h Fasting & Autophagy",
+    mobileTitle: "24h Fasting",
     subtitle: "12:12 → 20:4 · Ketosis Dial",
     detailsPlain:
       "A clean 24-hour clock tied to your real dinner and breakfast times—showing exactly when your body shifts into fat-burning and deep cellular cleanup, with one-tap ±30m adjustments.",
@@ -249,6 +258,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "12:12 · 14:10 · 16:8 · 18:6 · 20:4",
     ],
     slug: "applet-fasting",
+    zenImage: "applet-fasting-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Celestial 24h Fasting & Autophagy • Live Metabolic Stage Dial",
   },
@@ -256,6 +267,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "thermal",
     emoji: "🧊",
     title: "Cold Plunge Timer",
+    mobileTitle: "Cold Plunge",
     subtitle: "39°F–55°F · Shock Gate",
     detailsPlain:
       "Dial in your exact water temperature for plunge or cold shower. Marks the first 60-second gasp hurdle so you stay calm, estimates your mood/focus lift, and tallies your weekly 11-minute goal.",
@@ -267,6 +279,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "11m/wk Søberg Credit Tracker",
     ],
     slug: "applet-thermal",
+    zenImage: "applet-thermal-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Cold Water Immersion • 60s Shock Gate & Søberg Credit Applet",
   },
@@ -274,6 +288,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "sauna",
     emoji: "🔥",
     title: "Finnish Dry Sauna",
+    mobileTitle: "Finnish Sauna",
     subtitle: "180°F · Core Temp & HSP-70",
     detailsPlain:
       "Works for dry Finnish, infrared, and steam saunas. Estimates how warm your core gets, lights up the cellular-repair mark around 16 minutes, and tells you how much water and sodium to replace.",
@@ -285,6 +300,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Sweat & Electrolyte Loss Est.",
     ],
     slug: "applet-sauna",
+    zenImage: "applet-sauna-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Finnish Dry Sauna • Live Core Temp & HSP-70 Milestone Applet",
   },
@@ -292,6 +309,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "sunlight",
     emoji: "☀️",
     title: "Morning Sunlight",
+    mobileTitle: "Morning Sun",
     subtitle: "Solar Arc · Live Sky Lux",
     detailsPlain:
       "Reads your real sky brightness so you get the exact outdoor minutes you need—5 minutes on a bright morning, up to 30 when overcast—and predicts tonight's ideal sleepiness window.",
@@ -303,6 +321,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Est. Melatonin Onset Timer",
     ],
     slug: "applet-sunlight",
+    zenImage: "applet-sunlight-zen",
+    zenButtonLeftPct: 60.5,
     caption:
       "Morning Sunlight Viewing • Live Solar Arc & ipRGC Dose Meter",
   },
@@ -310,6 +330,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "redlight",
     emoji: "🔴",
     title: "Red Light (660 / 850nm)",
+    mobileTitle: "Red Light",
     subtitle: "Mask & Panel · Biphasic Curve",
     detailsPlain:
       "Pick your LED mask or panel distance and whether you're targeting skin or deeper joints. Shows the exact sweet-spot timer so you don't under- or over-do a session.",
@@ -321,6 +342,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Biphasic Complex IV Curve",
     ],
     slug: "applet-redlight",
+    zenImage: "applet-redlight-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Red Light Therapy • Photobiomodulation Irradiance & Dose Curve",
   },
@@ -328,6 +351,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "hiit",
     emoji: "🫀",
     title: "Norwegian 4×4 HIIT",
+    mobileTitle: "Norwegian 4×4",
     subtitle: "4×4m Zone 5 · VO₂ Max",
     detailsPlain:
       "Paces the gold-standard heart-fitness workout: four 4-minute hard pushes with 3-minute easy recoveries, displaying your target heart rate and how hard it should feel.",
@@ -339,6 +363,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Est. VO₂ Max & Strain",
     ],
     slug: "applet-hiit",
+    zenImage: "applet-hiit-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Norwegian 4×4 VO2 Max HIIT Pacer • 4×4m Zone 5 Interval Companion",
   },
@@ -346,6 +372,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "zone2",
     emoji: "🚴",
     title: "Zone 2 Cardio Pacer",
+    mobileTitle: "Zone 2 Cardio",
     subtitle: "FatMax · Talk-Test Lock",
     detailsPlain:
       "Keeps your walk, bike, ruck, jog, row, or stair session in the easy conversational sweet spot that builds stamina and cellular energy—tap Gasping or Too Easy to auto-tune your pace.",
@@ -357,6 +384,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Conversational Talk-Test Lock",
     ],
     slug: "applet-zone2",
+    zenImage: "applet-zone2-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Zone 2 Mitochondrial Base Cardio • FatMax Corridor & Talk-Test",
   },
@@ -364,6 +393,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "centenarian",
     emoji: "🏋️",
     title: "Centenarian Strength",
+    mobileTitle: "Strength",
     subtitle: "4-Pillar Longevity Circuit",
     detailsPlain:
       "Four practical longevity moves—dead hang, farmer's carry, squat hold, and single-leg balance—with targets tailored to your age so you stay strong and steady decades from now.",
@@ -375,6 +405,8 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
       "Age-Calibrated Hold Targets",
     ],
     slug: "applet-centenarian",
+    zenImage: "applet-centenarian-zen",
+    zenButtonLeftPct: 49.5,
     caption:
       "Centenarian Decathlon Strength • 4-Pillar Longevity Circuit",
   },
@@ -382,6 +414,7 @@ const MODALITY_APPLETS: ModalityAppletCardSpec[] = [
     id: "peptide",
     emoji: "💉",
     title: "Peptide Reconstitution",
+    mobileTitle: "Peptide Mix",
     subtitle: "U-100 Syringe · 8-Zone Map",
     detailsPlain:
       "Removes the guesswork from mixing math. Enter vial strength, water volume, and target dose to see the exact mark on a 30U, 50U, or 100U syringe—plus a tracker for rotating sites.",
@@ -688,9 +721,10 @@ export default function LevlAppShowcasePage() {
 
   // Section 3 (#modality-applets): 10 Interactive Modality Execution Applets
   const [activeAppletId, setActiveAppletId] = useState<string>("breathwork");
-  const [breathworkVariant, setBreathworkVariant] = useState<
-    "478-zen" | "cyclic"
-  >("478-zen");
+  const [breathworkVariant, setBreathworkVariant] = useState<"478" | "cyclic">(
+    "478"
+  );
+  const [appletZenMode, setAppletZenMode] = useState<boolean>(true);
   const breathPhoneVideoRef = useRef<HTMLVideoElement | null>(null);
 
   // Section 4 (#core-intelligence): 6 Core Longevity Intelligence Cards (Default: 'longevity-score')
@@ -827,6 +861,49 @@ export default function LevlAppShowcasePage() {
   const activeAppletSpec =
     MODALITY_APPLETS.find((a) => a.id === activeAppletId) ||
     MODALITY_APPLETS[0];
+
+  const isBreathwork = activeAppletSpec.id === "breathwork";
+  const activeAppletHasZen = Boolean(activeAppletSpec.zenImage);
+  const isAppletShowingZen = activeAppletHasZen && appletZenMode;
+
+  const activeAppletSrc = isBreathwork
+    ? breathworkVariant === "478"
+      ? isAppletShowingZen
+        ? `/images/app-showcase/breathwork-478-zen-poster.png?v=${SHOWCASE_CACHE_BUST}`
+        : `/images/app-showcase/applet-breathwork-478-standard.png?v=${SHOWCASE_CACHE_BUST}`
+      : isAppletShowingZen
+        ? `/images/app-showcase/applet-breathwork-cyclic-zen.png?v=${SHOWCASE_CACHE_BUST}`
+        : getShowcaseImage("applet-breathwork", previewTheme)
+    : isAppletShowingZen && activeAppletSpec.zenImage
+      ? `/images/app-showcase/${activeAppletSpec.zenImage}.png?v=${SHOWCASE_CACHE_BUST}`
+      : getShowcaseImage(activeAppletSpec.slug, previewTheme);
+
+  const activeAppletVideoSrc = isBreathwork
+    ? breathworkVariant === "478" && isAppletShowingZen
+      ? `/videos/app-showcase/breathwork-478-zen.mp4?v=${SHOWCASE_CACHE_BUST}`
+      : breathworkVariant === "cyclic" && !isAppletShowingZen
+        ? `/videos/app-showcase/breathwork-cyclic-live.mp4?v=${SHOWCASE_CACHE_BUST}`
+        : undefined
+    : undefined;
+
+  const activeAppletZenLeftPct =
+    isBreathwork && breathworkVariant === "cyclic"
+      ? 60.5
+      : activeAppletSpec.zenButtonLeftPct ?? 49.5;
+
+  const activeAppletCaption = isBreathwork
+    ? breathworkVariant === "478"
+      ? isAppletShowingZen
+        ? "4-7-8 Sleep Breathwork • Zen Mode + Synced Apple Watch"
+        : "4-7-8 Sleep Breathwork • Tap ✨ Zen for Pure Visuals"
+      : isAppletShowingZen
+        ? "Cyclic Sighing • Zen Mode (Tap Screen to Exit)"
+        : "Cyclic Sighing • Live Luminous Pacer"
+    : isAppletShowingZen
+      ? `${activeAppletSpec.title} • Zen Mode (Tap Screen to Exit)`
+      : activeAppletHasZen
+        ? `${activeAppletSpec.title} • Tap ✨ Zen Inside Phone`
+        : activeAppletSpec.caption;
 
   const activeIntelSpec =
     CORE_INTELLIGENCE_CARDS.find((c) => c.id === activeIntelId) ||
@@ -1797,8 +1874,8 @@ export default function LevlAppShowcasePage() {
                 </h2>
               </div>
 
-              {/* 2x4 Compact Applet Selector Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {/* 2-Wide Compact Applet Selector Grid (Mobile & Desktop) */}
+              <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                 {MODALITY_APPLETS.map((applet) => {
                   const isSelected = applet.id === activeAppletId;
                   return (
@@ -1806,7 +1883,7 @@ export default function LevlAppShowcasePage() {
                       key={applet.id}
                       type="button"
                       onClick={() => setActiveAppletId(applet.id)}
-                      className="p-3 sm:p-3.5 rounded-2xl border text-left flex items-center justify-between gap-2.5 transition-all cursor-pointer hover:scale-[1.01]"
+                      className="p-2.5 sm:p-3.5 rounded-xl sm:rounded-2xl border text-left flex items-center justify-between gap-1.5 sm:gap-2.5 transition-all cursor-pointer hover:scale-[1.01] min-w-0"
                       style={{
                         backgroundColor: isSelected
                           ? isDark
@@ -1821,18 +1898,21 @@ export default function LevlAppShowcasePage() {
                           : "none",
                       }}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
-                        <span className="text-xl leading-none shrink-0">
+                      <span className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <span className="text-base sm:text-xl leading-none shrink-0">
                           {applet.emoji}
                         </span>
                         <span className="min-w-0">
-                          <span className="flex items-center gap-1.5">
-                            <span className="block font-extrabold text-xs sm:text-sm tracking-tight truncate">
+                          <span className="flex items-center gap-1 sm:gap-1.5 min-w-0">
+                            <span className="sm:hidden block font-extrabold text-[11.5px] leading-tight tracking-tight truncate">
+                              {applet.mobileTitle}
+                            </span>
+                            <span className="hidden sm:block font-extrabold text-sm tracking-tight truncate">
                               {applet.title}
                             </span>
                             {applet.hasVideo && (
                               <span
-                                className={`text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded-full border shrink-0 leading-none ${
+                                className={`text-[8.5px] sm:text-[9px] font-mono font-bold uppercase px-1 sm:px-1.5 py-0.5 rounded-full border shrink-0 leading-none ${
                                   isDark
                                     ? "bg-amber-400/18 text-amber-300 border-amber-400/35"
                                     : "bg-amber-100 text-amber-800 border-amber-500/35"
@@ -1843,7 +1923,7 @@ export default function LevlAppShowcasePage() {
                             )}
                           </span>
                           <span
-                            className="block text-[11px] font-mono truncate"
+                            className="block text-[9.5px] sm:text-[11px] font-mono truncate mt-0.5 sm:mt-0"
                             style={{ color: tokens.accentCyan }}
                           >
                             {applet.subtitle}
@@ -1851,7 +1931,7 @@ export default function LevlAppShowcasePage() {
                         </span>
                       </span>
                       <span
-                        className={`w-2 h-2 rounded-full shrink-0 ${
+                        className={`hidden sm:block w-2 h-2 rounded-full shrink-0 ${
                           isSelected ? "bg-sky-400" : "bg-white/15"
                         }`}
                       />
@@ -1906,86 +1986,154 @@ export default function LevlAppShowcasePage() {
               </div>
             </div>
 
-            {/* Right 6 Cols: Prominent Synced <RealPhoneFrame /> (+ Live 4-7-8 Zen & Synced Watch Video) */}
+            {/* Right 6 Cols: Prominent Synced <RealPhoneFrame /> (+ Live 4-7-8 Zen, Synced Watch & Global Zen Toggle) */}
             <div className="lg:col-span-6 flex flex-col items-center">
-              {activeAppletSpec.id === "breathwork" && (
-                <div
-                  className="inline-flex items-center gap-1 p-1 rounded-full border mb-3 text-[11px] font-mono font-bold"
-                  style={{
-                    backgroundColor: tokens.cardBg,
-                    borderColor: tokens.cardBorder,
-                  }}
-                >
+              <div className="flex flex-wrap items-center justify-center gap-2 mb-3">
+                {isBreathwork && (
+                  <div
+                    className="inline-flex items-center gap-1 p-1 rounded-full border text-[11px] font-mono font-bold"
+                    style={{
+                      backgroundColor: tokens.cardBg,
+                      borderColor: tokens.cardBorder,
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setBreathworkVariant("478")}
+                      aria-pressed={breathworkVariant === "478"}
+                      className={`px-3 py-1 rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                        breathworkVariant === "478"
+                          ? "bg-amber-400 text-slate-950 shadow-sm"
+                          : "opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={`w-1.5 h-1.5 rounded-full ${
+                          breathworkVariant === "478"
+                            ? "bg-slate-950"
+                            : "bg-amber-400"
+                        }`}
+                      />
+                      <span>4-7-8 + Watch</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setBreathworkVariant("cyclic")}
+                      aria-pressed={breathworkVariant === "cyclic"}
+                      className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
+                        breathworkVariant === "cyclic"
+                          ? "bg-sky-400 text-slate-950 shadow-sm"
+                          : "opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      Cyclic Sighing
+                    </button>
+                  </div>
+                )}
+
+                {activeAppletHasZen ? (
                   <button
                     type="button"
-                    onClick={() => setBreathworkVariant("478-zen")}
-                    aria-pressed={breathworkVariant === "478-zen"}
-                    className={`px-3 py-1 rounded-full transition-all cursor-pointer inline-flex items-center gap-1.5 ${
-                      breathworkVariant === "478-zen"
-                        ? "bg-amber-400 text-slate-950 shadow-sm"
-                        : "opacity-75 hover:opacity-100"
+                    role="switch"
+                    aria-checked={appletZenMode}
+                    onClick={() => setAppletZenMode((z) => !z)}
+                    className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border text-[11px] font-mono font-bold transition-all cursor-pointer ${
+                      appletZenMode
+                        ? isDark
+                          ? "bg-cyan-400/18 border-cyan-300/55 text-cyan-200 shadow-[0_0_18px_-4px_rgba(34,211,238,0.45)]"
+                          : "bg-slate-900 border-slate-900 text-white shadow-sm"
+                        : "opacity-85 hover:opacity-100"
                     }`}
+                    style={
+                      !appletZenMode
+                        ? {
+                            backgroundColor: tokens.cardBg,
+                            borderColor: tokens.cardBorder,
+                          }
+                        : undefined
+                    }
                   >
+                    <Sparkles
+                      className={`w-3.5 h-3.5 ${
+                        appletZenMode ? "text-cyan-300" : "opacity-70"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span>Zen Mode</span>
                     <span
                       aria-hidden="true"
-                      className={`w-1.5 h-1.5 rounded-full ${
-                        breathworkVariant === "478-zen"
-                          ? "bg-slate-950"
-                          : "bg-amber-400"
+                      className={`relative inline-flex h-4 w-7 items-center rounded-full transition-colors ${
+                        appletZenMode
+                          ? "bg-cyan-400"
+                          : isDark
+                            ? "bg-white/15"
+                            : "bg-slate-300"
                       }`}
-                    />
-                    <span>4-7-8 Zen + Watch</span>
+                    >
+                      <span
+                        className={`inline-block h-3 w-3 rounded-full bg-white shadow transition-transform ${
+                          appletZenMode ? "translate-x-3.5" : "translate-x-0.5"
+                        }`}
+                      />
+                    </span>
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => setBreathworkVariant("cyclic")}
-                    aria-pressed={breathworkVariant === "cyclic"}
-                    className={`px-3 py-1 rounded-full transition-all cursor-pointer ${
-                      breathworkVariant === "cyclic"
-                        ? "bg-sky-400 text-slate-950 shadow-sm"
-                        : "opacity-75 hover:opacity-100"
-                    }`}
+                ) : (
+                  <span
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-[10.5px] font-mono"
+                    style={{
+                      backgroundColor: tokens.cardBg,
+                      borderColor: tokens.cardBorder,
+                      color: tokens.textSecondary,
+                    }}
                   >
-                    Cyclic Sighing
-                  </button>
-                </div>
-              )}
+                    Dosing calculator · Full controls always visible
+                  </span>
+                )}
+              </div>
 
               <div className="relative flex flex-col items-center">
                 <RealPhoneFrame
-                  src={
-                    activeAppletSpec.id === "breathwork" &&
-                    breathworkVariant === "478-zen"
-                      ? `/images/app-showcase/breathwork-478-zen-poster.png?v=${SHOWCASE_CACHE_BUST}`
-                      : getShowcaseImage(activeAppletSpec.slug, previewTheme)
-                  }
-                  videoSrc={
-                    activeAppletSpec.id === "breathwork"
-                      ? breathworkVariant === "478-zen"
-                        ? `/videos/app-showcase/breathwork-478-zen.mp4?v=${SHOWCASE_CACHE_BUST}`
-                        : `/videos/app-showcase/breathwork-cyclic-live.mp4?v=${SHOWCASE_CACHE_BUST}`
-                      : undefined
-                  }
-                  videoBg="#07040a"
-                  videoRef={
-                    activeAppletSpec.id === "breathwork"
-                      ? breathPhoneVideoRef
-                      : undefined
-                  }
+                  src={activeAppletSrc}
+                  videoSrc={activeAppletVideoSrc}
+                  videoBg="#05070c"
+                  videoRef={isBreathwork ? breathPhoneVideoRef : undefined}
                   theme={previewTheme}
-                  alt={activeAppletSpec.caption}
-                  caption={
-                    activeAppletSpec.id === "breathwork"
-                      ? breathworkVariant === "478-zen"
-                        ? "4-7-8 Sleep Breathwork • Zen Mode + Synced Apple Watch"
-                        : "Cyclic Sighing • Live Luminous Pacer"
-                      : activeAppletSpec.caption
+                  alt={activeAppletCaption}
+                  caption={activeAppletCaption}
+                  overlay={
+                    activeAppletHasZen ? (
+                      isAppletShowingZen ? (
+                        <button
+                          type="button"
+                          onClick={() => setAppletZenMode(false)}
+                          aria-label="Exit Zen Mode"
+                          title="Tap anywhere to exit Zen Mode"
+                          className="absolute inset-0 z-10 w-full h-full cursor-pointer bg-transparent focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-cyan-300"
+                        />
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setAppletZenMode(true)}
+                          aria-label="Enter Zen Mode"
+                          title="Tap Zen to switch to Zen Mode"
+                          style={{
+                            left: `${activeAppletZenLeftPct}%`,
+                            top: "0.55%",
+                            width: "18.5%",
+                            height: "5.1%",
+                          }}
+                          className="absolute z-10 rounded-xl cursor-pointer bg-transparent ring-1 ring-cyan-300/35 hover:bg-cyan-300/15 hover:ring-2 hover:ring-cyan-300/85 hover:shadow-[0_0_14px_rgba(34,211,238,0.5)] focus-visible:ring-2 focus-visible:ring-cyan-300 transition-all"
+                        />
+                      )
+                    ) : undefined
                   }
                 />
 
                 {/* Synced Companion Apple Watch breathing in lockstep with 4-7-8 Zen */}
-                {activeAppletSpec.id === "breathwork" &&
-                  breathworkVariant === "478-zen" && (
+                {isBreathwork &&
+                  breathworkVariant === "478" &&
+                  isAppletShowingZen && (
                     <>
                       <div className="hidden sm:flex flex-col items-center absolute -right-12 lg:-right-8 xl:-right-14 bottom-16 z-20 pointer-events-none">
                         <WatchVideoFrame

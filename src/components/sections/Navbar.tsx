@@ -12,7 +12,7 @@ import { useFounder } from "@/context/FounderContext";
 
 const navLinks = [
     { name: "Science", href: "/#science" },
-    { name: "App", href: "/#app" },
+    { name: "App", href: "/app/" },
     { name: "About", href: "/about" },
     { name: "Learn", href: "/learn", hiddenOnMobile: true },
     { name: "Research", href: "/research" },

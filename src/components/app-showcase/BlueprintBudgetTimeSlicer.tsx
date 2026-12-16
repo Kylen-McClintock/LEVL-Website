@@ -11,217 +11,14 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { CopyMode, ShowcaseTheme } from "./IPhoneShowcaseFrame";
+import {
+  CREATOR_SLICER_STACKS,
+  type SlicerItem,
+  type SlicerStackId,
+} from "./protocolSlicerData";
 
 type BudgetTier = 0 | 100 | 300;
 type TimeTier = 15 | 45 | 90;
-type BlueprintSource = "Core" | "Sleep" | "Nutrition";
-
-interface BlueprintItem {
-  id: string;
-  name: string;
-  scienceTag: string;
-  plainTag: string;
-  sources: BlueprintSource[];
-  minutes: number; // active daily minutes (0 for passive/batched <1m oral intake)
-  timeLabel: string;
-  monthlyUsd: number; // estimated monthly cost above baseline groceries
-  weight: number; // sums strictly to 100 across the 17-item combined stack
-}
-
-/**
- * Combines 3 Bryan Johnson Blueprint pillars (Project Blueprint Core,
- * Blueprint Sleep Architecture, and Blueprint Nutrition & Stack) with
- * shared habits deduplicated. Weights sum strictly to 100.
- */
-const COMBINED_BLUEPRINT_ITEMS: BlueprintItem[] = [
-  {
-    id: "sleep-window",
-    name: "Consistent 8h Sleep & 65°F Room",
-    plainTag: "Deep repair anchor",
-    scienceTag: "Slow-wave & glymphatic clearance",
-    sources: ["Sleep", "Core"],
-    minutes: 0,
-    timeLabel: "Passive",
-    monthlyUsd: 0,
-    weight: 15,
-  },
-  {
-    id: "morning-sun",
-    name: "Morning Outdoor Sunlight",
-    plainTag: "Sets body clock & mood",
-    scienceTag: "ipRGC → SCN phase lock",
-    sources: ["Core", "Sleep"],
-    minutes: 10,
-    timeLabel: "10m",
-    monthlyUsd: 0,
-    weight: 10,
-  },
-  {
-    id: "meal-cutoff",
-    name: "3h Pre-Bed Meal Cutoff",
-    plainTag: "Better overnight recovery",
-    scienceTag: "Lowers sleeping RHR / preserves HRV",
-    sources: ["Sleep", "Nutrition"],
-    minutes: 0,
-    timeLabel: "Passive",
-    monthlyUsd: 0,
-    weight: 8,
-  },
-  {
-    id: "caffeine-delay",
-    name: "90m Caffeine Delay & Cutoff",
-    plainTag: "No 2 PM energy crash",
-    scienceTag: "Adenosine clearance window",
-    sources: ["Sleep"],
-    minutes: 0,
-    timeLabel: "Passive",
-    monthlyUsd: 0,
-    weight: 5,
-  },
-  {
-    id: "dim-lights",
-    name: "Dim Overhead Lights Pre-Bed",
-    plainTag: "Natural sleepiness",
-    scienceTag: "Protects melatonin onset (DLMO)",
-    sources: ["Sleep"],
-    minutes: 0,
-    timeLabel: "Passive",
-    monthlyUsd: 0,
-    weight: 5,
-  },
-  {
-    id: "wind-down-breath",
-    name: "4-7-8 Evening Wind-Down",
-    plainTag: "Calms racing thoughts",
-    scienceTag: "Parasympathetic downshift",
-    sources: ["Sleep"],
-    minutes: 5,
-    timeLabel: "5m",
-    monthlyUsd: 0,
-    weight: 5,
-  },
-  {
-    id: "zone2-strength",
-    name: "Zone 2 & Strength Base",
-    plainTag: "Heart, muscle & stamina",
-    scienceTag: "Mitochondria & axial loading",
-    sources: ["Core"],
-    minutes: 30,
-    timeLabel: "30m",
-    monthlyUsd: 0,
-    weight: 16,
-  },
-  {
-    id: "evoo",
-    name: "High-Polyphenol EVOO (30mL)",
-    plainTag: "Heart & inflammation staple",
-    scienceTag: ">500 mg/kg polyphenols · eNOS",
-    sources: ["Core", "Nutrition"],
-    minutes: 0,
-    timeLabel: "<1m",
-    monthlyUsd: 28,
-    weight: 5,
-  },
-  {
-    id: "creatine",
-    name: "Creatine Monohydrate (5g)",
-    plainTag: "Brain & muscle energy",
-    scienceTag: "Phosphocreatine ATP buffer",
-    sources: ["Core", "Nutrition"],
-    minutes: 0,
-    timeLabel: "<1m",
-    monthlyUsd: 10,
-    weight: 4,
-  },
-  {
-    id: "omega-d3",
-    name: "Omega-3 EPA/DHA + D3/K2",
-    plainTag: "Foundational lipids & bone",
-    scienceTag: "Omega-3 index >8%",
-    sources: ["Nutrition"],
-    minutes: 0,
-    timeLabel: "<1m",
-    monthlyUsd: 26,
-    weight: 3,
-  },
-  {
-    id: "mag-glycine",
-    name: "Magnesium + 3g Glycine",
-    plainTag: "Calmer sleep architecture",
-    scienceTag: "NMDA & thermal sleep onset",
-    sources: ["Sleep"],
-    minutes: 0,
-    timeLabel: "<1m",
-    monthlyUsd: 24,
-    weight: 2,
-  },
-  {
-    id: "hiit-mobility",
-    name: "4×4 HIIT & Mobility Add-On",
-    plainTag: "Full 60m Blueprint workout",
-    scienceTag: "VO₂ max & tendon remodeling",
-    sources: ["Core"],
-    minutes: 25,
-    timeLabel: "+25m",
-    monthlyUsd: 0,
-    weight: 6,
-  },
-  {
-    id: "post-meal-walk",
-    name: "Post-Meal Walk",
-    plainTag: "Steadies blood sugar",
-    scienceTag: "Non-insulin GLUT4 uptake",
-    sources: ["Nutrition"],
-    minutes: 10,
-    timeLabel: "10m",
-    monthlyUsd: 0,
-    weight: 4,
-  },
-  {
-    id: "super-veggie",
-    name: "Super Veggie & Nutty Pudding",
-    plainTag: "Daily high-fiber meals",
-    scienceTag: "Sulforaphane · 45g+ fiber · NRF2",
-    sources: ["Nutrition"],
-    minutes: 15,
-    timeLabel: "15m",
-    monthlyUsd: 120,
-    weight: 4,
-  },
-  {
-    id: "sauna-cold",
-    name: "Sauna & Cold Plunge",
-    plainTag: "Heat & cold recovery",
-    scienceTag: "HSP-70 & norepinephrine",
-    sources: ["Core"],
-    minutes: 20,
-    timeLabel: "20m",
-    monthlyUsd: 90,
-    weight: 4,
-  },
-  {
-    id: "red-light",
-    name: "Red Light Panel (660/850nm)",
-    plainTag: "Skin & joint light session",
-    scienceTag: "Complex IV photobiomodulation",
-    sources: ["Core"],
-    minutes: 10,
-    timeLabel: "10m",
-    monthlyUsd: 45,
-    weight: 2,
-  },
-  {
-    id: "extended-pills",
-    name: "Extended 30+ Pill Stack",
-    plainTag: "NAD+, taurine, cocoa, collagen…",
-    scienceTag: "NMN/NR, spermidine, urolithin A",
-    sources: ["Nutrition"],
-    minutes: 0,
-    timeLabel: "<1m",
-    monthlyUsd: 195,
-    weight: 2,
-  },
-];
 
 const BUDGET_OPTIONS: { value: BudgetTier; label: string }[] = [
   { value: 0, label: "$0 / mo" },
@@ -235,23 +32,18 @@ const TIME_OPTIONS: { value: TimeTier; label: string }[] = [
   { value: 90, label: "90m+ / day" },
 ];
 
-const SOURCE_BADGES: { id: BlueprintSource; label: string }[] = [
-  { id: "Core", label: "Blueprint Core" },
-  { id: "Sleep", label: "Blueprint Sleep" },
-  { id: "Nutrition", label: "Blueprint Nutrition & Stack" },
-];
+const MOBILE_PREVIEW_COUNT = 4;
 
 export interface BlueprintBudgetTimeSlicerProps {
   theme: ShowcaseTheme;
   copyMode: CopyMode;
 }
 
-const MOBILE_PREVIEW_COUNT = 4;
-
 export function BlueprintBudgetTimeSlicer({
   theme,
   copyMode,
 }: BlueprintBudgetTimeSlicerProps) {
+  const [stackId, setStackId] = useState<SlicerStackId>("blueprint");
   const [budget, setBudget] = useState<BudgetTier>(0);
   const [time, setTime] = useState<TimeTier>(45);
   const [mobileTab, setMobileTab] = useState<"kept" | "trimmed">("kept");
@@ -259,57 +51,69 @@ export function BlueprintBudgetTimeSlicer({
   const isDark = theme === "dark";
   const isScience = copyMode === "science";
 
-  const { kept, trimmed, totalMinutes, totalCost, retainedPct, mergedCount } =
-    useMemo(() => {
-      const budgetCap = budget === 300 ? Infinity : budget;
-      const timeCap = time === 90 ? Infinity : time;
+  const activeStack =
+    CREATOR_SLICER_STACKS.find((s) => s.id === stackId) ||
+    CREATOR_SLICER_STACKS[0];
 
-      // Greedy Pareto ordering: highest impact weight per combined cost/time unit
-      const ranked = [...COMBINED_BLUEPRINT_ITEMS].sort((a, b) => {
-        const effA = a.weight / (1 + a.minutes * 0.08 + a.monthlyUsd * 0.06);
-        const effB = b.weight / (1 + b.minutes * 0.08 + b.monthlyUsd * 0.06);
-        return effB - effA;
-      });
+  const {
+    kept,
+    trimmed,
+    totalMinutes,
+    totalCost,
+    retainedPct,
+    mergedCount,
+    fullMinutes,
+    fullCost,
+  } = useMemo(() => {
+    const budgetCap = budget === 300 ? Infinity : budget;
+    const timeCap = time === 90 ? Infinity : time;
 
-      const keptList: BlueprintItem[] = [];
-      const trimmedList: { item: BlueprintItem; reason: "budget" | "time" }[] =
-        [];
-      let usedMin = 0;
-      let usedUsd = 0;
-      let pct = 0;
+    // Greedy Pareto ordering: highest modeled weight per combined cost/time unit
+    const ranked = [...activeStack.items].sort((a, b) => {
+      const effA = a.weight / (1 + a.minutes * 0.08 + a.monthlyUsd * 0.06);
+      const effB = b.weight / (1 + b.minutes * 0.08 + b.monthlyUsd * 0.06);
+      return effB - effA;
+    });
 
-      for (const item of ranked) {
-        const fitsBudget = usedUsd + item.monthlyUsd <= budgetCap;
-        const fitsTime = usedMin + item.minutes <= timeCap;
-        if (fitsBudget && fitsTime) {
-          keptList.push(item);
-          usedMin += item.minutes;
-          usedUsd += item.monthlyUsd;
-          pct += item.weight;
-        } else {
-          trimmedList.push({
-            item,
-            reason: !fitsBudget ? "budget" : "time",
-          });
-        }
+    let usedMin = 0;
+    let usedUsd = 0;
+    let pct = 0;
+    const keptList: SlicerItem[] = [];
+    const trimmedList: { item: SlicerItem; reason: "budget" | "time" }[] = [];
+
+    for (const item of ranked) {
+      const fitsBudget = usedUsd + item.monthlyUsd <= budgetCap;
+      const fitsTime = usedMin + item.minutes <= timeCap;
+      if (fitsBudget && fitsTime) {
+        keptList.push(item);
+        usedMin += item.minutes;
+        usedUsd += item.monthlyUsd;
+        pct += item.weight;
+      } else {
+        trimmedList.push({
+          item,
+          reason: !fitsBudget ? "budget" : "time",
+        });
       }
+    }
 
-      // Sort kept cleanly by weight desc for fast scanning
-      keptList.sort((a, b) => b.weight - a.weight);
+    keptList.sort((a, b) => b.weight - a.weight);
 
-      const merged = COMBINED_BLUEPRINT_ITEMS.filter(
-        (i) => i.sources.length > 1
-      ).length;
+    const merged = activeStack.items.filter((i) => i.sources.length > 1).length;
+    const allMin = activeStack.items.reduce((s, i) => s + i.minutes, 0);
+    const allUsd = activeStack.items.reduce((s, i) => s + i.monthlyUsd, 0);
 
-      return {
-        kept: keptList,
-        trimmed: trimmedList,
-        totalMinutes: usedMin,
-        totalCost: usedUsd,
-        retainedPct: pct,
-        mergedCount: merged,
-      };
-    }, [budget, time]);
+    return {
+      kept: keptList,
+      trimmed: trimmedList,
+      totalMinutes: usedMin,
+      totalCost: usedUsd,
+      retainedPct: pct,
+      mergedCount: merged,
+      fullMinutes: allMin,
+      fullCost: allUsd,
+    };
+  }, [activeStack, budget, time]);
 
   const cardBg = isDark
     ? "rgba(11, 14, 23, 0.88)"
@@ -338,8 +142,58 @@ export function BlueprintBudgetTimeSlicer({
           : "0 16px 40px -20px rgba(15, 23, 42, 0.10)",
       }}
     >
+      {/* Creator Stack Switcher (6 Real Combined Stacks + 90+ More in App) */}
+      <div
+        className="flex items-center gap-1.5 overflow-x-auto lg:flex-wrap pb-3.5 mb-4 border-b -mx-1 px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        style={{ borderColor: cardBorder }}
+        role="tablist"
+        aria-label="Choose a longevity creator stack to slice"
+      >
+        {CREATOR_SLICER_STACKS.map((stack) => {
+          const isSelected = stack.id === activeStack.id;
+          return (
+            <button
+              key={stack.id}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              onClick={() => {
+                setStackId(stack.id);
+                setMobileExpanded(false);
+              }}
+              className={`px-3 py-1.5 rounded-full border text-xs font-bold inline-flex items-center gap-1.5 shrink-0 whitespace-nowrap transition-all cursor-pointer ${
+                isSelected
+                  ? isDark
+                    ? "bg-white text-slate-950 border-white shadow-sm"
+                    : "bg-slate-900 text-white border-slate-900 shadow-sm"
+                  : "opacity-75 hover:opacity-100"
+              }`}
+              style={
+                !isSelected
+                  ? { backgroundColor: subBg, borderColor: cardBorder }
+                  : undefined
+              }
+            >
+              <span aria-hidden="true" className="text-sm leading-none">
+                {stack.emoji}
+              </span>
+              <span>{stack.shortLabel}</span>
+            </button>
+          );
+        })}
+        <span
+          className="px-2.5 py-1.5 rounded-full border border-dashed text-[11px] font-mono font-semibold shrink-0 whitespace-nowrap"
+          style={{ borderColor: cardBorder, color: textSecondary }}
+        >
+          + 90+ more in app
+        </span>
+      </div>
+
       {/* Header + 2 Segmented Controls */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-5 pb-4 sm:pb-5 border-b" style={{ borderColor: cardBorder }}>
+      <div
+        className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 sm:gap-5 pb-4 sm:pb-5 border-b"
+        style={{ borderColor: cardBorder }}
+      >
         <div className="space-y-2 sm:space-y-2.5 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 text-[10px] sm:text-[10.5px] font-mono font-bold uppercase tracking-[0.09em]">
             <span
@@ -351,8 +205,12 @@ export function BlueprintBudgetTimeSlicer({
               }}
             >
               <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
-              <span className="sm:hidden">Try It · 3 Blueprint Protocols</span>
-              <span className="hidden sm:inline">Try It Now · 3 Blueprint Protocols Combined</span>
+              <span className="sm:hidden">
+                Try It · {activeStack.subProtocols.length} Protocols Combined
+              </span>
+              <span className="hidden sm:inline">
+                Try It Now · {activeStack.subProtocols.length} Protocols Combined
+              </span>
             </span>
             <span
               className="hidden sm:inline-flex px-2 py-0.5 rounded-full border"
@@ -367,14 +225,13 @@ export function BlueprintBudgetTimeSlicer({
           </div>
 
           <h3 className="text-lg sm:text-2xl font-extrabold tracking-tight leading-snug">
-            Don&rsquo;t have $2M/year or 2 hours a day? Strip Bryan
-            Johnson&rsquo;s stack to your reality.
+            {activeStack.headline}
           </h3>
 
           <div className="hidden sm:flex flex-wrap items-center gap-1.5 text-[11px] font-mono">
-            {SOURCE_BADGES.map((s) => (
+            {activeStack.subProtocols.map((label) => (
               <span
-                key={s.id}
+                key={label}
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border font-semibold"
                 style={{
                   borderColor: cardBorder,
@@ -387,16 +244,18 @@ export function BlueprintBudgetTimeSlicer({
                   style={{ color: accentEmerald }}
                   aria-hidden="true"
                 />
-                {s.label}
+                {label}
               </span>
             ))}
           </div>
           <div className="text-[11px] font-mono" style={{ color: textSecondary }}>
             <span className="sm:hidden">
-              Core · Sleep · Nutrition · {mergedCount} overlaps merged
+              {activeStack.items.length} steps full · {fullMinutes}m · ~$
+              {fullCost}/mo · {mergedCount} merged
             </span>
             <span className="hidden sm:inline">
-              Full combined stack: 17 steps · 125m/day · ~$538/mo
+              Full combined stack: {activeStack.items.length} steps ·{" "}
+              {fullMinutes}m/day · ~${fullCost}/mo
             </span>
           </div>
         </div>
@@ -479,7 +338,7 @@ export function BlueprintBudgetTimeSlicer({
         </div>
       </div>
 
-      {/* Mobile / Tablet Compact Toggle Layout (< lg) — avoids long vertical stacking */}
+      {/* Mobile / Tablet Compact Toggle Layout (< lg) */}
       {(() => {
         const activeTab: "kept" | "trimmed" =
           trimmed.length === 0 && mobileTab === "trimmed" ? "kept" : mobileTab;
@@ -496,7 +355,7 @@ export function BlueprintBudgetTimeSlicer({
           <div className="lg:hidden pt-4 space-y-3">
             {/* Compact Inline Score Strip */}
             <div
-              className="rounded-2xl border px-3.5 py-3 space-y-2"
+              className="rounded-2xl border px-3.5 py-2.5 space-y-2"
               style={{ backgroundColor: subBg, borderColor: cardBorder }}
             >
               <div className="flex items-baseline justify-between gap-2">
@@ -541,7 +400,7 @@ export function BlueprintBudgetTimeSlicer({
             {/* Kept / Trimmed Segmented Switcher */}
             <div
               role="tablist"
-              aria-label="Blueprint stack breakdown"
+              aria-label="Protocol stack breakdown"
               className="grid grid-cols-2 p-1 rounded-2xl border"
               style={{ backgroundColor: subBg, borderColor: cardBorder }}
             >
@@ -699,8 +558,8 @@ export function BlueprintBudgetTimeSlicer({
               className="text-[10px] leading-snug text-center m-0"
               style={{ color: textSecondary }}
             >
-              Illustrative weighting across Blueprint Core, Sleep &amp;
-              Nutrition. Excludes groceries, prescriptions &amp; labs.
+              Plus 90+ more protocols in LEVL (Casey Means, Matthew Walker,
+              Valter Longo &amp; custom stacks). Illustrative non-Rx weighting.
             </p>
           </div>
         );
@@ -727,7 +586,10 @@ export function BlueprintBudgetTimeSlicer({
               >
                 {retainedPct}%
               </span>
-              <span className="text-xs font-mono" style={{ color: textSecondary }}>
+              <span
+                className="text-xs font-mono"
+                style={{ color: textSecondary }}
+              >
                 of full stack
               </span>
             </div>
@@ -780,6 +642,14 @@ export function BlueprintBudgetTimeSlicer({
             <span>Build My Real Stack</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
           </Link>
+
+          <p
+            className="text-[10.5px] leading-snug pt-0.5 m-0"
+            style={{ color: textSecondary }}
+          >
+            Plus 90+ more protocols in the app — Casey Means, Matthew Walker,
+            Valter Longo, and custom stacks.
+          </p>
         </div>
 
         {/* Middle 5 Cols: Kept in Your Stack */}
@@ -790,7 +660,7 @@ export function BlueprintBudgetTimeSlicer({
             </span>
             <span style={{ color: textSecondary }}>Ranked by impact</span>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5 list-none m-0 p-0">
+          <ul className="grid grid-cols-1 gap-1.5 list-none m-0 p-0">
             {kept.map((item) => (
               <li
                 key={item.id}
@@ -859,8 +729,9 @@ export function BlueprintBudgetTimeSlicer({
                 color: textSecondary,
               }}
             >
-              Every step across all 3 Blueprint protocols fits inside your
-              selected cap ({totalMinutes}m/day, ~${totalCost}/mo).
+              Every step across {activeStack.creator}&rsquo;s combined stack
+              fits inside your selected cap ({totalMinutes}m/day, ~$
+              {totalCost}/mo).
             </div>
           ) : (
             <ul className="space-y-1.5 list-none m-0 p-0">
@@ -908,8 +779,8 @@ export function BlueprintBudgetTimeSlicer({
             className="text-[10.5px] leading-snug pt-1 m-0"
             style={{ color: textSecondary }}
           >
-            Illustrative modeled weighting across Blueprint Core, Sleep &amp;
-            Nutrition. Excludes baseline groceries, prescriptions, and labs.
+            Illustrative modeled weighting across {activeStack.footnoteLabel}.
+            Excludes baseline groceries, prescriptions, and labs.
           </p>
         </div>
       </div>

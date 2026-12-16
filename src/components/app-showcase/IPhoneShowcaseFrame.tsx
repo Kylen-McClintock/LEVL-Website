@@ -58,7 +58,7 @@ export type BiologyProfileId =
   | "sleep-debt"
   | "busy-travel";
 
-export const SHOWCASE_CACHE_BUST = "20261216v8";
+export const SHOWCASE_CACHE_BUST = "20261216v9";
 
 /**
  * Returns the local @3x Retina PNG screenshot path with cache-busting query string
@@ -88,6 +88,8 @@ export interface RealPhoneFrameProps {
   videoBg?: string;
   /** Optional ref attached to the underlying <video> element for syncing paired watch playback */
   videoRef?: React.RefObject<HTMLVideoElement | null>;
+  /** Optional interactive overlay rendered inside the clipped phone screen (aligned to % coordinates of the screenshot) */
+  overlay?: React.ReactNode;
   /** Optional caption pill displayed below the iPhone bezel */
   caption?: string;
   /** Optional outer container className */
@@ -111,13 +113,14 @@ export function RealPhoneFrame({
   videoSrc,
   videoBg,
   videoRef,
+  overlay,
   caption,
   className = "",
 }: RealPhoneFrameProps) {
   const inferredLight =
     theme === "light" || (!theme && src.includes("-light.png"));
   const solidBg = inferredLight ? "#f8f9f7" : "#060913";
-  const screenBg = videoSrc && videoBg ? videoBg : solidBg;
+  const screenBg = videoBg || solidBg;
   const finalSrc = src.includes("?v=")
     ? src
     : `${src}${src.includes("?") ? "&" : "?"}v=${SHOWCASE_CACHE_BUST}`;
@@ -167,9 +170,10 @@ export function RealPhoneFrame({
               ? { fetchPriority: "low" as const, loading: "lazy" as const }
               : { loading: "lazy" as const })}
             className="block w-full h-full object-cover object-top select-none"
-            style={{ backgroundColor: solidBg }}
+            style={{ backgroundColor: screenBg }}
           />
         )}
+        {overlay}
       </div>
 
       {/* Optional Caption Pill */}
