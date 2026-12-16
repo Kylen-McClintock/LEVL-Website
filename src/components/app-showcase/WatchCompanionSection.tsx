@@ -73,28 +73,6 @@ const WATCH_SCREENS: WatchScreenSpec[] = [
     ],
   },
   {
-    id: "sauna",
-    label: "Finnish Sauna",
-    platform: "Apple Watch · watchOS",
-    src: `/images/app-showcase/watch-sauna.png?v=${SHOWCASE_CACHE_BUST}`,
-    width: 900,
-    height: 1040,
-    shape: "rect",
-    accent: "#FB923C",
-    glow: "rgba(249, 115, 22, 0.28)",
-    metricPill: "180°F · Core 100.8°F · 124 BPM",
-    headline: "Track your sauna session without bringing a phone.",
-    descriptionPlain:
-      "Leave your phone outside the 180°F heat. Watch your ring climb toward the white cellular-repair marker with live heart rate—it saves offline and syncs the moment you reconnect.",
-    descriptionScience:
-      "Leave your phone outside the 180°F cabin. Watch your ember ring climb toward the white heat-shock protein (HSP-70) threshold with estimated core temp and live HR, syncing via offline outbox.",
-    highlights: [
-      "Cabin & estimated core temp",
-      "White HSP-70 threshold pip",
-      "Offline outbox auto-sync",
-    ],
-  },
-  {
     id: "breathwork",
     label: "Breathwork",
     platform: "Apple Watch · watchOS",
@@ -116,6 +94,28 @@ const WATCH_SCREENS: WatchScreenSpec[] = [
       "Inhale / hold / exhale haptics",
     ],
     hasLiveVideo: true,
+  },
+  {
+    id: "sauna",
+    label: "Finnish Sauna",
+    platform: "Apple Watch · watchOS",
+    src: `/images/app-showcase/watch-sauna.png?v=${SHOWCASE_CACHE_BUST}`,
+    width: 900,
+    height: 1040,
+    shape: "rect",
+    accent: "#FB923C",
+    glow: "rgba(249, 115, 22, 0.28)",
+    metricPill: "180°F · Core 100.8°F · 124 BPM",
+    headline: "Track your sauna session without bringing a phone.",
+    descriptionPlain:
+      "Leave your phone outside the 180°F heat. Watch your ring climb toward the white cellular-repair marker with live heart rate—it saves offline and syncs the moment you reconnect.",
+    descriptionScience:
+      "Leave your phone outside the 180°F cabin. Watch your ember ring climb toward the white heat-shock protein (HSP-70) threshold with estimated core temp and live HR, syncing via offline outbox.",
+    highlights: [
+      "Cabin & estimated core temp",
+      "White HSP-70 threshold pip",
+      "Offline outbox auto-sync",
+    ],
   },
   {
     id: "zone2",
@@ -173,7 +173,7 @@ export function WatchCompanionSection({
   theme,
   copyMode = "plain",
 }: WatchCompanionSectionProps) {
-  const [activeId, setActiveId] = useState<string>("sauna");
+  const [activeId, setActiveId] = useState<string>("breathwork");
   const [breathVariant, setBreathVariant] = useState<"478" | "cyclic">("478");
   const isDark = theme === "dark";
   const isScience = copyMode === "science";
@@ -288,7 +288,7 @@ export function WatchCompanionSection({
           const isLiveSlot = w.id === "breathwork" && showLive478Watch;
           const baseWidth =
             isLiveSlot
-              ? "w-[206px] xl:w-[224px] py-3"
+              ? "w-[222px] xl:w-[242px] py-2"
               : w.shape === "round"
               ? isSelected
                 ? "w-[238px] xl:w-[258px]"

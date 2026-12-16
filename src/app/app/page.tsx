@@ -9,8 +9,6 @@ import {
   KeyRound,
   ArrowRight,
   ChevronDown,
-  OctagonAlert,
-  Zap,
   Watch,
   Smartphone,
   Activity,
@@ -103,15 +101,12 @@ interface LeadingProtocolSpec {
   badge: string;
   screenshotSlug: ShowcaseSlug;
   aspect?: "iphone" | "9/16";
-  blockedStrikethrough: string;
-  blockedAction: string;
-  upgradeOneLiner: string;
+  adjustedFrom: string;
+  adjustedTo: string;
+  coreAnchors: string;
   plainWhy: string;
   clinicalWhy: string;
-  pathways: string[];
-  vectorScore: number;
-  paceOfAging: string;
-  highlight?: boolean;
+  scoreLine: string;
 }
 
 const LEADING_PROTOCOLS: LeadingProtocolSpec[] = [
@@ -120,100 +115,85 @@ const LEADING_PROTOCOLS: LeadingProtocolSpec[] = [
     emoji: "🧬",
     title: "Bryan Johnson — Blueprint",
     shortName: "Bryan Johnson Blueprint",
-    badge: "Multi-Modality Synergy",
+    badge: "Full-Stack Longevity",
     screenshotSlug: "discover-blueprint",
     aspect: "9/16",
-    blockedStrikethrough: "11:00 AM Final Meal Cutoff & 50+ Daily Pills",
-    blockedAction: "Adapted to 12.5h Social Window & 6 Core Evidence Anchors",
-    upgradeOneLiner:
-      "+ High-Polyphenol EVOO (15mL), Morning Sunlight & 65°F Sleep Sanctuary",
+    adjustedFrom: "11 AM final meal & 50+ pills",
+    adjustedTo: "12.5h eating window & 6 core anchors",
+    coreAnchors: "High-polyphenol EVOO, morning sunlight, 65°F sleep room",
     plainWhy:
-      "Keeps Blueprint's highest-impact habits while dropping extreme 11 AM meal cutoffs that wreck evening dinners, sleep, and hormone balance.",
+      "Keeps Blueprint’s highest-impact habits while dropping the extreme 11 AM meal cutoff and 50-pill routine.",
     clinicalWhy:
-      "Extracts Blueprint’s highest-ROI clinical anchors while removing extreme 18-hour fasting cutoffs that disrupt thyroid T3, kisspeptin, and evening social dinners.",
-    pathways: ["ApoB <65 mg/dL", "mTOR/AMPK Balance", "0.72 DunedinPACE"],
-    vectorScore: 94,
-    paceOfAging: "0.72 DunedinPACE",
+      "Preserves Blueprint’s core high-ROI levers while removing extreme 18h fasting windows that can strain thyroid T3 and adherence.",
+    scoreLine: "94/100 · 0.72 DunedinPACE",
   },
   {
     id: "huberman",
     emoji: "☀️",
     title: "Andrew Huberman — Neuro-Circadian",
     shortName: "Huberman Neuro-Circadian",
-    badge: "Circadian & Dopamine",
+    badge: "Circadian & Focus",
     screenshotSlug: "discover-huberman",
     aspect: "9/16",
-    blockedStrikethrough: "50°F Ice Bath Immediately After Heavy Lifting",
-    blockedAction: "Auto-Moved to Rest Day (mTORC1 Hypertrophy Protected)",
-    upgradeOneLiner:
-      "+ 12m Morning Outdoor Sun, 90m Caffeine Delay & 20m Afternoon NSDR",
+    adjustedFrom: "Ice bath right after lifting",
+    adjustedTo: "Moved to rest day to protect muscle growth",
+    coreAnchors: "Morning sunlight, 90m caffeine delay, 20m afternoon NSDR",
     plainWhy:
-      "Gets your morning body clock online right after waking, lets leftover grogginess clear before coffee so you skip the 2 PM crash, and refuels afternoon focus.",
+      "Locks in your morning body clock and delays caffeine 90 minutes so you skip the afternoon crash.",
     clinicalWhy:
-      "Anchors your suprachiasmatic nucleus (SCN) cortisol peak on waking, clears morning adenosine to eliminate the 2 PM crash, and restores striatal dopamine with afternoon NSDR.",
-    pathways: ["SCN Phase Lock", "+65% Striatal Dopamine", "mTORC1 Protected"],
-    vectorScore: 93,
-    paceOfAging: "0.73 DunedinPACE",
+      "Anchors the SCN cortisol pulse on waking, clears morning adenosine before caffeine, and restores focus with afternoon NSDR.",
+    scoreLine: "93/100 · 0.73 DunedinPACE",
   },
   {
     id: "attia",
     emoji: "🫀",
     title: "Peter Attia — Outlive 3.0",
     shortName: "Peter Attia Outlive 3.0",
-    badge: "VO2 Max & Four Horsemen",
+    badge: "Cardio & Strength",
     screenshotSlug: "discover-attia",
     aspect: "9/16",
-    blockedStrikethrough: "Norwegian 4x4 Intervals on <6h Sleep / Low HRV Day",
-    blockedAction: "Swapped to Zone 2 Recovery & Rescheduled to High-HRV Day",
-    upgradeOneLiner:
-      "+ 45m Zone 2 Mitochondrial Base, Centenarian Grip/Axial Load & ApoB Shield",
+    adjustedFrom: "4×4 intervals on short sleep",
+    adjustedTo: "Swapped to Zone 2 until recovery rebounds",
+    coreAnchors: "Zone 2 cardio, centenarian strength, ApoB monitoring",
     plainWhy:
-      "Protects a tired nervous system after short sleep while keeping your easy fat-burning cardio, bone-building strength, and heart-risk markers moving in the right direction.",
+      "Builds long-term aerobic capacity and strength while easing off automatically after a poor night’s sleep.",
     clinicalWhy:
-      "Protects your autonomic nervous system when overnight HRV drops while keeping weekly Zone 2 lactate clearance (<2.0 mmol/L), Piezo1 axial loading, and ApoB lipid targets on track.",
-    pathways: ["VO2 Max Top 2.5%", "Zone 2 Mitochondria", "ApoB <60 mg/dL"],
-    vectorScore: 95,
-    paceOfAging: "0.71 DunedinPACE",
+      "Protects autonomic recovery when HRV dips while maintaining weekly Zone 2 volume (<2.0 mmol/L lactate), axial loading, and ApoB targets.",
+    scoreLine: "95/100 · 0.71 DunedinPACE",
   },
   {
     id: "patrick",
     emoji: "🔥",
     title: "Rhonda Patrick — FoundMyFitness",
     shortName: "Rhonda Patrick FoundMyFitness",
-    badge: "Sauna HSP70 & NRF2",
-    screenshotSlug: "protocol-patrick",
-    blockedStrikethrough: "Unverified Supplement Stacking & Pre-Lift Heat Fatigue",
-    blockedAction: "Sequenced 174°F+ Sauna Post-Lift & Verified Dose Triage",
-    upgradeOneLiner:
-      "+ 20m Post-Lift 174°F+ Sauna (+3.2x HSP70), Sulforaphane & Omega-3 >8%",
+    badge: "Sauna & Micronutrients",
+    screenshotSlug: "discover-patrick",
+    aspect: "9/16",
+    adjustedFrom: "Pre-lift sauna & overlapping doses",
+    adjustedTo: "Post-lift 174°F sauna & verified daily stack",
+    coreAnchors: "20m dry sauna, sulforaphane, omega-3 EPA/DHA",
     plainWhy:
-      "Schedules Finnish sauna right after strength training to amplify heat-repair proteins and blood flow, while keeping supplement doses safe and verified.",
+      "Pairs Finnish sauna with strength days for recovery and keeps key micronutrients cleanly dosed.",
     clinicalWhy:
-      "Places Finnish dry sauna immediately after resistance training to amplify heat-shock proteins (HSP70) and endothelial nitric oxide (eNOS) while activating cellular NRF2 detox.",
-    pathways: ["+3.2x HSP70", "NRF2 Glutathione", "Omega-3 Index >8%"],
-    vectorScore: 92,
-    paceOfAging: "0.73 DunedinPACE",
+      "Sequences 174°F+ dry sauna post-lift to amplify HSP-70 and eNOS while keeping sulforaphane and omega-3 dosing verified.",
+    scoreLine: "92/100 · 0.73 DunedinPACE",
   },
   {
     id: "combined",
     emoji: "✨",
     title: "Combine Multiple Protocols",
     shortName: "Combined Multi-Protocol Stack",
-    badge: "Merged & Clash-Harmonized",
+    badge: "Merged & Spaced",
     screenshotSlug: "protocol-combined",
     aspect: "iphone",
-    blockedStrikethrough: "4x Duplicate Magnesium/Omega Doses & Cold-After-Lift Clash",
-    blockedAction: "Auto-Merged into 1 Safe Dose & Separated Competing Pathways",
-    upgradeOneLiner:
-      "+ Blueprint EVOO + Huberman Sun/NSDR + Attia Zone 2 + Patrick 174°F Sauna",
+    adjustedFrom: "Duplicate doses & timing clashes",
+    adjustedTo: "Merged to one safe dose, spaced automatically",
+    coreAnchors: "8-vector overlap radar, clash check, one unified feed",
     plainWhy:
-      "Follow several routines at once without doubling up on magnesium or omega-3—and without scheduling an ice bath right after a workout where it slows muscle growth.",
+      "Run several routines together in one schedule—overlapping supplements merge and clashing habits get spaced apart.",
     clinicalWhy:
-      "When you subscribe to multiple protocols at once, LEVL de-duplicates overlapping supplements to cap upper-limit toxicity and separates AMPK/cold from mTORC1 heavy lifting.",
-    pathways: ["96% Protocol Synergy", "Zero Dose Overlap", "0.71 DunedinPACE"],
-    vectorScore: 96,
-    paceOfAging: "0.71 DunedinPACE",
-    highlight: true,
+      "Deduplicates overlapping nutraceuticals to stay within safe upper limits and separates AMPK/cold exposure from post-lift mTORC1 signaling.",
+    scoreLine: "96/100 · 0.71 DunedinPACE",
   },
 ];
 
@@ -1432,6 +1412,11 @@ export default function LevlAppShowcasePage() {
         </section>
 
         {/* ====================================================================
+            CLOSED-LOOP DUAL-BAND MARQUEE (RIGHT UNDER HERO & PLATFORM STRIP)
+           ==================================================================== */}
+        <ProtocolScopeMarquee theme={previewTheme} />
+
+        {/* ====================================================================
             SECTION 2 — "LEADING PROTOCOLS × PERSONALIZED TO YOU" (#famous-protocols)
             Single-Screen 2-Column Layout: Left Header + 5 Clickable Protocol Cards | Right Synced <RealPhoneFrame />
            ==================================================================== */}
@@ -1526,16 +1511,18 @@ export default function LevlAppShowcasePage() {
                       style={{
                         backgroundColor: isSelected
                           ? isDark
-                            ? "rgba(14, 165, 233, 0.11)"
-                            : "rgba(224, 242, 254, 0.75)"
+                            ? "rgba(15, 23, 42, 0.88)"
+                            : "#FFFFFF"
                           : tokens.cardBg,
                         borderColor: isSelected
-                          ? tokens.accentCyan
-                          : proto.highlight
-                          ? "rgba(232, 121, 249, 0.38)"
+                          ? isDark
+                            ? "rgba(56, 189, 248, 0.42)"
+                            : "rgba(2, 132, 199, 0.38)"
                           : tokens.cardBorder,
                         boxShadow: isSelected
-                          ? "0 0 24px -6px rgba(14, 165, 233, 0.28)"
+                          ? isDark
+                            ? "0 12px 30px -14px rgba(14, 165, 233, 0.25)"
+                            : "0 12px 26px -14px rgba(15, 23, 42, 0.14)"
                           : "none",
                       }}
                     >
@@ -1548,21 +1535,16 @@ export default function LevlAppShowcasePage() {
                           className="w-full px-4 py-3 sm:px-5 sm:py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer"
                         >
                           <span className="flex items-center gap-3 min-w-0">
-                            <span className="text-xl leading-none shrink-0">
+                            <span className="text-lg leading-none shrink-0">
                               {proto.emoji}
                             </span>
-                            <span className="flex flex-wrap items-center gap-2 min-w-0">
-                              <span className="font-extrabold text-sm sm:text-base tracking-tight">
+                            <span className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5 min-w-0">
+                              <span className="font-bold text-sm sm:text-[15px] tracking-tight">
                                 {proto.title}
                               </span>
                               <span
-                                className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full border"
-                                style={{
-                                  borderColor: tokens.cardBorder,
-                                  color: proto.highlight
-                                    ? tokens.accentMagenta
-                                    : tokens.accentCyan,
-                                }}
+                                className="text-[11px] font-mono"
+                                style={{ color: tokens.textSecondary }}
                               >
                                 {proto.badge}
                               </span>
@@ -1572,8 +1554,8 @@ export default function LevlAppShowcasePage() {
                           <ChevronDown
                             className={`w-4 h-4 shrink-0 transition-transform ${
                               isSelected
-                                ? "rotate-180 text-sky-400"
-                                : "opacity-60"
+                                ? "rotate-180 opacity-100"
+                                : "opacity-50"
                             }`}
                           />
                         </button>
@@ -1582,78 +1564,71 @@ export default function LevlAppShowcasePage() {
                       {isSelected && (
                         <div
                           id={panelId}
-                          className="px-4 sm:px-5 pb-4 pt-3 border-t space-y-2.5 text-xs sm:text-sm leading-relaxed"
-                          style={{
-                            borderColor: tokens.cardBorder,
-                          }}
+                          className="px-4 sm:px-5 pb-4 pt-3 border-t space-y-3 text-xs sm:text-sm"
+                          style={{ borderColor: tokens.cardBorder }}
                         >
-                          {/* Row 1: 🛑 Raw Protocol Blind Spot Blocked */}
-                          <div
-                            className="p-2.5 sm:p-3 rounded-xl border"
-                            style={{
-                              backgroundColor: isDark
-                                ? "rgba(239, 68, 68, 0.08)"
-                                : "rgba(254, 226, 226, 0.65)",
-                              borderColor: "rgba(239, 68, 68, 0.30)",
-                            }}
+                          <p
+                            className="leading-relaxed m-0"
+                            style={{ color: tokens.textSecondary }}
                           >
-                            <div className="text-[10px] font-mono font-extrabold uppercase tracking-wider text-red-400 mb-0.5 flex items-center gap-1">
-                              <OctagonAlert className="w-3.5 h-3.5 shrink-0" />
-                              <span>🛑 RAW PROTOCOL BLIND SPOT ADJUSTED</span>
-                            </div>
-                            <div className="font-bold leading-snug">
-                              <span className="line-through opacity-70 mr-1.5">
-                                {proto.blockedStrikethrough}
-                              </span>
-                              <span className="text-amber-400 font-extrabold">
-                                → {proto.blockedAction}
-                              </span>
-                            </div>
-                          </div>
+                            {isScience ? proto.clinicalWhy : proto.plainWhy}
+                          </p>
 
-                          {/* Row 2: ⚡ Personalized Upgrade */}
-                          <div
-                            className="p-2.5 sm:p-3 rounded-xl border"
-                            style={{
-                              backgroundColor: isDark
-                                ? "rgba(16, 185, 129, 0.08)"
-                                : "rgba(209, 250, 229, 0.65)",
-                              borderColor: "rgba(16, 185, 129, 0.32)",
-                            }}
+                          <dl
+                            className="space-y-1.5 pt-2.5 border-t m-0 text-xs"
+                            style={{ borderColor: tokens.cardBorder }}
                           >
-                            <div
-                              className="text-[10px] font-mono font-extrabold uppercase tracking-wider mb-0.5 flex items-center gap-1"
-                              style={{ color: tokens.accentEmerald }}
-                            >
-                              <Zap className="w-3.5 h-3.5 shrink-0" />
-                              <span>⚡ PERSONALIZED FOR YOUR BIOLOGY</span>
-                            </div>
-                            <div className="font-extrabold leading-snug mb-1">
-                              {proto.upgradeOneLiner}
-                            </div>
-                            <p
-                              className="text-xs leading-relaxed"
-                              style={{ color: tokens.textSecondary }}
-                            >
-                              {isScience ? proto.clinicalWhy : proto.plainWhy}
-                            </p>
-                          </div>
-
-                          {/* Footer Bar: Pathways + Resulting Longevity Score */}
-                          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-                            <div className="flex flex-wrap gap-1.5">
-                              {proto.pathways.map((tag) => (
+                            <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2.5">
+                              <dt
+                                className="font-mono text-[10.5px] uppercase tracking-wider font-semibold shrink-0 sm:w-24"
+                                style={{ color: tokens.accentEmerald }}
+                              >
+                                Auto-adapted
+                              </dt>
+                              <dd className="m-0 leading-snug">
                                 <span
-                                  key={tag}
-                                  className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-semibold"
+                                  className="line-through opacity-60 mr-1.5"
+                                  style={{ color: tokens.textSecondary }}
                                 >
-                                  {tag}
+                                  {proto.adjustedFrom}
                                 </span>
-                              ))}
+                                <span className="font-semibold">
+                                  → {proto.adjustedTo}
+                                </span>
+                              </dd>
                             </div>
-                            <span className="text-xs font-mono font-extrabold text-sky-400">
-                              Score: {proto.vectorScore}/100 • {proto.paceOfAging}
+                            <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2.5">
+                              <dt
+                                className="font-mono text-[10.5px] uppercase tracking-wider font-semibold shrink-0 sm:w-24"
+                                style={{ color: tokens.textSecondary }}
+                              >
+                                Key anchors
+                              </dt>
+                              <dd
+                                className="m-0 leading-snug"
+                                style={{ color: tokens.textSecondary }}
+                              >
+                                {proto.coreAnchors}
+                              </dd>
+                            </div>
+                          </dl>
+
+                          <div
+                            className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-[11px] font-mono"
+                            style={{ borderColor: tokens.cardBorder }}
+                          >
+                            <span style={{ color: tokens.textSecondary }}>
+                              Est. {proto.scoreLine}
                             </span>
+                            <button
+                              type="button"
+                              onClick={() => openModal("waitlist")}
+                              className="inline-flex items-center gap-1 font-bold hover:underline cursor-pointer"
+                              style={{ color: tokens.accentCyan }}
+                            >
+                              <span>Personalize</span>
+                              <ArrowRight className="w-3 h-3" aria-hidden="true" />
+                            </button>
                           </div>
                         </div>
                       )}
@@ -1708,11 +1683,6 @@ export default function LevlAppShowcasePage() {
               />
             </div>
           </div>
-
-          <BlueprintBudgetTimeSlicer
-            theme={previewTheme}
-            copyMode={copyMode}
-          />
         </section>
 
         {/* ====================================================================
@@ -2062,11 +2032,6 @@ export default function LevlAppShowcasePage() {
         </section>
 
         {/* ====================================================================
-            CLOSED-LOOP DUAL-BAND MARQUEE (INPUTS EXECUTED ↔ OUTCOMES TRACKED)
-           ==================================================================== */}
-        <ProtocolScopeMarquee theme={previewTheme} />
-
-        {/* ====================================================================
             SECTION 5 (#core-intelligence):
             "Identify what actually works to slow your pace of aging"
             Single-Screen Layout: Left <RealPhoneFrame /> | Right Header + 6 Compact Intelligence Cards
@@ -2340,6 +2305,16 @@ export default function LevlAppShowcasePage() {
               );
             })}
           </div>
+        </section>
+
+        {/* ====================================================================
+            INTERACTIVE SANDBOX: 3-PROTOCOL BLUEPRINT BUDGET & TIME SLICER
+           ==================================================================== */}
+        <section className="py-10 lg:py-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+          <BlueprintBudgetTimeSlicer
+            theme={previewTheme}
+            copyMode={copyMode}
+          />
         </section>
 
         {/* ====================================================================

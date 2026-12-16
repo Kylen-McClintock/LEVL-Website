@@ -158,7 +158,7 @@ export function ProtocolScopeMarquee({ theme }: ProtocolScopeMarqueeProps) {
       }}
       tabIndex={0}
       title={isPaused ? "Click to resume scrolling" : "Hover or click to pause"}
-      className="levl-marquee-root relative py-14 sm:py-16 border-y overflow-x-clip transition-colors duration-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-400"
+      className="levl-marquee-root relative py-10 sm:py-12 border-b overflow-x-clip transition-colors duration-500 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-sky-400"
       style={{
         backgroundColor: isDark
           ? "rgba(9, 13, 25, 0.72)"
@@ -168,7 +168,7 @@ export function ProtocolScopeMarquee({ theme }: ProtocolScopeMarqueeProps) {
           : "rgba(15, 23, 42, 0.07)",
       }}
     >
-      <div className="space-y-9 sm:space-y-11">
+      <div className="space-y-7 sm:space-y-9">
         {CLOSED_LOOP_BANDS.map((band) => {
           const isTinted = band.variant === "tinted";
           const pillStyle: React.CSSProperties = isTinted

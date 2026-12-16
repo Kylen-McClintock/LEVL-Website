@@ -31,6 +31,7 @@ export type ShowcaseSlug =
   | "discover-blueprint"
   | "discover-attia"
   | "discover-huberman"
+  | "discover-patrick"
   | "discover-zone2"
   | "longevity-score"
   | "intel-longevity-score"
@@ -57,7 +58,7 @@ export type BiologyProfileId =
   | "sleep-debt"
   | "busy-travel";
 
-export const SHOWCASE_CACHE_BUST = "20261216v7";
+export const SHOWCASE_CACHE_BUST = "20261216v8";
 
 /**
  * Returns the local @3x Retina PNG screenshot path with cache-busting query string
