@@ -412,3 +412,117 @@ input.quiz-email-input.user-valid-fallback {
     align-self: center;
   }
 }
+
+/* ======================================================== */
+/* Dual-Band Scope Marquee (modern-web-guidance: motion)    */
+/* ======================================================== */
+@keyframes levl-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes levl-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.levl-marquee-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.levl-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: levl-marquee-left;
+    animation-duration: var(--marquee-duration, 56s);
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+  }
+}
+
+.levl-marquee-track--reverse {
+  @media (prefers-reduced-motion: no-preference) {
+    animation-name: levl-marquee-right;
+  }
+}
+
+.levl-marquee-root:hover .levl-marquee-track,
+.levl-marquee-viewport:hover .levl-marquee-track,
+.levl-marquee-root[data-paused="true"] .levl-marquee-track {
+  animation-play-state: paused;
+}
+
+/* When reduced motion is requested, keep pills static and wrapped without edge clipping */
+@media (prefers-reduced-motion: reduce) {
+  .levl-marquee-viewport {
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .levl-marquee-track {
+    width: auto;
+    flex-wrap: wrap;
+    will-change: auto;
+  }
+
+  .levl-marquee-group--clone {
+    display: none;
+  }
+
+  .levl-marquee-group--primary {
+    flex-wrap: wrap;
+    padding-right: 0;
+  }
+}
+
+/* ======================================================== */
+/* Inline Glossary Popover (Baseline Popover + @supports)   */
+/* ======================================================== */
+.levl-glossary-popover {
+  max-width: min(300px, calc(100vw - 2rem));
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.9rem;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 18px 44px -10px rgba(2, 6, 23, 0.55);
+}
+
+.levl-glossary-popover::backdrop {
+  background: transparent;
+}
+
+@supports (position-area: block-start) {
+  .levl-glossary-popover {
+    position-area: block-start;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    margin: 0 0 0.45rem 0;
+  }
+}
