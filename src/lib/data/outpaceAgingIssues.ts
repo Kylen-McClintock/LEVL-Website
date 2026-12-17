@@ -6827,7 +6827,1335 @@ export const OUTPACE_AGING_ISSUE_05: OutpaceAgingIssue = {
     'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
 }
 
+export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
+  issueNumber: 6,
+  shortSlug: 'edition-6',
+  slug: 'issue-06-jellyfish-rejuvenation-brain-methylation-nmr-clock-fasting-adh1b',
+  title: 'Outpace Aging: LEVL Weekly Longevity Roundup',
+  catalogHeadline:
+    'Whole-Body Rejuvenation Switches in Immortal Jellyfish, 1,057-Brain Epigenetic Atlas, 18,925-Person Blood Brain-Risk Models, 29,390-Person Blood Metabolic Clock & 26-Hour Fasting Longevity Genetics',
+  subtitle:
+    'Cellular Rejuvenation via Growth-Switch Quieting, Brain DNA Methylation Clocks, Blood Proteome Phenotyping, Metabolic Age Reversal & Periodic Fasting Protocols for Longevity Escape Velocity',
+  dateLabel: 'December 17, 2026',
+  isoDate: '2026-12-17',
+  readTimeLabel: '8 min read',
+  levSnapshot: {
+    optimalDate: 'February 2036',
+    optimalShiftText: '18 days closer this week',
+    activeDate: 'October 2041',
+    activeShiftText: '12 days closer this week',
+    poaOptimal: '0.642',
+    poaActive: '0.827',
+    poaShiftText: '-0.0024 yr/yr this week'
+  },
+  levStateOfPlayParagraph:
+    'For decades, scientists debated whether aging reflects irreversible wear and tear or a biological software state that cells can actively rewrite. Over the past seven days, five peer-reviewed studies in Cell, Nature Aging, and Aging Cell pinpointed exact molecular switches governing whole-organism rejuvenation, brain epigenetic aging across a 106-year human lifespan, blood-based Alzheimer risk tracking, reversible metabolic age distortion, and how a single 26-hour fast unlocks human longevity genes. Together, they show that quieted nutrient-growth switches and measurable blood clocks are bringing personalized age-reversal trials closer to everyday medicine.',
+  levStateOfPlayExpandedNote:
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (152 forecasters, 679 forecasts) held steady near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036, 47.8 percent odds that at least one person alive today crosses it, 10.6 percent odds before 2030, and 30.0 percent odds for 12-month Robust Mouse Rejuvenation. Combined with five peer-reviewed breakthroughs spanning whole-body cellular reprogramming, 1,057 human brain methylation profiles, 18,925-person plasma proteomics, a 29,390-person NMR blood metabolic clock, and 26-hour fasting longevity genetics, our conservative Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept moved 18 days closer into February 2036 (and 12 days closer within October 2041 for Active Health 80th-percentile adopters), lowering the Optimal Pace of Aging benchmark by 0.0024 to 0.642 biological years per calendar year (and 0.827 for Active Health adopters).',
+  introSummaryParagraph:
+    'This week, we examine how researchers decoded the cellular reset button that lets the immortal jellyfish Turritopsis dohrnii transform adult tissue back into a youthful body by quieting the conserved RAS and PI3K/AKT growth pathway. Closer to human medicine, a 1,057-brain atlas spanning ages 1 to 106 proved that chemical DNA tags (DNA methylation) carry 27.9 percent of aging\'s effect on Alzheimer\'s pathology, while a global blood-protein model across 18,925 adults lifted Alzheimer\'s risk precision by 17.8 percent. We also explore an interpretable blood metabolic clock across 29,390 people showing that calming systemic inflammation can shed roughly three years of metabolic age distortion, and a 2.61-million-genome analysis revealing that a 26-hour fast shifts 470 human genes (over 11 times more than mild intermittent fasting) to activate the longevity resilience gene ADH1B. Finally, we pair these findings with our Protocol of the Week (Dr. Valter Longo\'s 7-Day Fasting-Mimicking & Refeed Cycle) and Modality of the Week (Finnish Dry Sauna).',
+  socialLeadHook: {
+    headline: 'Whole-Body Rejuvenation Switches & 26-Hour Fasting Longevity Genes',
+    subheadline:
+      'In Cell, Nature Aging, and Aging Cell this week, scientists mapped the growth-switch reset behind immortal jellyfish rejuvenation, quantified how brain DNA methylation drives 27.9% of age-linked Alzheimer\'s damage, and proved acute fasting activates 470 human repair genes.'
+  },
+  themes: [
+    {
+      id: 'theme-growth-switch-rejuvenation',
+      title: '1. Quieting Growth Switches Unlocks Cellular Renewal',
+      summary:
+        'Inhibiting the conserved RAS and PI3K/AKT growth pathway triggers whole-organism rejuvenation in Turritopsis dohrnii, echoing how fasting quiets IGF-1 and mTORC1 in human cells.'
+    },
+    {
+      id: 'theme-measurable-brain-metabolic-clocks',
+      title: '2. Brain Epigenetic Tags & Blood Clocks Track Reversible Risk',
+      summary:
+        'Brain DNA methylation carries 27.9% of aging\'s Alzheimer\'s toll across 1,057 brains, while a 29,390-person blood clock links albumin and inflammation to reversible metabolic age.'
+    },
+    {
+      id: 'theme-fasting-heat-repair-stack',
+      title: '3. Periodic Fasting-Mimicking Cycles & Heat Repair',
+      summary:
+        'Pairing periodic low-protein Fasting-Mimicking cycles with regular Finnish sauna sessions suppresses growth accelerators while activating autophagy and heat-shock repair proteins.'
+    }
+  ],
+  studies: [
+    // =========================================================================
+    // STUDY 1: Cell - Turritopsis dohrnii Genome Reprogramming & Rejuvenation
+    // =========================================================================
+    {
+      number: 1,
+      id: 'study-1-turritopsis-organismal-rejuvenation',
+      journal: 'Cell',
+      publishDate: 'December 10, 2026',
+      headline:
+        'Quieting a conserved cell-growth pathway triggers whole-body rejuvenation in the immortal jellyfish',
+      socialHeadline:
+        'Scientists mapped the molecular reset switch that turns adult jellyfish back into youthful polyps',
+      socialSummary:
+        'In Cell, researchers traced single-cell gene activity during Turritopsis dohrnii life-cycle reversal, showing that chromatin remodeling and inhibiting the conserved RAS and PI3K/AKT growth pathway directly launch whole-body rejuvenation.',
+      keyStatBadge: 'Whole-Body Reset Decoded • Cell',
+      themeTag: 'Organismal Rejuvenation',
+      accentColor: 'purple',
+      paragraphs: [
+        'Most animals follow a strict one-way biological clock from youth to aging and decline, but the tiny Mediterranean jellyfish Turritopsis dohrnii can reverse course, transforming from a mature adult back into an early juvenile polyp when stressed or injured. Publishing in Cell, Anastasia Grigorenko, Fedor Gusev, Evgeny Rogaev, and colleagues established a controlled laboratory colony of T. dohrnii and tracked single-nucleus gene activity, genome architecture, and chromatin packaging (how tightly DNA is wound or opened for reading) across every stage of this reversal.',
+        'Rather than relying only on a hidden pocket of embryonic stem cells, the team discovered that mature, specialized adult cells actively erase their old roles and convert directly into youthful cell types through a coordinated process they named reverse organismal transmorphosis (ROT). This reset required opening up silenced DNA regions via chromatin remodeling, alongside expanded gene families tied to Wnt11 (a tissue-patterning signal) and GTPase/RAS signaling. Modifying histone deacetylase enzymes, which control how tightly DNA spools around structural proteins, could artificially induce the transition.',
+        'Through chemical-genetics screening, the researchers pinpointed a single conserved trigger: directly blocking the RAS pathway, and specifically its downstream PI3K/AKT signaling arm (the same nutrient- and insulin-responsive growth pathway that regulates aging in mammals and humans), was sufficient to launch whole-organism rejuvenation. When cells dial down relentless PI3K/AKT growth signaling and loosen chromatin locks, adult tissues can re-enter a coordinated repair and renewal program.'
+      ],
+      limits:
+        'Whole-organism life-cycle reversal was demonstrated in the marine cnidarian Turritopsis dohrnii rather than in mammals, whose complex organs and non-regenerating adult neurons face stricter structural barriers against transdifferentiation. Translating chemical PI3K/AKT and chromatin modulation into safe human partial reprogramming requires preventing uncontrolled cell growth or loss of organ function.',
+      futureImplications:
+        'Showing that inhibiting a single evolutionarily conserved nutrient-growth axis (RAS to PI3K/AKT) alongside chromatin remodeling can launch coordinated tissue renewal strengthens the blueprint for human chemical reprogramming drugs. Instead of relying exclusively on complex viral gene cocktails, future longevity therapies may pair transient metabolic growth-switch inhibitors with targeted epigenetic openers to rejuvenate aged mammalian tissues.',
+      studyUrl: 'https://doi.org/10.1016/j.cell.2026.10.048',
+      doiLabel: 'Cell • 10.1016/j.cell.2026.10.048',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Whole-Body Cellular Reset: Chromatin Opening & RAS/PI3K/AKT Inhibition',
+        chartSubtitle: 'Turritopsis dohrnii Reverse Organismal Transmorphosis (Cell, Dec 10, 2026)',
+        sourceFigureBadge: 'SOURCE: Cell (Dec 10, 2026) • DOI: 10.1016/j.cell.2026.10.048 • PMID: 43166466',
+        curveSpec: {
+          id: 'study1_turritopsis_rejuvenation_curve',
+          tabLabel: '🪼 Whole-Body Rejuvenation',
+          title: 'Adult Cell Identity vs. Youthful Reprogramming Under RAS/PI3K/AKT Blockade',
+          subtitle: 'Chromatin Remodeling Unlocks Direct Adult-to-Juvenile Transdifferentiation',
+          yAxisLabel: 'Youthful Plasticity',
+          yAxisTicks: ['Youthful State', 'Transitioning', 'Locked Adult'],
+          xAxisLabels: ['Adult Medusa', 'Stress / Signal', 'RAS/PI3K Block', 'Chromatin Open', 'ROT Shift', 'Youthful Polyp'],
+          colorScheme: 'purple_cyan',
+          phaseZones: [
+            { x: 52, width: 145, label: 'LOCKED ADULT STATE', tint: 'amber' },
+            { x: 197, width: 175, label: 'CHROMATIN & PI3K RESET', tint: 'cyan' },
+            { x: 372, width: 153, label: 'ORGANISMAL RENEWAL', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'RAS / PI3K/AKT Inhibition & HDAC Chromatin Remodeling Trajectory',
+            path: 'M 52,154 C 125,150 185,124 265,78 C 345,42 425,28 525,24',
+            areaPath:
+              'M 52,154 C 125,150 185,124 265,78 C 345,42 425,28 525,24 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 197,118 C 265,78 345,42 425,28'
+          },
+          secondaryCurve: {
+            label: 'Untreated Linear Aging Trajectory (Fixed Differentiated Cell State)',
+            path: 'M 52,154 C 175,156 325,160 525,164',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 197,
+              y: 118,
+              curve: 'solid',
+              badge: '🛑 RAS / PI3K/AKT Block',
+              valueTag: 'Growth Signal Quieted',
+              mechanismDetail:
+                'Chemical inhibition of the conserved RAS and PI3K/AKT growth axis initiates reverse organismal transmorphosis.'
+            },
+            {
+              x: 315,
+              y: 54,
+              curve: 'solid',
+              badge: '🧬 Chromatin Opening',
+              valueTag: 'HDAC + Wnt11 Active',
+              mechanismDetail:
+                'Histone deacetylase modifiers and Wnt11 developmental genes reopen youthful transcription across somatic nuclei.'
+            },
+            {
+              x: 525,
+              y: 24,
+              curve: 'solid',
+              badge: '🌱 Youthful Tissue Reset',
+              valueTag: 'Full Life-Cycle Reversal',
+              mechanismDetail:
+                'Single-nucleus profiling confirms mature adult cells transdifferentiate into a renewed juvenile organism.'
+            }
+          ],
+          citation: {
+            study: 'Grigorenko, Gusev, Rogaev et al., Cell (2026)',
+            pmid: '43166466',
+            url: 'https://doi.org/10.1016/j.cell.2026.10.048',
+            keyMetric: 'RAS/PI3K/AKT Inhibition & Chromatin Remodeling Trigger Whole-Body Rejuvenation'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Conserved RAS / PI3K/AKT Growth Pathway Inhibition Trigger',
+            deltaText: 'Direct Chemical Trigger',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          },
+          {
+            label: 'Histone Chromatin Remodeling & Wnt11 Developmental Reactivation',
+            deltaText: 'Induces ROT Program',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Somatic Cell Transdifferentiation Without Embryonic Niche Dependence',
+            deltaText: 'Whole-Organism Reset',
+            percentWidth: 89,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'RAS & PI3K/AKT Quieted',
+            detail:
+                'Inhibiting the conserved RAS and PI3K/AKT growth cascade lifts the brake holding adult cells in a fixed state.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Histone Locks Reopened',
+            detail:
+                'Chromatin-remodeling histone deacetylase modifiers loosen packed DNA to expose youthful regulatory regions.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Wnt11 & Reprogramming Factors',
+            detail:
+                'Expanded Wnt11 and lineage-reset transcription factors coordinate direct somatic cell conversion.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Youthful Body Restored',
+            detail:
+                'Adult jellyfish cells complete reverse organismal transmorphosis into a young, regenerating polyp.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #1 Experimental Layers in Turritopsis dohrnii (Cell, Dec 10, 2026)',
+          headers: ['Profiling Layer', 'Primary Discovery', 'Human Longevity Relevance'],
+          rows: [
+            {
+              col1: 'Single-Nucleus RNA + Chromatin',
+              col2: 'Adult cells convert directly (ROT)',
+              col3: 'Somatic identity is chemically plastic',
+              col3ColorClass: 'text-purple-300 font-semibold'
+            },
+            {
+              col1: 'Histone Deacetylase Modifiers',
+              col2: 'Artificially induce reversal',
+              col3: 'Mirrors epigenetic clock reset logic',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'RAS / PI3K/AKT Chemical Screen',
+              col2: 'Inhibition directly launches ROT',
+              col3: 'Shared with human IGF-1/mTOR longevity axis',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 2: Nature Aging - 1,057-Brain DNA Methylation Atlas & AD Mediation
+    // =========================================================================
+    {
+      number: 2,
+      id: 'study-2-brain-dna-methylation-mediation',
+      journal: 'Nature Aging',
+      publishDate: 'December 16, 2026',
+      headline:
+        'A 1,057-brain atlas proves chemical DNA tags carry 27.9% of how chronological age drives Alzheimer\'s damage',
+      socialHeadline:
+        'Human brain epigenetic aging directly mediates nearly 28% of age-linked Alzheimer\'s pathology',
+      socialSummary:
+        'Mapping prefrontal cortex DNA from 1,057 people aged 1 to 106 in Nature Aging revealed 899 chemical DNA tags tied to Alzheimer\'s pathology and showed DNA methylation mediates 27.9% of chronological aging\'s effect on brain damage.',
+      keyStatBadge: '27.9% Mediation • 1,057 Brains',
+      themeTag: 'Brain Epigenetic Clock',
+      accentColor: 'cyan',
+      paragraphs: [
+        'Growing older is by far the greatest risk factor for Alzheimer\'s disease, yet researchers have debated whether age-related shifts in DNA methylation (chemical tags attached to DNA that act like volume dials on genes) merely mark passing decades or actively help cause brain pathology. Publishing in Nature Aging, Dan Zhou, Keqing Zhu, and the China Brain Multi-omics Atlas Project built a comprehensive lifespan DNA methylation atlas of the human prefrontal cortex using brain tissue from 1,057 donors spanning ages 1 to 106 years.',
+        'Comparing these East Asian brain samples against European brain datasets and peripheral blood cohorts revealed an important reality for longevity tracking: age-related methylation changes in the brain match strongly across human ancestry groups, yet differ sharply from methylation patterns measured in standard blood tests. That tissue gap explains why blood-based epigenetic clocks can miss organ-specific brain vulnerability.',
+        'Zooming in on disease drivers, the researchers pinpointed 899 CpG sites (specific DNA docking spots where methylation tags attach) tied directly to Alzheimer\'s neuropathology, clustered around Wnt-GTPase signaling, neuron growth, structural scaffolding, and brain immune regulation. Formal mediation modeling proved that prefrontal cortex DNA methylation changes statistically account for 27.9 percent of chronological aging\'s total impact on Alzheimer\'s brain damage, establishing epigenetic drift as an active biological bridge rather than a passive bystander.'
+      ],
+      limits:
+        'Mediation modeling was conducted on postmortem prefrontal cortex tissue rather than longitudinal biopsies from living brains, so residual confounding or reverse effects from early amyloid accumulation cannot be completely ruled out. Because brain methylation patterns diverge from peripheral blood, non-invasive neuroimaging or cerebrospinal-fluid proxies are still needed to track these 899 cortical sites in living patients.',
+      futureImplications:
+        'Proving that brain epigenetic drift carries 27.9 percent of aging\'s Alzheimer\'s risk across a century-wide human cohort gives targeted epigenetic therapies a concrete clinical goal. Therapies designed to stabilize or reset cortical methylation at Wnt-GTPase and immune-regulatory gene switches could directly interrupt nearly a third of age-driven neurodegenerative vulnerability.',
+      studyUrl: 'https://doi.org/10.1038/s43587-026-01284-y',
+      doiLabel: 'Nature Aging • 10.1038/s43587-026-01284-y',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Lifespan Human Prefrontal Cortex DNA Methylation Atlas (N = 1,057, Ages 1–106)',
+        chartSubtitle: 'Tissue-Specific Brain CpG Sites Mediate 27.9% of Chronological Aging\'s Effect on AD Pathology',
+        sourceFigureBadge: 'SOURCE: Nature Aging (Dec 16, 2026) • DOI: 10.1038/s43587-026-01284-y • PMID: 43199614',
+        curveSpec: {
+          id: 'study2_brain_methylation_curve',
+          tabLabel: '🧬 27.9% Brain Epigenetic Link',
+          title: 'Prefrontal Cortex DNA Methylation Across 1–106 Years & Alzheimer\'s Mediation',
+          subtitle: '899 Pathology-Linked CpG Sites Bridge Chronological Age to Brain Neuropathology',
+          yAxisLabel: 'Epigenetic Drift',
+          yAxisTicks: ['High AD Risk', 'Moderate Drift', 'Youthful Baseline'],
+          xAxisLabels: ['Age 1–20', 'Age 30–40', 'Age 50–60', 'Age 70–80', 'Age 90–106'],
+          colorScheme: 'cyan_emerald',
+          phaseZones: [
+            { x: 52, width: 155, label: 'DEVELOPMENTAL STABILITY', tint: 'emerald' },
+            { x: 207, width: 165, label: 'MIDLIFE CPG DRIFT', tint: 'cyan' },
+            { x: 372, width: 153, label: '27.9% AD MEDIATION', tint: 'amber' }
+          ],
+          solidCurve: {
+            label: 'Cortical Methylation Drift Across 899 AD-Linked CpG Sites (27.9% Mediation)',
+            path: 'M 52,158 C 135,148 225,118 315,82 C 395,52 465,32 525,24',
+            areaPath:
+              'M 52,158 C 135,148 225,118 315,82 C 395,52 465,32 525,24 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 315,82 C 395,52 465,32 525,24'
+          },
+          secondaryCurve: {
+            label: 'Non-Brain Blood Clock Signal (Divergent Tissue Aging Profile)',
+            path: 'M 52,158 C 155,142 265,126 375,112 C 445,104 495,98 525,94',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 148,
+              curve: 'solid',
+              badge: '📊 N = 1,057 Lifespan Atlas',
+              valueTag: 'Ages 1 to 106 Yrs',
+              mechanismDetail:
+                'Prefrontal cortex profiling spans an entire human century, matching East Asian and European brain signatures.'
+            },
+            {
+              x: 315,
+              y: 82,
+              curve: 'solid',
+              badge: '🧪 899 AD-Linked CpG Tags',
+              valueTag: 'Wnt + Immune Genes',
+              mechanismDetail:
+                'Methylation shifts concentrate in Wnt-GTPase, neuron morphogenesis, cytoskeletal, and immune genes.'
+            },
+            {
+              x: 525,
+              y: 24,
+              curve: 'solid',
+              badge: '⚖️ Causal Mediation',
+              valueTag: '27.9% of Aging Effect',
+              mechanismDetail:
+                'DNA methylation changes explain 27.9% of chronological aging\'s total impact on Alzheimer\'s neuropathology.'
+            }
+          ],
+          citation: {
+            study: 'Zhou, Zhu et al. (CBMAP Consortium), Nature Aging (2026)',
+            pmid: '43199614',
+            url: 'https://doi.org/10.1038/s43587-026-01284-y',
+            keyMetric: 'Brain DNA Methylation Mediates 27.9% of Aging Effect on AD Pathology (N = 1,057)'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Cross-Ancestry Brain Methylation Concordance (East Asian vs. European Cortex)',
+            deltaText: 'Conserved Brain Clock',
+            percentWidth: 92,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-blue-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'AD Neuropathology Mediation Explained by Brain DNA Methylation',
+            deltaText: '27.9% Mediated',
+            percentWidth: 78,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: '899 Disease-Linked CpG Sites Enriched in Wnt-GTPase & Immune Pathways',
+            deltaText: '899 Cortical Loci',
+            percentWidth: 86,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Chronological Brain Aging (1–106y)',
+            detail:
+                'Decades reshape chemical DNA methylation marks in prefrontal cortex tissue across East Asian and European donors.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: '899 Pathology-Linked CpG Shifts',
+            detail:
+                'Epigenetic tags drift across Wnt-GTPase, cytoskeletal remodeling, neuron morphogenesis, and immune genes.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Tissue-Specific Divergence From Blood',
+            detail:
+                'Brain methylation shifts differ markedly from circulating blood cells, underscoring organ-specific aging clocks.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 4,
+            title: '27.9% AD Pathology Mediation',
+            detail:
+                'Mediation modeling shows cortical methylation carries 27.9% of aging\'s destructive link to Alzheimer\'s pathology.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #2 Human Brain Epigenetic Mediation Metrics (Nature Aging, Dec 16, 2026)',
+          headers: ['Atlas Dimension', 'Measured Scope', 'Key Biological Finding'],
+          rows: [
+            {
+              col1: 'Lifespan Brain Cohort',
+              col2: 'N = 1,057 (ages 1 to 106 years)',
+              col3: 'Consistent across East Asian & European brains',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Pathology-Linked Sites',
+              col2: '899 cortical CpG loci',
+              col3: 'Enriched in Wnt-GTPase, neuronal & immune pathways',
+              col3ColorClass: 'text-purple-300 font-bold'
+            },
+            {
+              col1: 'Mediation Share',
+              col2: '27.9% of chronological aging effect',
+              col3: 'Proves epigenetic tags bridge age to AD damage',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 3: Nature Aging - Plasma Proteomics Phenotype Scaling (n = 18,925)
+    // =========================================================================
+    {
+      number: 3,
+      id: 'study-3-plasma-proteomics-brain-phenotyping',
+      journal: 'Nature Aging',
+      publishDate: 'December 15, 2026',
+      headline:
+        'Blood-protein AI models scaled across 18,925 people boost Alzheimer\'s risk precision by 17.8%',
+      socialHeadline:
+        'Translating deep brain traits onto global blood samples improved Alzheimer\'s precision by 17.8%',
+      socialSummary:
+        'In Nature Aging, scientists trained blood-protein models on 1,611 deeply studied volunteers and applied them across 18,925 global samples, boosting Alzheimer\'s precision-recall by 17.8% and revealing APOE ε4 and sex-specific tau trajectories.',
+      keyStatBadge: '+17.8% Precision • n = 18,925',
+      themeTag: 'Plasma Proteomics AI',
+      accentColor: 'emerald',
+      paragraphs: [
+        'Large global blood biobanks now measure thousands of circulating proteins in tens of thousands of volunteers, yet raw blood protein lists rarely tell clinicians what is actually happening inside a person\'s brain. Publishing in Nature Aging, Shinya Tasaki, David Bennett, and the Global Neurodegeneration Proteomics Consortium solved that bottleneck by linking deep clinical autopsy cohorts to global blood datasets.',
+        'The team started with 1,611 volunteers in the Religious Orders Study and Memory and Aging Project (ROSMAP), where participants underwent years of memory testing alongside direct brain pathology exams. Using those rich records, they trained machine-learning models to predict roughly 100 specific clinical and brain-damage phenotypes directly from blood plasma proteins, then deployed those models across 18,925 blood samples in the global consortium.',
+        'Instead of acting as a black-box risk score, the predicted phenotype layer broke each person\'s risk into clear biological drivers, separating vascular injury, tau tangle accumulation, and APOE ε4 genetic progression (and confirming faster tau buildup in women). Using these interpretable predicted brain traits improved Alzheimer\'s classification precision-recall by an average of 17.8 percent over raw blood protein levels alone.'
+      ],
+      limits:
+        'Although the global validation cohort reached 18,925 individuals, the deep neuropathological training models came primarily from older ROSMAP participants and cross-cohort harmonization still depends on overlapping blood assay platforms. Prospective trials are needed to test how early these blood-predicted brain traits respond to lifestyle or drug interventions.',
+      futureImplications:
+        'By projecting deep brain autopsy ground truth onto routine blood draws, this framework turns passive blood proteomics into an individualized brain health dashboard. Clinical trials can use these decomposed risk signatures to match patients with vascular, amyloid, or tau-targeted longevity therapies years before dementia symptoms appear.',
+      studyUrl: 'https://doi.org/10.1038/s43587-026-01280-2',
+      doiLabel: 'Nature Aging • 10.1038/s43587-026-01280-2',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Scaling Deep Brain Phenotyping to 18,925 Global Plasma Proteomes',
+        chartSubtitle: 'ROSMAP Training (n = 1,611) -> Global Consortium Validation (n = 18,925)',
+        sourceFigureBadge: 'SOURCE: Nature Aging (Dec 15, 2026) • DOI: 10.1038/s43587-026-01280-2 • PMID: 43193628',
+        curveSpec: {
+          id: 'study3_plasma_proteomics_curve',
+          tabLabel: '🩸 +17.8% Blood Brain Detection',
+          title: 'Raw Blood Proteins vs. Phenotype-Projected Brain Risk Models (n = 18,925)',
+          subtitle: 'Predicting ~100 Clinical & Neuropathological Traits Sharpens Individualized Stratification',
+          yAxisLabel: 'Detection Precision',
+          yAxisTicks: ['+17.8% Gain', 'Moderate', 'Baseline'],
+          xAxisLabels: ['Raw Proteins', 'ROSMAP Train', '100 Traits', 'GNPC Scale', 'APOE/Tau Split'],
+          colorScheme: 'emerald_teal',
+          phaseZones: [
+            { x: 52, width: 155, label: 'RAW PROTEIN BASELINE', tint: 'slate' },
+            { x: 207, width: 165, label: 'ROSMAP DEPTH (n=1,611)', tint: 'cyan' },
+            { x: 372, width: 153, label: 'GLOBAL SCALE (n=18,925)', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Phenotype-Projected Blood Proteome Model (+17.8% Precision-Recall)',
+            path: 'M 52,138 C 145,128 225,96 315,62 C 395,38 465,28 525,24',
+            areaPath:
+              'M 52,138 C 145,128 225,96 315,62 C 395,38 465,28 525,24 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 315,62 C 395,38 465,28 525,24'
+          },
+          secondaryCurve: {
+            label: 'Unprojected Raw Blood Protein Levels Alone',
+            path: 'M 52,138 C 175,134 325,128 525,122',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 207,
+              y: 104,
+              curve: 'solid',
+              badge: '🧠 Deep Autopsy Ground Truth',
+              valueTag: 'n = 1,611 (ROSMAP)',
+              mechanismDetail:
+                'Models learn ~100 clinical and brain-pathology phenotypes from deeply characterized longitudinal volunteers.'
+            },
+            {
+              x: 372,
+              y: 44,
+              curve: 'solid',
+              badge: '🌍 Global Cohort Transfer',
+              valueTag: 'n = 18,925 (GNPC)',
+              mechanismDetail:
+                'Predicted phenotypes generalize across the Global Neurodegeneration Proteomics Consortium.'
+            },
+            {
+              x: 525,
+              y: 24,
+              curve: 'solid',
+              badge: '🎯 Interpretable Precision',
+              valueTag: '+17.8% PR Gain',
+              mechanismDetail:
+                'Decomposes risk into APOE ε4 progression and accelerated tau accumulation in women.'
+            }
+          ],
+          citation: {
+            study: 'Tasaki, Bennett et al. (GNPC), Nature Aging (2026)',
+            pmid: '43193628',
+            url: 'https://doi.org/10.1038/s43587-026-01280-2',
+            keyMetric: '+17.8% Higher Precision-Recall Over Raw Plasma Proteins Across n = 18,925'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'AD Classifier Precision-Recall Gain Using Predicted Brain Phenotypes',
+            deltaText: '+17.8% Over Raw Proteins',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Clinical & Brain Pathology Traits Modeled From Blood Plasma (ROSMAP)',
+            deltaText: '~100 Traits (n = 1,611)',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-blue-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Global Validation Across Diverse Neurodegeneration Cohorts (GNPC)',
+            deltaText: 'n = 18,925 Participants',
+            percentWidth: 97,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Deep ROSMAP Training (n = 1,611)',
+            detail:
+                'Blood protein signatures are anchored to ~100 verified cognitive and postmortem brain pathology traits.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Global GNPC Scaling (n = 18,925)',
+            detail:
+                'Trained trait predictors transfer onto 18,925 plasma samples from global neurodegeneration studies.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Driver Decomposition (APOE & Tau)',
+            detail:
+                'Separates APOE ε4 progression, female-accelerated tau buildup, and vascular components.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 4,
+            title: '+17.8% Diagnostic Precision Gain',
+            detail:
+                'Phenotype-projected scores outperform raw blood protein levels alone by 17.8% in precision-recall.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #3 Depth-Meets-Breadth Proteomics Architecture (Nature Aging, Dec 15, 2026)',
+          headers: ['Model Layer', 'Cohort Scale', 'Clinical Output'],
+          rows: [
+            {
+              col1: 'ROSMAP Deep Phenotyping',
+              col2: 'n = 1,611 (~100 traits)',
+              col3: 'Maps plasma proteins to brain pathology',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'GNPC Global Deployment',
+              col2: 'n = 18,925 plasma samples',
+              col3: 'Captures APOE ε4 & female tau acceleration',
+              col3ColorClass: 'text-purple-300 font-bold'
+            },
+            {
+              col1: 'Phenotype vs. Raw Proteins',
+              col2: '+17.8% precision-recall gain',
+              col3: 'Interpretable individual risk breakdown',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 4: Aging Cell - 29,390-Person Interpretable NMR Metabolic Clock
+    // =========================================================================
+    {
+      number: 4,
+      id: 'study-4-nmr-metabolic-aging-clock',
+      journal: 'Aging Cell',
+      publishDate: 'December 14, 2026',
+      headline:
+        'A 29,390-person blood metabolic clock ties biological age to albumin and inflammation, showing remission drops it ~3 years',
+      socialHeadline:
+        'An interpretable blood metabolite clock across 29,390 people shows disease-driven aging can partially reverse',
+      socialSummary:
+        'In Aging Cell, an NMR blood-metabolite clock built from 29,390 people aged 7 to 106 (r = 0.88) identified albumin and ESR inflammation as top drivers, predicted future heart events, and showed remission trims ~3 years of metabolic distortion.',
+      keyStatBadge: 'r = 0.88 • 29,390 People',
+      themeTag: 'Metabolic Aging Clock',
+      accentColor: 'amber',
+      paragraphs: [
+        'Epigenetic clocks track slow changes on DNA, but circulating blood metabolites change in real time alongside diet, infection, kidney stress, and inflammation. Publishing in Aging Cell, Alain Ibañez de Opakua, Oscar Millet, and colleagues analyzed high-throughput serum nuclear magnetic resonance (NMR, a magnetic scan that measures dozens of blood molecules at once) across 29,390 people aged 7 to 106 years, plus 121 external volunteers in Austria and 3,882 patients spanning 11 distinct diseases.',
+        'While raw NMR spectra predicted chronological age with r = 0.93 (roughly 6.5-year average error), overlapping signals hid which specific molecules mattered. By removing redundant signals and pairing metabolites with NMR-estimated clinical markers, the researchers built a transparent, unified clock (r = 0.88 across both sexes; r = 0.909 in women and r = 0.850 in men). Feature attribution showed chronic inflammation dominates metabolic aging, led by blood albumin (the body\'s main transport and repair protein, contributing 3.1 years of age weight) and erythrocyte sedimentation rate (ESR, a classic inflammation readout contributing 2.4 years).',
+        'Crucially, testing the 3,882 disease samples revealed that illness does not simply push everyone down one uniform aging path: kidney failure, liver fat disease, acute viral infections, and metabolic syndrome each left distinct molecular footprints, and people who later suffered cardiovascular events already tested metabolically older at baseline. Encouragingly, in inflammatory bowel disease, patients who achieved clinical remission showed roughly 3 years less metabolic age distortion than those with active flares, confirming that metabolic age acceleration is dynamically reversible.'
+      ],
+      limits:
+        'Although the main training pool covered 29,390 people and included an independent 121-person Austrian cohort, most of the 11 disease cohorts were cross-sectional rather than long-term interventional trials tracking the same patients before and after therapy. Cross-cohort accuracy also varied when individual studies were held out (mean r = 0.49 across heterogeneous lab protocols).',
+      futureImplications:
+        'Because routine NMR blood panels are fast, reproducible, and inexpensive compared with deep multi-omics, an interpretable metabolic clock centered on albumin, inflammation, and kidney-energy balance can serve as an early-warning readout for cardiovascular risk and treatment recovery. Tracking whether lifestyle or anti-inflammatory protocols shave years off metabolic distortion gives clinicians an immediate feedback loop.',
+      studyUrl: 'https://doi.org/10.1111/acel.70886',
+      doiLabel: 'Aging Cell • 10.1111/acel.70886',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Interpretable NMR Metabolic Clock Across 29,390 Individuals & 11 Diseases',
+        chartSubtitle: 'Albumin (3.1y) & ESR Inflammation (2.4y) Dominate Metabolic Age; Clinical Remission Trims ~3 Years',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 14, 2026) • DOI: 10.1111/acel.70886 • PMID: 43182962',
+        curveSpec: {
+          id: 'study4_nmr_metabolic_clock_curve',
+          tabLabel: '⏱️ NMR Metabolic Clock (29K)',
+          title: 'Metabolic Age Trajectory: Healthy Aging vs. Inflammatory Flare & Remission Recovery',
+          subtitle: 'Serum NMR Clock (r = 0.88) Captures Both Baseline CVD Risk & Reversible Allostatic Recovery',
+          yAxisLabel: 'Metabolic Age Delta',
+          yAxisTicks: ['+3+ Yrs Flare', 'Healthy Slope', 'Remission Recovery'],
+          xAxisLabels: ['Baseline', 'Inflammatory Stress', 'Active Disease', 'Treatment / Recovery', 'Remission (-3 Yrs)'],
+          colorScheme: 'amber_cyan',
+          phaseZones: [
+            { x: 52, width: 135, label: 'BASELINE TRAJECTORY', tint: 'cyan' },
+            { x: 187, width: 165, label: 'INFLAMMATORY DISTORTION', tint: 'amber' },
+            { x: 352, width: 173, label: 'ALLOSTATIC REMISSION (-3y)', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Inflammatory Flare & Remission Recovery (~3-Year Reduction in Metabolic Distortion)',
+            path: 'M 52,126 C 125,112 195,52 275,38 C 355,44 435,98 525,118',
+            areaPath:
+              'M 52,126 C 125,112 195,52 275,38 C 355,44 435,98 525,118 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 275,38 C 355,44 435,98 525,118'
+          },
+          secondaryCurve: {
+            label: 'Healthy Population Reference Trajectory (n = 29,390, Ages 7–106)',
+            path: 'M 52,126 C 175,124 345,122 525,120',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 115,
+              y: 115,
+              curve: 'solid',
+              badge: '🩸 Top Predictors (SHAP)',
+              valueTag: 'Albumin 3.1y • ESR 2.4y',
+              mechanismDetail:
+                'Serum albumin (3.1 years) and ESR inflammation (2.4 years) nearly double the impact of alanine (1.6y) and 1,5-anhydrosorbitol (1.4y).'
+            },
+            {
+              x: 275,
+              y: 38,
+              curve: 'solid',
+              badge: '🚨 Pre-Event Acceleration',
+              valueTag: 'Higher Baseline CVD Age',
+              mechanismDetail:
+                'Individuals who later experienced cardiovascular events already exhibited elevated predicted metabolic age at baseline.'
+            },
+            {
+              x: 525,
+              y: 118,
+              curve: 'solid',
+              badge: '📉 Reversible Distortion',
+              valueTag: '~3 Years Lower in Remission',
+              mechanismDetail:
+                'IBD patients in clinical remission displayed ~3 years lower metabolic distortion than active-disease patients.'
+            }
+          ],
+          citation: {
+            study: 'Ibañez de Opakua, Millet et al., Aging Cell (2026)',
+            pmid: '43182962',
+            url: 'https://doi.org/10.1111/acel.70886',
+            keyMetric: 'r = 0.88 Interpretable NMR Clock Across 29,390 Individuals + ~3-Year Remission Recovery'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Unified Interpretable Clock Accuracy Across Lifespan (n = 29,390, Ages 7–106)',
+            deltaText: 'r = 0.88 (Women 0.909)',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-cyan-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Full 1D NOESY Serum Spectral Age Accuracy (Raw NMR Signal)',
+            deltaText: 'r = 0.93 (RMSE 6.5y)',
+            percentWidth: 93,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Metabolic Age Distortion Reduction in Clinical Remission vs. Active IBD',
+            deltaText: '~3 Years Lower',
+            percentWidth: 84,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Serum NMR Profiling (n = 29,390)',
+            detail:
+                'High-throughput NMR spectroscopy measures lipoproteins, amino acids, energy metabolites, and inflammatory markers.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Albumin & ESR Lead Age Drivers',
+            detail:
+                'Removing redundant signals exposes albumin (3.1y) and ESR inflammation (2.4y) as top aging determinants.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Disease-Specific Signatures',
+            detail:
+                'Kidney disease, fatty liver, infections, and pre-event CVD show distinct distortions rather than uniform aging.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Remission Reverses Distortion',
+            detail:
+                'Patients entering clinical remission recover ~3 years of metabolic age distortion back toward healthy norms.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #4 NMR Metabolic Aging Clock Performance (Aging Cell, Dec 14, 2026)',
+          headers: ['Model / Cohort', 'Sample Size', 'Measured Performance / Shift'],
+          rows: [
+            {
+              col1: 'Interpretable Unified Clock',
+              col2: 'n = 29,390 (ages 7–106)',
+              col3: 'r = 0.88 (RMSE ~8.7 yrs); Austria r = 0.81',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Top Individual Drivers (SHAP)',
+              col2: 'Albumin & ESR Inflammation',
+              col3: '3.1 yrs & 2.4 yrs mean age attribution',
+              col3ColorClass: 'text-amber-300 font-bold'
+            },
+            {
+              col1: 'Disease Recovery & CVD Risk',
+              col2: '11 cohorts (n = 3,882)',
+              col3: 'Higher baseline CVD age; ~3 yrs lower in IBD remission',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 5: Aging Cell - Acute 26-Hour Fasting & Human Longevity Gene ADH1B
+    // =========================================================================
+    {
+      number: 5,
+      id: 'study-5-acute-fasting-adh1b-resilience',
+      journal: 'Aging Cell',
+      publishDate: 'December 14, 2026',
+      headline:
+        'A 26-hour fast shifts 470 human genes (11× more than mild fasting) and activates the longevity-linked ADH1B hub',
+      socialHeadline:
+        'Acute 26-hour fasting unlocks genetic longevity programs far more broadly than daily intermittent fasting',
+      socialSummary:
+        'Modeling human longevity genetics across 2.61 million effective genomes in Aging Cell showed a single 26-hour fast changes 470 genes (vs. 23–41 in chronic intermittent fasting) and converges directly on the human longevity gene ADH1B.',
+      keyStatBadge: '470 Genes • 26h Fast vs. IF',
+      themeTag: 'Fasting & Longevity Genetics',
+      accentColor: 'rose',
+      paragraphs: [
+        'Periodic fasting and calorie restriction reliably extend lifespan in animals by quieting nutrient-growth switches such as insulin/IGF-1 and mTOR while turning on cellular recycling (autophagy). Yet in humans, scientists have struggled to prove which fasting duration actually engages the inherited genetic networks behind exceptional longevity and disease-free aging.',
+        'Publishing in Aging Cell, Rui Qiang Li, Lin Xu, and colleagues first built a unified genetic model of healthy human aging called gResilience by combining five traits (lifespan, parental lifespan, exceptional longevity, reduced disease burden, and reduced frailty) across an effective sample size of 2.61 million genomes, identifying 42 lead genetic variants across 33 genomic regions. They then tested how human blood and tissue gene expression responds to 6 or 12 months of mild chronic intermittent fasting versus an acute 26-hour fast.',
+        'The contrast was dramatic: 6 and 12 months of chronic intermittent fasting altered just 23 and 41 genes, showing weak overlap with inherited longevity resilience. By contrast, a 26-hour acute fast remodeled 470 genes (more than 11 times broader), strongly switching on fat, acyl-CoA, and ketone fuel pathways and overlapping with 7 gResilience genes. Cross-checking protein-genetics data across three independent cohorts (UKB-PPP, deCODE, and Fenland) pinned down ADH1B (specifically its functional variant rs1229984) as a shared bridge linking deep acute fasting directly to human longevity genetics.'
+      ],
+      limits:
+        'Genetic colocalization and multi-tissue transcriptome associations establish strong statistical convergence rather than proving that taking an ADH1B-targeting intervention alone reproduces the lifespan benefits of fasting. In addition, the acute 26-hour fasting transcriptomic dataset measured short-term mRNA shifts rather than multi-year human clinical survival endpoints.',
+      futureImplications:
+        'Demonstrating that a deeper 26-hour fast flips more than eleven times as many human metabolic genes as mild daily intermittent fasting helps explain why periodic 24-to-120-hour fasting-mimicking cycles deliver stronger cellular remodeling. Targeting the ADH1B-resilience axis and pairing periodic deep fasts with structured refeeding offers a practical path to tap conserved human longevity genetics.',
+      studyUrl: 'https://doi.org/10.1111/acel.70884',
+      doiLabel: 'Aging Cell • 10.1111/acel.70884',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Chronic Intermittent Fasting vs. 26-Hour Acute Fasting Convergence With gResilience',
+        chartSubtitle: 'Multivariate Human Longevity Genetics (Effective N = 2,611,916) + Transcriptomics + Proteogenomics',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 14, 2026) • DOI: 10.1111/acel.70884 • PMID: 43186078',
+        curveSpec: {
+          id: 'study5_acute_fasting_adh1b_curve',
+          tabLabel: '🔥 26h Fast vs. Mild IF',
+          title: 'Human Gene Remodeling & Longevity Resilience Activation by Fasting Depth',
+          subtitle: '26-Hour Acute Fast Shifts 470 Genes (11.5× Chronic 12-Month IF) & Activates ADH1B',
+          yAxisLabel: 'Gene Remodeling',
+          yAxisTicks: ['470 DEGs (26h)', '200 DEGs', '23–41 DEGs (IF)'],
+          xAxisLabels: ['Baseline', '6m Chronic IF', '12m Chronic IF', '16h Window', '26h Acute Fast'],
+          colorScheme: 'amber_cyan',
+          phaseZones: [
+            { x: 52, width: 225, label: 'MILD CHRONIC IF (23–41 GENES)', tint: 'slate' },
+            { x: 277, width: 115, label: 'GLYCOGEN DEPLETION', tint: 'amber' },
+            { x: 392, width: 133, label: '470 GENES + ADH1B AXIS', tint: 'emerald' }
+          ],
+          solidCurve: {
+            label: 'Acute Fasting Gene Remodeling & gResilience Overlap (470 DEGs at 26h)',
+            path: 'M 52,158 C 145,154 225,148 315,126 C 385,96 455,44 525,24',
+            areaPath:
+              'M 52,158 C 145,154 225,148 315,126 C 385,96 455,44 525,24 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 385,96 C 455,44 525,24'
+          },
+          secondaryCurve: {
+            label: 'Chronic Intermittent Fasting Transcriptional Shift (23 at 6m -> 41 at 12m)',
+            path: 'M 52,158 C 165,155 315,150 525,146',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 200,
+              y: 152,
+              curve: 'secondary',
+              badge: '⏱️ Chronic IF (6–12 Mo)',
+              valueTag: '23–41 Genes',
+              mechanismDetail:
+                '6 and 12 months of mild intermittent fasting shifted 23 and 41 genes with minimal genetic colocalization.'
+            },
+            {
+              x: 425,
+              y: 66,
+              curve: 'solid',
+              badge: '⚡ 26-Hour Metabolic Switch',
+              valueTag: '470 Genes (11.5×)',
+              mechanismDetail:
+                '26 hours of fasting triggers fatty-acid, acyl-CoA, and lipid remodeling across 470 genes, intersecting 7 longevity genes.'
+            },
+            {
+              x: 525,
+              y: 24,
+              curve: 'solid',
+              badge: '🧬 ADH1B rs1229984',
+              valueTag: '3-Cohort pQTL Match',
+              mechanismDetail:
+                'Proteogenomic colocalization across UKB-PPP, deCODE, and Fenland links ADH1B to gResilience.'
+            }
+          ],
+          citation: {
+            study: 'Li, Xu et al., Aging Cell (2026)',
+            pmid: '43186078',
+            url: 'https://doi.org/10.1111/acel.70884',
+            keyMetric: '26-Hour Fast Remodels 470 Genes (vs. 23–41 in Chronic IF) & Activates ADH1B'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Acute 26-Hour Fast Transcriptional Shift (Fatty-Acid & Ketone Pathways)',
+            deltaText: '470 Genes Shifted',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: '12-Month Chronic Intermittent Fasting Transcriptional Shift',
+            deltaText: '41 Genes Shifted',
+            percentWidth: 18,
+            barColorClass: 'bg-gradient-to-r from-slate-500 to-cyan-500',
+            textColorClass: 'text-slate-300'
+          },
+          {
+            label: '6-Month Chronic Intermittent Fasting Transcriptional Shift',
+            deltaText: '23 Genes Shifted',
+            percentWidth: 12,
+            barColorClass: 'bg-gradient-to-r from-slate-600 to-slate-400',
+            textColorClass: 'text-slate-400'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'gResilience Genetic Map (2.61M)',
+            detail:
+                'Genomic SEM across 5 aging traits isolates 42 lead variants and 33 loci governing inherited human longevity.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: '26h Fast Unlocks 470 Genes',
+            detail:
+                'Acute 26-hour fasting triggers 470 differentially expressed genes (>11× chronic intermittent fasting).',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: '7 Convergent Fasting-Longevity Hubs',
+            detail:
+                'Intersects gResilience at ADH1B, SEMA3F, ZNRF3, SLC22A3, FAT3, FADS3, and CKB across tissues.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'ADH1B rs1229984 Colocalization',
+            detail:
+                'Confirmed across UKB-PPP, deCODE, and Fenland cohorts as a shared genetic-fasting longevity axis.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #5 Fasting Depth vs. Human Longevity Genetics (Aging Cell, Dec 14, 2026)',
+          headers: ['Intervention / Cohort', 'Transcriptional Scope', 'gResilience Genetic Link'],
+          rows: [
+            {
+              col1: '6–12 Mo Chronic Intermittent Fasting',
+              col2: '23 genes (6m) / 41 genes (12m)',
+              col3: 'Minimal proteogenomic convergence',
+              col3ColorClass: 'text-slate-300 font-semibold'
+            },
+            {
+              col1: 'Acute 26-Hour Fast',
+              col2: '470 genes (>11× broader shift)',
+              col3: '7 convergent longevity-resilience genes',
+              col3ColorClass: 'text-amber-300 font-bold'
+            },
+            {
+              col1: 'ADH1B (rs1229984) Axis',
+              col2: 'Upregulated by acute fasting',
+              col3: 'Shared cis-pQTL signal across 3 cohorts',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  // ===========================================================================
+  // PROTOCOL OF THE WEEK: Dr. Valter Longo 7-Day Fasting-Mimicking & Refeed Cycle
+  // ===========================================================================
+  protocolOfTheWeek: {
+    kind: 'protocol',
+    id: 'valter_longo_5day_fmd_refeed_protocol',
+    discoverFamilyKey: 'protocol_valter_longo_senolytic',
+    exploreDeepLink:
+      '/explore?mode=discover&tab=protocols&item=valter_longo_5day_fmd_refeed_protocol&type=protocol',
+    name: '7-Day Fasting-Mimicking & Stem-Cell Refeed Cycle',
+    badgeText: '3 Monthly Cycles: -2.5 Yrs Bio Age • Bridges Studies #1, #4 & #5',
+    stepsAndTimeBadge: '3 Steps • 7-Day Cycle (Once Every 1–3 Mo)',
+    creatorName: 'Dr. Valter Longo',
+    creatorAffiliation: 'USC Longevity Institute',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_senolytic_clearance.jpg',
+    hookStats: [
+      {
+        value: '-2.5 Yrs',
+        label: 'Biological Age',
+        sublabel: 'Three monthly 5-day FMD cycles lowered human blood biological age by 2.5 years (Nat Commun 2024)',
+        accent: 'emerald'
+      },
+      {
+        value: '-30%',
+        label: 'IGF-1 Growth Signal',
+        sublabel: 'Temporarily quiets the nutrient-sensing IGF-1, mTORC1, and PI3K/AKT pathways tied to Study #1',
+        accent: 'cyan'
+      },
+      {
+        value: '7 Days',
+        label: 'FMD + Refeed Cycle',
+        sublabel: '5 days of low-protein plant nourishment followed by 2 days of high-protein strength rebuilding',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Lowers median human biological age by 2.5 years across three 5-day cycles (Brandhorst et al., Nature Communications 2024) while shrinking liver and visceral fat',
+      'Directly bridges Study #1 and Study #5: multi-day low-protein fasting quiets IGF-1 and PI3K/AKT growth signaling while triggering far broader genetic remodeling than mild daily fasting',
+      'Supports Study #4\'s albumin and inflammation targets by lowering elevated hs-CRP without sacrificing lean muscle or bone density',
+      'Uses structured Days 6 to 7 high-protein refeeding (1.8 g/kg) plus compound strength training so newly primed repair cells rebuild functional muscle'
+    ],
+    oneLinePromise:
+      'Execute 5 days of precise plant-based fasting-mimicking nutrition (1,100 kcal Day 1, then 750 kcal/day with ≤18 g plant protein) paired with easy Zone 1 walks, followed by 2 days of 1.8 g/kg protein and lifting.',
+    whyIncluded:
+      'Study #1 (Cell, Dec 10) proved that quieting the conserved RAS and PI3K/AKT growth pathway initiates whole-body cellular renewal, while Study #5 (Aging Cell, Dec 14) showed mild daily intermittent fasting shifts only 23 to 41 human genes compared with 470 genes during deeper acute fasting. Dr. Valter Longo\'s clinical Fasting-Mimicking Diet (Sci Transl Med 2017; Nat Commun 2024) gives humans a safe, food-based way to push past that threshold, reducing biological age by 2.5 years and lowering IGF-1 by ~30% without losing muscle.',
+    pubmedLinks: [
+      {
+        label: 'Brandhorst et al., Nature Communications (PMID: 38378685)',
+        pmid: '38378685',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/38378685/'
+      },
+      {
+        label: 'Wei et al., Science Translational Medicine (PMID: 28202779)',
+        pmid: '28202779',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28202779/'
+      }
+    ],
+    levlScoreOptimal: '+5.8 LEVL',
+    levlScoreBeginner: '+3.9 LEVL',
+    curveKey: 'fasting_metabolic_switch_autophagy',
+    curveSpec: {
+      id: 'newsletter_protocol_longo_fmd_curve',
+      tabLabel: '♻️ 5-Day FMD + 2-Day Rebuild',
+      title: 'Fasting-Mimicking Cycle: IGF-1 Suppression, Autophagy & Stem-Cell Refeed',
+      subtitle: 'Days 1–5 Low-Protein Cellular Cleanup (750 kcal) -> Days 6–7 Anabolic Rebuild (1.8 g/kg Protein)',
+      yAxisLabel: 'Cleanup & Rebuild',
+      yAxisTicks: ['Peak Autophagy / Rebuild', 'Metabolic Switch', 'Fed Baseline'],
+      xAxisLabels: ['Day 1 (1,100)', 'Day 2 (Switch)', 'Day 3 (750)', 'Day 5 (Peak)', 'Day 6 (Refeed)', 'Day 7 (Rebuild)'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 135, label: 'GLYCOGEN RUN-DOWN', tint: 'slate' },
+        { x: 187, width: 195, label: 'DEEP AUTOPHAGY (≤18G PROTEIN)', tint: 'amber' },
+        { x: 382, width: 143, label: 'STEM-CELL REFEED', tint: 'emerald' }
+      ],
+      solidCurve: {
+        label: 'Ketones (BHB), Cellular Recycling (Autophagy) & Post-Fast Tissue Rebuild',
+        path: 'M 52,158 C 115,148 165,112 225,58 C 285,26 335,24 382,34 C 435,54 485,36 525,26',
+        areaPath:
+          'M 52,158 C 115,148 165,112 225,58 C 285,26 335,24 382,34 C 435,54 485,36 525,26 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 225,58 C 285,26 335,24 382,34'
+      },
+      secondaryCurve: {
+        label: 'Circulating IGF-1 & mTORC1 Growth Signal (-30% During Days 2–5 -> Refeed Bounce)',
+        path: 'M 52,32 C 115,48 175,98 245,146 C 305,158 345,158 382,148 C 435,96 485,54 525,38',
+        style: 'crossover_partner'
+      },
+      nodes: [
+        {
+          x: 115,
+          y: 148,
+          curve: 'solid',
+          badge: '🥗 Day 1 Transition',
+          valueTag: '1,100 kcal Plant',
+          mechanismDetail:
+            'Day 1 eases hepatic glycogen down using complex vegetables and healthy monounsaturated plant fats.'
+        },
+        {
+          x: 315,
+          y: 25,
+          curve: 'solid',
+          badge: '♻️ Days 2–5 Autophagy Peak',
+          valueTag: '750 kcal • -30% IGF-1',
+          mechanismDetail:
+            'Holding protein ≤18 g/day keeps IGF-1 and mTORC1 quiet so AMPK and ULK1 clear worn-out cell parts.'
+        },
+        {
+          x: 525,
+          y: 26,
+          curve: 'solid',
+          badge: '💪 Days 6–7 Stem-Cell Refeed',
+          valueTag: '1.8 g/kg + Lifting',
+          mechanismDetail:
+            'Clean protein pulses plus compound strength training channel newly primed repair cells into muscle and bone.'
+        }
+      ],
+      citation: {
+        study: 'Wei et al. (Sci Transl Med 2017) & Brandhorst et al. (Nat Commun 2024)',
+        pmid: '38378685',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/38378685/',
+        keyMetric: '-2.5 Years Biological Age & -30% IGF-1 Across 3 Monthly 5-Day FMD Cycles'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Glycogen Transition (Days 1–2)',
+        window: 'Hours 18 to 48',
+        detail:
+          'Liver glycogen depletes as ketones rise and circulating insulin and IGF-1 begin dropping smoothly.'
+      },
+      {
+        phase: 'Phase 2: Deep Cellular Cleanup (Days 3–5)',
+        window: 'Days 3 to 5',
+        detail:
+          'Low amino-acid intake (≤18 g plant protein) maximizes autophagy recycling and visceral fat mobilization.'
+      },
+      {
+        phase: 'Phase 3: Stem-Cell Rebuild (Days 6–7)',
+        window: 'Days 6 to 7 & Monthly Cycles',
+        detail:
+          'Returning to 1.8 g/kg protein with strength training drives lymphoid immune renewal and -2.5y biological age across 3 cycles.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Cellular Longevity', score: 97, effectStat: '-2.5 Yrs Bio Age & +40% Autophagy', color: '#10b981' },
+      { vectorName: 'Metabolic Health', score: 92, effectStat: '-30% Liver Fat & Visceral Fat Drop', color: '#06b6d4' },
+      { vectorName: 'Cancer Defense', score: 90, effectStat: '-30% Circulating IGF-1', color: '#a855f7' },
+      { vectorName: 'Chronic Inflammation', score: 88, effectStat: 'Lowers hs-CRP & Immune Renewal', color: '#f59e0b' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Execute 5-Day Plant-Based FMD Nutrition',
+        timingAndFrequency: 'Days 1–5 (6–8h Eating Window) • Every 1–3 Months',
+        optimalDoseBadge: '1,100 kcal Day 1 -> 750 kcal Days 2–5',
+        beginnerDoseBadge: '2-Day 24h Fast or 5-Day Guided Kit',
+        optimalInstruction:
+          'On Day 1 eat 1,100 kcal (11% plant protein, 46% monounsaturated fats such as olives and macadamia nuts, 43% complex vegetables). On Days 2 to 5 drop to 750 kcal/day with ≤18 g plant-only protein and <5 g sugar inside a 6-to-8-hour daytime window.',
+        beginnerInstruction:
+          'If new to multi-day fasting-mimicking cycles, start with a single 24-to-26-hour water-and-electrolyte fast once a month (matching Study #5) or use a clinically pre-measured 5-day FMD meal box with physician clearance.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Walk Easy in Zone 1 With Electrolytes',
+        timingAndFrequency: 'Days 1–5 Morning/Midday • 30 Min Daily',
+        optimalDoseBadge: '30 Min @ <60% Max HR + Electrolytes',
+        beginnerDoseBadge: '20 Min Relaxed Nasal Walk',
+        optimalInstruction:
+          'Skip heavy lifting and intense intervals during Days 1 to 5 so stress-hormone cortisol does not break down muscle. Perform 30 minutes of gentle nasal-breathing outdoor walking (<60% max heart rate) paired with sodium, potassium, and magnesium electrolytes.',
+        beginnerInstruction:
+          'Take a calm 20-minute flat neighborhood walk after your midday broth and sip unsweetened mineral water or herbal tea whenever mild hunger waves appear.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Run the 2-Day Stem-Cell Refeed & Strength Session',
+        timingAndFrequency: 'Days 6–7 Afternoon • Post-FMD Rebuild',
+        optimalDoseBadge: '1.8 g/kg Protein + 50-Min Compound Lifting',
+        beginnerDoseBadge: 'Gentle Soup Break -> 35-Min Full-Body Lift',
+        optimalInstruction:
+          'On Day 6 morning, break the cycle gently with fermented foods and vegetable soup, then ramp up to 1.8 g/kg/day of clean whole-food protein across Days 6 and 7. Perform one 50-minute compound strength session (squats, deadlifts, presses, rows) on Day 6 or 7 to direct renewal into lean muscle.',
+        beginnerInstruction:
+          'Reintroduce regular meals slowly over Day 6 (starting with steamed vegetables, olive oil, and easily digested fish or legumes) before resuming moderate strength training on Day 7.'
+      }
+    ],
+    beginnerScalingNote:
+      'Build comfort with a single monthly 24-to-26-hour fast or a pre-portioned 5-day FMD plan before attempting custom multi-day cycles, and never stack intense workouts on 750-kcal days.',
+    cautions:
+      'Do not attempt multi-day fasting-mimicking cycles if you are underweight (BMI < 18.5), pregnant, breastfeeding, frail/over age 70 without medical supervision, or taking insulin or sulfonylurea glucose-lowering medications without doctor oversight.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  // ===========================================================================
+  // MODALITY OF THE WEEK: Finnish Dry Sauna (174°F–200°F)
+  // ===========================================================================
+  modalityOfTheWeek: {
+    kind: 'modality',
+    id: 'dry_sauna',
+    discoverFamilyKey: 'sauna',
+    exploreDeepLink: '/explore?mode=discover&tab=modalities&item=dry_sauna&type=modality',
+    name: 'Finnish Dry Sauna (174°F–200°F)',
+    badgeText: '-50% Fatal CVD & -66% Dementia Risk • Bridges Studies #2 & #4',
+    stepsAndTimeBadge: '4 Steps • 15–20 Min (4–7×/Wk)',
+    creatorName: 'Dr. Jari Laukkanen & Dr. Rhonda Patrick',
+    creatorAffiliation: 'University of Eastern Finland / FoundMyFitness',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_finnish_sauna.jpg',
+    hookStats: [
+      {
+        value: '-50%',
+        label: 'Fatal Heart Events',
+        sublabel: '20-year Finnish KIHD study (n = 2,315) linked 4–7 sessions/week to half the fatal CVD rate',
+        accent: 'emerald'
+      },
+      {
+        value: '-66%',
+        label: 'Dementia Risk',
+        sublabel: 'Frequent high-heat sauna bathing lowered Alzheimer\'s and dementia incidence by 65–66%',
+        accent: 'cyan'
+      },
+      {
+        value: '+50%',
+        label: 'HSP70 Repair Proteins',
+        sublabel: 'Core heat (+1.5°C) activates heat-shock proteins that refold damaged proteins for 48 hours',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Lowers fatal cardiovascular disease risk by 50% and all-cause mortality by 40% in the 20-year prospective KIHD cohort (PMID 25705824), directly countering Study #4\'s vascular metabolic aging',
+      'Associated with 66% lower dementia and 65% lower Alzheimer\'s risk over two decades, reinforcing Study #2 and Study #3\'s brain resilience focus',
+      'Surges endothelial nitric oxide synthase (eNOS, which relaxes blood vessels) while reducing systemic inflammation markers linked to biological clock acceleration',
+      'Triggers Heat Shock Protein 70 (HSP70, cellular protein-folding repair chaperones) and a steep core temperature drop afterward that deepens nighttime slow-wave sleep'
+    ],
+    oneLinePromise:
+      'Spend 15 to 20 minutes in dry sauna heat (174°F to 200°F / 80°C to 93°C) 4 to 7 times per week with pre/post electrolytes to activate HSP70 repair proteins and cardiovascular conditioning.',
+    whyIncluded:
+      'Study #4 (Aging Cell, Dec 14) identified chronic systemic inflammation and cardiovascular metabolic distortion as core drivers of human biological aging, while Studies #2 and #3 highlighted the urgency of protecting brain structure decades before Alzheimer\'s symptoms appear. Across 20 years of follow-up in 2,315 adults, Dr. Jari Laukkanen\'s Finnish sauna research (JAMA Internal Medicine 2015; Age and Ageing 2017) linked 4 to 7 weekly 174°F+ sessions to 50% lower fatal heart disease, 40% lower all-cause mortality, and 66% lower dementia risk.',
+    pubmedLinks: [
+      {
+        label: 'Laukkanen et al., JAMA Internal Medicine (PMID: 25705824)',
+        pmid: '25705824',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25705824/'
+      },
+      {
+        label: 'Laukkanen et al., Mayo Clinic Proceedings (PMID: 30077204)',
+        pmid: '30077204',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30077204/'
+      }
+    ],
+    levlScoreOptimal: '+5.4 LEVL',
+    levlScoreBeginner: '+3.5 LEVL',
+    curveKey: 'sauna_hsp70_gh_cardio',
+    curveSpec: {
+      id: 'newsletter_modality_sauna_hsp70',
+      tabLabel: '🔥 HSP70 & Vascular Curve',
+      title: 'Finnish Sauna Threshold (174°F+): Core Heat, Growth Hormone & 48h HSP70 Repair',
+      subtitle: '20 Mins @ ≥174°F (+1.5°C Core Rise) -> Endothelial Nitric Oxide + 48h Heat-Shock Protection',
+      yAxisLabel: 'HSP70 & GH Surge',
+      yAxisTicks: ['Peak GH / HSP70', '+50% HSP70', 'Baseline'],
+      xAxisLabels: ['0m', '10m', '20m (174°F+)', '+1h (Cooldown)', '+6h', '+24h (HSP70)', '+48h'],
+      colorScheme: 'rose_amber',
+      phaseZones: [
+        { x: 52, width: 120, label: 'THERMAL RAMP', tint: 'amber' },
+        { x: 172, width: 155, label: 'GH SURGE & ENOS DILATION', tint: 'cyan' },
+        { x: 327, width: 198, label: '48H HSP70 REPAIR WINDOW', tint: 'emerald' }
+      ],
+      solidCurve: {
+        label: '20 Mins @ ≥174°F (+1.5°C Core Inflection -> GH Surge & 48h HSP70 Chaperones)',
+        path: 'M 52,155 C 85,145 125,85 168,28 C 215,24 265,55 345,68 C 415,78 475,95 525,115',
+        areaPath:
+          'M 52,155 C 85,145 125,85 168,28 C 215,24 265,55 345,68 C 415,78 475,95 525,115 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 125,85 C 148,48 158,30 168,28 C 195,25 235,40 265,55'
+      },
+      secondaryCurve: {
+        label: 'Mild Warmth (<10m or <150°F Dry • Core Temp Below Threshold)',
+        path: 'M 52,155 C 95,148 135,128 168,132 C 225,142 325,152 525,155',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 168,
+          y: 28,
+          curve: 'solid',
+          badge: '🌡️ 20m @ 174°F+ (79°C+)',
+          valueTag: '+1.5°C Core Temp',
+          mechanismDetail:
+            'Reaching ~101.3°F (38.5°C) core temperature mimics moderate-to-vigorous cardio output (~120–150 bpm) and triggers pituitary growth hormone.'
+        },
+        {
+          x: 265,
+          y: 55,
+          curve: 'solid',
+          badge: '🫀 Vascular eNOS Surge',
+          valueTag: 'Arterial Compliance ↑',
+          mechanismDetail:
+            'High cutaneous blood flow drives laminar shear stress along artery walls, releasing blood-vessel-relaxing nitric oxide.'
+        },
+        {
+          x: 415,
+          y: 78,
+          curve: 'solid',
+          badge: '🛡️ 48h HSP70 Protection',
+          valueTag: 'Proteostasis Repair',
+          mechanismDetail:
+            'Heat-shock factor 1 elevates HSP70 chaperones for up to 48 hours to refold misfolded proteins and curb neuroinflammation.'
+        }
+      ],
+      citation: {
+        study: 'Laukkanen et al., JAMA Intern Med (2015) & Mayo Clin Proc (2018)',
+        pmid: '25705824',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/25705824/',
+        keyMetric: '-50% Fatal CVD, -40% All-Cause Mortality & -66% Dementia Risk (4–7×/Week)'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Heat Acclimation & Plasma Expansion',
+        window: 'Weeks 1 to 2',
+        detail:
+          'Sweat rate adapts and blood plasma volume expands, easing resting heart rate and orthostatic heat comfort.'
+      },
+      {
+        phase: 'Phase 2: Nitric Oxide & Sleep Depth Gains',
+        window: 'Weeks 3 to 6',
+        detail:
+          'Post-sauna cooldown deepens slow-wave sleep while endothelial dilation and inflammatory markers improve.'
+      },
+      {
+        phase: 'Phase 3: Long-Term Cardiovascular & Brain Protection',
+        window: 'Months 2+',
+        detail:
+          'Sustaining 4 to 7 sessions weekly locks in maximal KIHD cohort protection (-50% CVD, -66% dementia risk).'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Heart Health', score: 96, effectStat: '-50% Fatal CVD Mortality', color: '#10b981' },
+      { vectorName: 'Brain Longevity', score: 90, effectStat: '-66% Dementia Risk', color: '#06b6d4' },
+      { vectorName: 'Cellular Longevity', score: 86, effectStat: '+50% HSP70 Protein Repair', color: '#a855f7' },
+      { vectorName: 'Chronic Inflammation', score: 82, effectStat: 'Lower hs-CRP & Arterial Stiffness', color: '#f59e0b' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Pre-Hydrate With Electrolytes Before Entry',
+        timingAndFrequency: '15 Min Pre-Sauna • Every Session',
+        optimalDoseBadge: '16 oz Water + 500 mg Sodium / Potassium',
+        beginnerDoseBadge: '12–16 oz Electrolyte Water',
+        optimalInstruction:
+          'Drink 16 oz of water containing balanced sodium, potassium, and magnesium 15 minutes before stepping into the sauna so plasma volume supports robust sweating without dizziness.',
+        beginnerInstruction:
+          'Never enter a hot sauna dehydrated or right after alcohol; sip 12 to 16 oz of lightly salted water or electrolyte mix beforehand.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Hit the 174°F+ (79°C+) Dry Heat Window',
+        timingAndFrequency: 'Post-Workout or Evening • 4–7×/Week',
+        optimalDoseBadge: '15–20 Min @ 174°F–200°F (80°C–93°C)',
+        beginnerDoseBadge: '10–12 Min @ 160°F–174°F (Lower Bench)',
+        optimalInstruction:
+          'Sit on the upper bench of a Finnish dry sauna heated to 174°F–200°F (80°C–93°C) for 15 to 20 continuous minutes, breathing calmly through your nose until heart rate reaches a steady 120–145 bpm.',
+        beginnerInstruction:
+          'Begin on the lower bench (about 15°F cooler) for 10 minutes twice or three times weekly, adding 2 minutes per week as heat tolerance improves.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Cool Down Naturally to Trigger Deep Sleep',
+        timingAndFrequency: 'Immediately Post-Sauna • 10–15 Min',
+        optimalDoseBadge: 'Air Cool + Tepid/Cool Rinse (No Immediate Ice)',
+        beginnerDoseBadge: 'Sit Calmly + Cool Shower Rinse',
+        optimalInstruction:
+          'Step out and let core temperature drop gradually in ambient air followed by a cool or tepid rinse. In the evening (1 to 2 hours pre-bed), this post-sauna core temperature drop acts as a powerful natural signal for slow-wave sleep.',
+        beginnerInstruction:
+          'Stand up slowly when exiting and sit for 5 minutes before taking a lukewarm shower so blood pressure stabilizes smoothly.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Replenish Sweat Losses & Lock Weekly Cadence',
+        timingAndFrequency: 'Post-Sauna • Target 4–7 Sessions/Week',
+        optimalDoseBadge: '20 oz Electrolytes • 4–7×/Week',
+        beginnerDoseBadge: '16–20 oz Water • 2–3×/Week',
+        optimalInstruction:
+          'Rehydrate with 20 oz of electrolyte water post-session and stack 4 to 7 weekly sessions (the exact KIHD cohort frequency linked to maximal cardiovascular and dementia protection).',
+        beginnerInstruction:
+          'Lock in 2 to 3 consistent post-workout or evening sessions per week before building up to 4+ days weekly.'
+      }
+    ],
+    beginnerScalingNote:
+      'Start on the lower sauna bench for 10 minutes at 160°F–170°F twice weekly, gradually progressing toward the 15-to-20-minute 174°F+ target over 3 to 4 weeks.',
+    cautions:
+      'Avoid high-heat sauna bathing if you have unstable angina, recent myocardial infarction, severe aortic stenosis, orthostatic hypotension, acute febrile illness, or are pregnant. Never combine sauna use with alcohol or sedatives, and exit immediately if lightheaded.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  closingParagraph:
+    'From decoding the conserved RAS and PI3K/AKT reset button behind whole-body jellyfish rejuvenation in Cell and proving brain DNA methylation carries 27.9 percent of aging\'s Alzheimer\'s damage across 1,057 brains in Nature Aging, to scaling blood-protein brain risk across 18,925 adults, revealing a reversible 29,390-person NMR blood metabolic clock, and showing a 26-hour fast shifts 470 human longevity genes in Aging Cell, longevity science is connecting deep cellular switches to measurable everyday biomarkers. By pairing periodic 7-Day Fasting-Mimicking & Refeed Cycles with 4 to 7 weekly Finnish Dry Sauna sessions, you can engage those same nutrient-sensing, autophagy, and vascular repair pathways today while clinical rejuvenation therapies draw closer.',
+  aboutLevlParagraph:
+    'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
+}
+
 export const OUTPACE_AGING_ISSUES: OutpaceAgingIssue[] = [
+  OUTPACE_AGING_ISSUE_06,
   OUTPACE_AGING_ISSUE_05,
   OUTPACE_AGING_ISSUE_04,
   OUTPACE_AGING_ISSUE_03,
@@ -6934,11 +8262,12 @@ export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
       textParts.push(`${p}\n`)
     }
 
+    const studyCardPngUrl = `https://levlhealth.com/app/api/newsletter/card-png?slug=${encodeURIComponent(issue.shortSlug)}&type=study&num=${s.number}`
     htmlParts.push(
-      `<p><em>[Insert Static Graph PNG: outpace_aging_${issue.shortSlug}_study_0${s.number}_${s.id}.png | Link image to: ${canonicalIssueUrl}#${s.id}]</em></p>`
+      `<p><a href="${canonicalIssueUrl}#${s.id}"><img src="${studyCardPngUrl}" alt="${s.headline.replace(/"/g, '&quot;')}" style="max-width:100%;height:auto;border-radius:12px;" /></a></p>`
     )
     textParts.push(
-      `[Insert Static Graph PNG: outpace_aging_${issue.shortSlug}_study_0${s.number}_${s.id}.png -> ${canonicalIssueUrl}#${s.id}]\n`
+      `Interactive study chart: ${canonicalIssueUrl}#${s.id}\n`
     )
 
     htmlParts.push(`<p><strong>Limits:</strong> ${s.limits}</p>`)
@@ -6985,8 +8314,9 @@ export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
 
     htmlParts.push(`<p><strong>Beginner Scaling Note:</strong> ${item.beginnerScalingNote}</p>`)
     htmlParts.push(`<p><strong>Cautions:</strong> ${item.cautions}</p>`)
+    const itemCardPngUrl = `https://levlhealth.com/app/api/newsletter/card-png?slug=${encodeURIComponent(issue.shortSlug)}&type=${item.kind}`
     htmlParts.push(
-      `<p><em>[Insert Static Blueprint Card PNG: outpace_aging_${issue.shortSlug}_${item.kind}_${item.id}.png | Link image to: https://levlhealth.com/app${item.exploreDeepLink}]</em></p>`
+      `<p><a href="https://levlhealth.com/app${item.exploreDeepLink}"><img src="${itemCardPngUrl}" alt="${item.name.replace(/"/g, '&quot;')}" style="max-width:100%;height:auto;border-radius:12px;" /></a></p>`
     )
     htmlParts.push(
       `<p><a href="https://levlhealth.com/app${item.exploreDeepLink}"><strong>Try ${item.name} interactively in the LEVL app →</strong></a></p>`
@@ -6995,9 +8325,6 @@ export function buildBeehiivRichHtmlAndText(issue: OutpaceAgingIssue) {
 
     textParts.push(`Beginner Scaling Note: ${item.beginnerScalingNote}\n`)
     textParts.push(`Cautions: ${item.cautions}\n`)
-    textParts.push(
-      `[Insert Static Blueprint Card PNG: outpace_aging_${issue.shortSlug}_${item.kind}_${item.id}.png -> https://levlhealth.com/app${item.exploreDeepLink}]\n`
-    )
     textParts.push(
       `Try ${item.name} interactively in the LEVL app: https://levlhealth.com/app${item.exploreDeepLink}\n`
     )
