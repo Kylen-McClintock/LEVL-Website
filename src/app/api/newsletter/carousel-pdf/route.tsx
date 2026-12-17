@@ -86,13 +86,24 @@ function readPublicImageAsDataUrl(relPath: string): string | null {
   }
 }
 
+const NON_SENTENCE_ABBREV_RE =
+  /(?:\b(?:Dr|Mr|Mrs|Ms|Prof|Sr|Jr|vs|etc|al|Fig|Eq|No|St|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|U\.S|U\.K|e\.g|i\.e)|\b[A-Z])$/i
+
 function trimCopy(text: string, maxChars: number): string {
   const clean = text.replace(/\s+/g, ' ').trim()
   if (clean.length <= maxChars) return clean
   const slice = clean.slice(0, maxChars - 1)
-  const lastPeriod = slice.lastIndexOf('. ')
-  if (lastPeriod > maxChars * 0.56) {
-    return slice.slice(0, lastPeriod + 1)
+  let searchFrom = slice.length
+  while (searchFrom > 0) {
+    const idx = slice.lastIndexOf('. ', searchFrom - 1)
+    if (idx === -1) break
+    if (idx > maxChars * 0.5) {
+      const beforeDot = slice.slice(0, idx)
+      if (!NON_SENTENCE_ABBREV_RE.test(beforeDot)) {
+        return slice.slice(0, idx + 1)
+      }
+    }
+    searchFrom = idx
   }
   const lastSpace = slice.lastIndexOf(' ')
   return `${slice.slice(0, lastSpace > 0 ? lastSpace : maxChars - 1)}...`
@@ -1008,7 +1019,7 @@ function buildEditionSlides(
               WHY IT MATTERS
             </span>
             <span style={{ fontSize: '14.5px', lineHeight: 1.44, color: BODY }}>
-              {trimCopy(study.futureImplications, 200)}
+              {trimCopy(study.futureImplications, 290)}
             </span>
           </div>
         </div>
@@ -1143,7 +1154,7 @@ function buildEditionSlides(
                     {item.name}
                   </div>
                   <span style={{ fontSize: '13px', lineHeight: 1.42, color: SUBBODY }}>
-                    {trimCopy(item.oneLinePromise, 190)}
+                    {trimCopy(item.oneLinePromise, 220)}
                   </span>
                 </div>
 
@@ -1165,7 +1176,7 @@ function buildEditionSlides(
                         {st.value}
                       </span>
                       <span style={{ fontSize: '11px', fontWeight: 600, color: BODY, marginTop: '2px' }}>
-                        {trimCopy(st.label, 20)}
+                        {trimCopy(st.label, 24)}
                       </span>
                     </div>
                   ))}
@@ -1602,7 +1613,7 @@ function buildActionableSlides(
             color: BODY
           }}
         >
-          {trimCopy(item.whyIncluded, 380)}
+          {trimCopy(item.whyIncluded, 560)}
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', width: '100%' }}>

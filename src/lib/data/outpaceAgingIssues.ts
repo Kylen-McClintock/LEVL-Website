@@ -6857,7 +6857,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
   socialLeadHook: {
     headline: 'Whole-Body Rejuvenation Switches & 26-Hour Fasting Longevity Genes',
     subheadline:
-      'In Cell, Nature Aging, and Aging Cell this week, scientists mapped the growth-switch reset behind immortal jellyfish rejuvenation, quantified how brain DNA methylation drives 27.9% of age-linked Alzheimer\'s damage, and proved acute fasting activates 470 human repair genes.'
+      'In Cell, Nature Aging, and Aging Cell: jellyfish whole-body reset switches, brain DNA methylation driving 27.9% of Alzheimer\'s aging, and 26-hour fasting activating 470 human genes.'
   },
   themes: [
     {
@@ -6928,7 +6928,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             { x: 372, width: 153, label: 'ORGANISMAL RENEWAL', tint: 'emerald' }
           ],
           solidCurve: {
-            label: 'RAS / PI3K/AKT Inhibition & HDAC Chromatin Remodeling Trajectory',
+            label: 'RAS/PI3K/AKT Block & Chromatin Reset',
             path: 'M 52,154 C 125,150 185,124 265,78 C 345,42 425,28 525,24',
             areaPath:
               'M 52,154 C 125,150 185,124 265,78 C 345,42 425,28 525,24 L 525,175 L 52,175 Z',
@@ -6972,26 +6972,26 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             study: 'Grigorenko, Gusev, Rogaev et al., Cell (2026)',
             pmid: '43166466',
             url: 'https://doi.org/10.1016/j.cell.2026.10.048',
-            keyMetric: 'RAS/PI3K/AKT Inhibition & Chromatin Remodeling Trigger Whole-Body Rejuvenation'
+            keyMetric: 'RAS/PI3K/AKT Block & Chromatin Reset Trigger Full Rejuvenation'
           }
         },
         cohortBars: [
           {
-            label: 'Conserved RAS / PI3K/AKT Growth Pathway Inhibition Trigger',
+            label: 'Conserved RAS / PI3K/AKT Growth Pathway Block',
             deltaText: 'Direct Chemical Trigger',
             percentWidth: 96,
             barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
             textColorClass: 'text-purple-300'
           },
           {
-            label: 'Histone Chromatin Remodeling & Wnt11 Developmental Reactivation',
+            label: 'Histone Chromatin Reset & Wnt11 Reactivation',
             deltaText: 'Induces ROT Program',
             percentWidth: 91,
             barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
             textColorClass: 'text-cyan-300'
           },
           {
-            label: 'Somatic Cell Transdifferentiation Without Embryonic Niche Dependence',
+            label: 'Direct Adult-Cell Conversion (No Niche Needed)',
             deltaText: 'Whole-Organism Reset',
             percentWidth: 89,
             barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
@@ -7085,7 +7085,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       doiLabel: 'Nature Aging • 10.1038/s43587-026-01284-y',
       visualSpec: {
         defaultChartType: 'cohort_bars',
-        chartTitle: 'Lifespan Human Prefrontal Cortex DNA Methylation Atlas (N = 1,057, Ages 1–106)',
+        chartTitle: 'Lifespan Brain DNA Methylation Atlas (N = 1,057, Ages 1–106)',
         chartSubtitle: 'Tissue-Specific Brain CpG Sites Mediate 27.9% of Chronological Aging\'s Effect on AD Pathology',
         sourceFigureBadge: 'SOURCE: Nature Aging (Dec 16, 2026) • DOI: 10.1038/s43587-026-01284-y • PMID: 43199614',
         curveSpec: {
@@ -7147,7 +7147,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             study: 'Zhou, Zhu et al. (CBMAP Consortium), Nature Aging (2026)',
             pmid: '43199614',
             url: 'https://doi.org/10.1038/s43587-026-01284-y',
-            keyMetric: 'Brain DNA Methylation Mediates 27.9% of Aging Effect on AD Pathology (N = 1,057)'
+            keyMetric: 'Brain DNA Methylation Mediates 27.9% of AD Aging Risk (N = 1,057)'
           }
         },
         cohortBars: [
@@ -7159,14 +7159,14 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             textColorClass: 'text-cyan-300'
           },
           {
-            label: 'AD Neuropathology Mediation Explained by Brain DNA Methylation',
+            label: 'AD Pathology Explained by Brain Methylation',
             deltaText: '27.9% Mediated',
             percentWidth: 78,
             barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
             textColorClass: 'text-emerald-300'
           },
           {
-            label: '899 Disease-Linked CpG Sites Enriched in Wnt-GTPase & Immune Pathways',
+            label: '899 Disease-Linked CpG Sites (Wnt & Immune)',
             deltaText: '899 Cortical Loci',
             percentWidth: 86,
             barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
@@ -7261,7 +7261,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       visualSpec: {
         defaultChartType: 'cohort_bars',
         chartTitle: 'Scaling Deep Brain Phenotyping to 18,925 Global Plasma Proteomes',
-        chartSubtitle: 'ROSMAP Training (n = 1,611) -> Global Consortium Validation (n = 18,925)',
+        chartSubtitle: 'ROSMAP Training (n = 1,611) → Global Consortium Validation (n = 18,925)',
         sourceFigureBadge: 'SOURCE: Nature Aging (Dec 15, 2026) • DOI: 10.1038/s43587-026-01280-2 • PMID: 43193628',
         curveSpec: {
           id: 'study3_plasma_proteomics_curve',
@@ -7327,21 +7327,21 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         },
         cohortBars: [
           {
-            label: 'AD Classifier Precision-Recall Gain Using Predicted Brain Phenotypes',
+            label: 'AD Precision-Recall Gain via Brain Phenotypes',
             deltaText: '+17.8% Over Raw Proteins',
             percentWidth: 94,
             barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
             textColorClass: 'text-emerald-300'
           },
           {
-            label: 'Clinical & Brain Pathology Traits Modeled From Blood Plasma (ROSMAP)',
+            label: 'Clinical & Brain Traits Modeled From Plasma (ROSMAP)',
             deltaText: '~100 Traits (n = 1,611)',
             percentWidth: 88,
             barColorClass: 'bg-gradient-to-r from-cyan-500 to-blue-400',
             textColorClass: 'text-cyan-300'
           },
           {
-            label: 'Global Validation Across Diverse Neurodegeneration Cohorts (GNPC)',
+            label: 'Global Validation Across Diverse Cohorts (GNPC)',
             deltaText: 'n = 18,925 Participants',
             percentWidth: 97,
             barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
@@ -7441,11 +7441,11 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         curveSpec: {
           id: 'study4_nmr_metabolic_clock_curve',
           tabLabel: '⏱️ NMR Metabolic Clock (29K)',
-          title: 'Metabolic Age Trajectory: Healthy Aging vs. Inflammatory Flare & Remission Recovery',
+          title: 'Metabolic Age: Healthy Baseline vs. Flare & Remission Recovery',
           subtitle: 'Serum NMR Clock (r = 0.88) Captures Both Baseline CVD Risk & Reversible Allostatic Recovery',
           yAxisLabel: 'Metabolic Age Delta',
-          yAxisTicks: ['+3+ Yrs Flare', 'Healthy Slope', 'Remission Recovery'],
-          xAxisLabels: ['Baseline', 'Inflammatory Stress', 'Active Disease', 'Treatment / Recovery', 'Remission (-3 Yrs)'],
+          yAxisTicks: ['+3+ Yrs Flare', 'Healthy Slope', 'Remission Drop'],
+          xAxisLabels: ['Baseline', 'Inflammation', 'Active Disease', 'Recovery', 'Remission (-3y)'],
           colorScheme: 'amber_cyan',
           phaseZones: [
             { x: 52, width: 135, label: 'BASELINE TRAJECTORY', tint: 'cyan' },
@@ -7488,7 +7488,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
               y: 118,
               curve: 'solid',
               badge: '📉 Reversible Distortion',
-              valueTag: '~3 Years Lower in Remission',
+              valueTag: '~3 Yrs Lower',
               mechanismDetail:
                 'IBD patients in clinical remission displayed ~3 years lower metabolic distortion than active-disease patients.'
             }
@@ -7497,7 +7497,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             study: 'Ibañez de Opakua, Millet et al., Aging Cell (2026)',
             pmid: '43182962',
             url: 'https://doi.org/10.1111/acel.70886',
-            keyMetric: 'r = 0.88 Interpretable NMR Clock Across 29,390 Individuals + ~3-Year Remission Recovery'
+            keyMetric: 'r = 0.88 NMR Clock (n = 29,390) + ~3-Year Remission Recovery'
           }
         },
         cohortBars: [
@@ -7635,7 +7635,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             peakHighlightPath: 'M 385,96 C 455,44 525,24'
           },
           secondaryCurve: {
-            label: 'Chronic Intermittent Fasting Transcriptional Shift (23 at 6m -> 41 at 12m)',
+            label: 'Chronic Intermittent Fasting (23 at 6m → 41 at 12m)',
             path: 'M 52,158 C 165,155 315,150 525,146',
             style: 'dashed_warning'
           },
@@ -7672,7 +7672,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             study: 'Li, Xu et al., Aging Cell (2026)',
             pmid: '43186078',
             url: 'https://doi.org/10.1111/acel.70884',
-            keyMetric: '26-Hour Fast Remodels 470 Genes (vs. 23–41 in Chronic IF) & Activates ADH1B'
+            keyMetric: '26h Fast Shifts 470 Genes (vs. 23–41 in IF) & Activates ADH1B'
           }
         },
         cohortBars: [
@@ -7684,14 +7684,14 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
             textColorClass: 'text-rose-300'
           },
           {
-            label: '12-Month Chronic Intermittent Fasting Transcriptional Shift',
+            label: '12-Month Chronic Intermittent Fasting Shift',
             deltaText: '41 Genes Shifted',
             percentWidth: 18,
             barColorClass: 'bg-gradient-to-r from-slate-500 to-cyan-500',
             textColorClass: 'text-slate-300'
           },
           {
-            label: '6-Month Chronic Intermittent Fasting Transcriptional Shift',
+            label: '6-Month Chronic Intermittent Fasting Shift',
             deltaText: '23 Genes Shifted',
             percentWidth: 12,
             barColorClass: 'bg-gradient-to-r from-slate-600 to-slate-400',
@@ -7776,19 +7776,19 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       {
         value: '-2.5 Yrs',
         label: 'Biological Age',
-        sublabel: 'Three monthly 5-day FMD cycles lowered human blood biological age by 2.5 years (Nat Commun 2024)',
+        sublabel: '3 monthly 5-day FMD cycles cut biological age 2.5 yrs (2024 RCT)',
         accent: 'emerald'
       },
       {
         value: '-30%',
         label: 'IGF-1 Growth Signal',
-        sublabel: 'Temporarily quiets the nutrient-sensing IGF-1, mTORC1, and PI3K/AKT pathways tied to Study #1',
+        sublabel: 'Quiets IGF-1, mTORC1, and PI3K/AKT pathways tied to Study #1',
         accent: 'cyan'
       },
       {
         value: '7 Days',
         label: 'FMD + Refeed Cycle',
-        sublabel: '5 days of low-protein plant nourishment followed by 2 days of high-protein strength rebuilding',
+        sublabel: '5 days low-protein plant meals + 2 days strength rebuilding',
         accent: 'amber'
       }
     ],
@@ -7799,7 +7799,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       'Uses structured Days 6 to 7 high-protein refeeding (1.8 g/kg) plus compound strength training so newly primed repair cells rebuild functional muscle'
     ],
     oneLinePromise:
-      'Execute 5 days of precise plant-based fasting-mimicking nutrition (1,100 kcal Day 1, then 750 kcal/day with ≤18 g plant protein) paired with easy Zone 1 walks, followed by 2 days of 1.8 g/kg protein and lifting.',
+      '5 days of plant-based FMD (1,100 kcal Day 1, then 750 kcal/day, ≤18 g plant protein) with Zone 1 walks, then 2 days of 1.8 g/kg protein and lifting.',
     whyIncluded:
       'Study #1 (Cell, Dec 10) proved that quieting the conserved RAS and PI3K/AKT growth pathway initiates whole-body cellular renewal, while Study #5 (Aging Cell, Dec 14) showed mild daily intermittent fasting shifts only 23 to 41 human genes compared with 470 genes during deeper acute fasting. Dr. Valter Longo\'s clinical Fasting-Mimicking Diet (Sci Transl Med 2017; Nat Commun 2024) gives humans a safe, food-based way to push past that threshold, reducing biological age by 2.5 years and lowering IGF-1 by ~30% without losing muscle.',
     pubmedLinks: [
@@ -7821,7 +7821,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       id: 'newsletter_protocol_longo_fmd_curve',
       tabLabel: '♻️ 5-Day FMD + 2-Day Rebuild',
       title: 'Fasting-Mimicking Cycle: IGF-1 Suppression, Autophagy & Stem-Cell Refeed',
-      subtitle: 'Days 1–5 Low-Protein Cellular Cleanup (750 kcal) -> Days 6–7 Anabolic Rebuild (1.8 g/kg Protein)',
+      subtitle: 'Days 1–5 Low-Protein Cleanup (750 kcal) → Days 6–7 Rebuild (1.8 g/kg Protein)',
       yAxisLabel: 'Cleanup & Rebuild',
       yAxisTicks: ['Peak Autophagy / Rebuild', 'Metabolic Switch', 'Fed Baseline'],
       xAxisLabels: ['Day 1 (1,100)', 'Day 2 (Switch)', 'Day 3 (750)', 'Day 5 (Peak)', 'Day 6 (Refeed)', 'Day 7 (Rebuild)'],
@@ -7839,7 +7839,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         peakHighlightPath: 'M 225,58 C 285,26 335,24 382,34'
       },
       secondaryCurve: {
-        label: 'Circulating IGF-1 & mTORC1 Growth Signal (-30% During Days 2–5 -> Refeed Bounce)',
+        label: 'Circulating IGF-1 & mTORC1 (-30% Days 2–5 → Refeed Bounce)',
         path: 'M 52,32 C 115,48 175,98 245,146 C 305,158 345,158 382,148 C 435,96 485,54 525,38',
         style: 'crossover_partner'
       },
@@ -7910,7 +7910,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         stepNumber: 1,
         title: 'Execute 5-Day Plant-Based FMD Nutrition',
         timingAndFrequency: 'Days 1–5 (6–8h Eating Window) • Every 1–3 Months',
-        optimalDoseBadge: '1,100 kcal Day 1 -> 750 kcal Days 2–5',
+        optimalDoseBadge: '1,100 kcal Day 1 → 750 kcal Days 2–5',
         beginnerDoseBadge: '2-Day 24h Fast or 5-Day Guided Kit',
         optimalInstruction:
           'On Day 1 eat 1,100 kcal (11% plant protein, 46% monounsaturated fats such as olives and macadamia nuts, 43% complex vegetables). On Days 2 to 5 drop to 750 kcal/day with ≤18 g plant-only protein and <5 g sugar inside a 6-to-8-hour daytime window.',
@@ -7933,7 +7933,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         title: 'Run the 2-Day Stem-Cell Refeed & Strength Session',
         timingAndFrequency: 'Days 6–7 Afternoon • Post-FMD Rebuild',
         optimalDoseBadge: '1.8 g/kg Protein + 50-Min Compound Lifting',
-        beginnerDoseBadge: 'Gentle Soup Break -> 35-Min Full-Body Lift',
+        beginnerDoseBadge: 'Gentle Soup Break → 35-Min Full-Body Lift',
         optimalInstruction:
           'On Day 6 morning, break the cycle gently with fermented foods and vegetable soup, then ramp up to 1.8 g/kg/day of clean whole-food protein across Days 6 and 7. Perform one 50-minute compound strength session (squats, deadlifts, presses, rows) on Day 6 or 7 to direct renewal into lean muscle.',
         beginnerInstruction:
@@ -7966,19 +7966,19 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       {
         value: '-50%',
         label: 'Fatal Heart Events',
-        sublabel: '20-year Finnish KIHD study (n = 2,315) linked 4–7 sessions/week to half the fatal CVD rate',
+        sublabel: '20-yr KIHD study: 4–7 sessions/wk tied to half the fatal CVD',
         accent: 'emerald'
       },
       {
         value: '-66%',
         label: 'Dementia Risk',
-        sublabel: 'Frequent high-heat sauna bathing lowered Alzheimer\'s and dementia incidence by 65–66%',
+        sublabel: 'Frequent high-heat sauna tied to 65–66% lower dementia risk',
         accent: 'cyan'
       },
       {
         value: '+50%',
         label: 'HSP70 Repair Proteins',
-        sublabel: 'Core heat (+1.5°C) activates heat-shock proteins that refold damaged proteins for 48 hours',
+        sublabel: 'Core heat (+1.5°C) activates repair chaperones for 48 hours',
         accent: 'amber'
       }
     ],
@@ -8011,7 +8011,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
       id: 'newsletter_modality_sauna_hsp70',
       tabLabel: '🔥 HSP70 & Vascular Curve',
       title: 'Finnish Sauna Threshold (174°F+): Core Heat, Growth Hormone & 48h HSP70 Repair',
-      subtitle: '20 Mins @ ≥174°F (+1.5°C Core Rise) -> Endothelial Nitric Oxide + 48h Heat-Shock Protection',
+      subtitle: '20 Mins @ ≥174°F (+1.5°C Core Rise) → Nitric Oxide + 48h HSP70 Repair',
       yAxisLabel: 'HSP70 & GH Surge',
       yAxisTicks: ['Peak GH / HSP70', '+50% HSP70', 'Baseline'],
       xAxisLabels: ['0m', '10m', '20m (174°F+)', '+1h (Cooldown)', '+6h', '+24h (HSP70)', '+48h'],
@@ -8022,7 +8022,7 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
         { x: 327, width: 198, label: '48H HSP70 REPAIR WINDOW', tint: 'emerald' }
       ],
       solidCurve: {
-        label: '20 Mins @ ≥174°F (+1.5°C Core Inflection -> GH Surge & 48h HSP70 Chaperones)',
+        label: '20 Mins @ ≥174°F (+1.5°C → GH Surge & 48h HSP70)',
         path: 'M 52,155 C 85,145 125,85 168,28 C 215,24 265,55 345,68 C 415,78 475,95 525,115',
         areaPath:
           'M 52,155 C 85,145 125,85 168,28 C 215,24 265,55 345,68 C 415,78 475,95 525,115 L 525,175 L 52,175 Z',
