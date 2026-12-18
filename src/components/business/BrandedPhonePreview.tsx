@@ -10,7 +10,6 @@ interface BrandedPhonePreviewProps {
   config: BrandMockupConfig;
   world?: VisualWorld;
   backdropImage?: string;
-  specimenLabel?: string;
   logoDataUrl?: string | null;
   showWatchCompanion?: boolean;
   activeTabOverride?: "today" | "applet" | "tiers";
@@ -23,7 +22,6 @@ export function BrandedPhonePreview({
   config,
   world = "swiss",
   backdropImage,
-  specimenLabel,
   logoDataUrl,
   showWatchCompanion = true,
   activeTabOverride,
@@ -91,35 +89,20 @@ export function BrandedPhonePreview({
           />
         )}
 
-        {/* Balanced photographic vignette keeping microscopy/nature vivid */}
+        {/* Balanced photographic vignette keeping backdrop vivid */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(8,13,11,0.40) 0%, rgba(8,13,11,0.12) 38%, rgba(8,13,11,0.18) 68%, rgba(8,13,11,0.54) 100%)",
+              "linear-gradient(180deg, rgba(8,13,11,0.16) 0%, rgba(8,13,11,0.12) 45%, rgba(8,13,11,0.48) 100%)",
           }}
         />
-
-        {/* Top Dark Translucent Specimen Pill (Exact LEVL Platform Signature) */}
-        {!compact && (
-          <div className="absolute top-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-2">
-            <span className="platform-specimen-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[9.5px] tracking-[0.11em] uppercase text-white/95">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
-              <span className="truncate">
-                {specimenLabel || "LIVE WHITE-LABEL PREVIEW · POWERED BY LEVL"}
-              </span>
-            </span>
-            <span className="platform-specimen-pill px-2.5 py-1 rounded-full font-mono text-[9.5px] tracking-[0.08em] uppercase text-white/85">
-              {config.brandName}
-            </span>
-          </div>
-        )}
 
         {/* Hardware Composition: Titanium iPhone + Optional Paired Watch */}
         <div
           className={`relative z-10 flex items-end justify-center gap-4 px-5 ${
-            compact ? "py-6" : "pt-16 pb-24"
+            compact ? "py-6" : "pt-8 pb-24"
           }`}
         >
           {/* Titanium iPhone 16 Pro Shell */}

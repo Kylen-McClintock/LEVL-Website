@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { BUSINESS_SEGMENTS } from "@/data/business/segments";
 import {
   WORLD_TOKENS,
-  SEGMENT_WORLD_MAP,
   SEGMENT_HERO_IMAGE,
   BUSINESS_PHOTO_CREDITS,
   type VisualWorld,
@@ -119,11 +118,11 @@ export function BusinessShell({
           {/* Center: Clean Spaced Nav */}
           <nav
             aria-label="LEVL for Business navigation"
-            className="hidden lg:flex items-center gap-7"
+            className="hidden lg:flex items-center gap-5 xl:gap-7"
           >
             <Link
               href="/business/"
-              className="text-[13.5px] transition-colors hover:opacity-100"
+              className="text-[13.5px] whitespace-nowrap transition-colors hover:opacity-100"
               style={{
                 color:
                   normalizedPath === "/business/" ? tokens.fg : tokens.muted,
@@ -137,7 +136,7 @@ export function BusinessShell({
               type="button"
               onClick={() => setIndustriesOpen((o) => !o)}
               aria-expanded={industriesOpen}
-              className="inline-flex items-center gap-1 text-[13.5px] cursor-pointer transition-colors hover:opacity-100"
+              className="inline-flex items-center gap-1 text-[13.5px] whitespace-nowrap cursor-pointer transition-colors hover:opacity-100"
               style={{
                 color: activeSegment || industriesOpen ? tokens.fg : tokens.muted,
                 fontWeight: activeSegment || industriesOpen ? 600 : 400,
@@ -161,7 +160,7 @@ export function BusinessShell({
                   <a
                     key={item.href}
                     href={item.href}
-                    className="text-[13.5px] transition-colors hover:opacity-100"
+                    className="text-[13.5px] whitespace-nowrap transition-colors hover:opacity-100"
                     style={{ color: tokens.muted, fontWeight: 400 }}
                   >
                     {item.label}
@@ -172,7 +171,7 @@ export function BusinessShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="text-[13.5px] transition-colors hover:opacity-100"
+                  className="text-[13.5px] whitespace-nowrap transition-colors hover:opacity-100"
                   style={{
                     color: isCurrent ? tokens.fg : tokens.muted,
                     fontWeight: isCurrent ? 600 : 400,
@@ -185,10 +184,10 @@ export function BusinessShell({
           </nav>
 
           {/* Right: Pill CTA + Mobile Trigger */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <Link
               href="/"
-              className="hidden xl:inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider transition-opacity hover:opacity-100"
+              className="hidden xl:inline-flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider whitespace-nowrap transition-opacity hover:opacity-100"
               style={{ color: tokens.muted }}
             >
               <span>Consumer</span>
@@ -197,7 +196,7 @@ export function BusinessShell({
 
             <Link
               href="/business/demo/#apply"
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-tight transition-opacity hover:opacity-90 shadow-[0_6px_18px_rgba(14,22,19,0.14)]"
+              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold tracking-tight whitespace-nowrap transition-opacity hover:opacity-90 shadow-[0_6px_18px_rgba(14,22,19,0.14)]"
               style={{
                 backgroundColor: tokens.primaryBtnBg,
                 color: tokens.primaryBtnFg,
@@ -253,7 +252,6 @@ export function BusinessShell({
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
                 {BUSINESS_SEGMENTS.map((seg) => {
                   const isCurrent = normalizedPath === `/business/${seg.slug}/`;
-                  const segWorld = SEGMENT_WORLD_MAP[seg.slug];
                   const thumb = SEGMENT_HERO_IMAGE[seg.slug];
                   return (
                     <Link
@@ -268,7 +266,7 @@ export function BusinessShell({
                           : tokens.pageBg,
                       }}
                     >
-                      <div className="relative h-16 w-full overflow-hidden bg-[#0A100E]">
+                      <div className="relative h-20 w-full overflow-hidden bg-[#0A100E]">
                         <Image
                           src={thumb}
                           alt=""
@@ -276,10 +274,6 @@ export function BusinessShell({
                           sizes="240px"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
-                        <span className="absolute bottom-1.5 left-2 font-mono text-[8.5px] uppercase tracking-wider text-white/90 px-2 py-0.5 rounded-full bg-black/45 backdrop-blur-sm">
-                          {segWorld}
-                        </span>
                       </div>
                       <div className="p-3 space-y-1">
                         <div

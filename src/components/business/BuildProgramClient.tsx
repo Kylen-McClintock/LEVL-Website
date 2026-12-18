@@ -11,7 +11,6 @@ import {
   WORLD_TOKENS,
   SEGMENT_WORLD_MAP,
   SEGMENT_HERO_IMAGE,
-  SEGMENT_SPECIMEN_LABEL,
   type VisualWorld,
 } from "@/data/business/themes";
 import type { BrandMockupConfig, SegmentSlug } from "@/data/business/types";
@@ -669,7 +668,6 @@ export function BuildProgramClient() {
                   config={liveMockupConfig}
                   world={previewWorld}
                   backdropImage={SEGMENT_HERO_IMAGE[segmentSlug]}
-                  specimenLabel={SEGMENT_SPECIMEN_LABEL[segmentSlug]}
                   logoDataUrl={logoDataUrl}
                   showWatchCompanion
                 />

@@ -389,11 +389,11 @@ export function PricingClient() {
           {/* Founding Partner Banner with Real Microscopy Plate Backdrop */}
           <div className="relative rounded-[24px] overflow-hidden bg-[#0F1513] p-5 sm:p-8 lg:p-10 ring-1 ring-[#121716]/12 shadow-[0_20px_50px_rgba(14,22,19,0.12)]">
             <Image
-              src="/images/discover/hero_fasting_etre.jpg"
-              alt="Sunlit coastal architectural terrace longevity ritual"
+              src="/images/discover/hero_cellular_nad_senolytic.jpg"
+              alt="Sunlit Mediterranean architectural terrace with apothecary bottles and daily longevity stack"
               fill
               sizes="(max-width: 1380px) 100vw, 1380px"
-              className="object-cover object-[center_30%]"
+              className="object-cover object-[center_45%]"
             />
             <div
               aria-hidden="true"

@@ -22,7 +22,6 @@ import { LEVL_EIGHT_DIFFERENTIATORS } from "@/data/business/competitors";
 import {
   SEGMENT_WORLD_MAP,
   SEGMENT_HERO_IMAGE,
-  SEGMENT_SPECIMEN_LABEL,
   type VisualWorld,
 } from "@/data/business/themes";
 import { ArrowRight, ArrowUpRight, Check, Sparkles } from "lucide-react";
@@ -37,7 +36,6 @@ export function MasterBusinessClient() {
     BUSINESS_SEGMENTS.find((s) => s.slug === heroSlug) || BUSINESS_SEGMENTS[4];
   const activeWorld: VisualWorld = SEGMENT_WORLD_MAP[activeSeg.slug];
   const activeBackdrop = SEGMENT_HERO_IMAGE[activeSeg.slug];
-  const activeSpecimen = SEGMENT_SPECIMEN_LABEL[activeSeg.slug];
 
   return (
     <BusinessShell world="swiss">
@@ -122,7 +120,6 @@ export function MasterBusinessClient() {
                 config={activeSeg.mockup}
                 world={heroSlug === "clinics" ? "swiss" : activeWorld}
                 backdropImage={activeBackdrop}
-                specimenLabel={activeSpecimen}
                 showWatchCompanion
               />
             </div>
@@ -138,8 +135,6 @@ export function MasterBusinessClient() {
               className="lg:col-span-7"
               image="/images/platform/confocal-cytoskeleton.jpg"
               alt="Depth-coded confocal fluorescence microscopy of phalloidin-stained actin cytoskeleton filaments"
-              specimenPill="PLATE 01 · DEPTH-CODED CONFOCAL CYTOSKELETON"
-              rightPill="WHITE-LABEL LONGEVITY OS"
               objectPosition="object-right-top"
               priority
               metrics={[
@@ -174,7 +169,6 @@ export function MasterBusinessClient() {
                 plate={{
                   image: "/images/platform/alpine-sunbeams.jpg",
                   alt: "Golden morning sunbeams piercing misty alpine woodland",
-                  specimenPill: "PLATE 02 · CIRCADIAN & DAILY EXECUTION",
                   headline: "Turn daily habits into live microapps.",
                   subline: "MORNING SUNLIGHT · ZONE 2 · SAUNA · COLD PLUNGE",
                   badge: "V3 LIVE",
@@ -187,7 +181,6 @@ export function MasterBusinessClient() {
                 plate={{
                   image: "/images/platform/synergy-glynac-crystals.jpg",
                   alt: "Cross-polarized light microscopy of emerald and gold GlyNAC amino-acid synergy crystals",
-                  specimenPill: "PLATE 03 · POLARIZED MICROSCOPY · GLYNAC CRYSTALS",
                   headline: "Verified outcomes at population scale.",
                   subline: "CONFOUNDER-MASKED N=1 · BAYESIAN BIOTRACES",
                   badge: "RLVR",
@@ -279,7 +272,7 @@ export function MasterBusinessClient() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            {BUSINESS_SEGMENTS.map((seg, idx) => {
+            {BUSINESS_SEGMENTS.map((seg) => {
               const plateImg = SEGMENT_HERO_IMAGE[seg.slug];
               return (
                 <Link
@@ -288,8 +281,8 @@ export function MasterBusinessClient() {
                   className="group rounded-[20px] overflow-hidden bg-white border border-[#E2E6E2] hover:border-[#047857]/45 shadow-[0_10px_28px_rgba(14,22,19,0.04)] hover:shadow-[0_18px_40px_rgba(14,22,19,0.09)] transition-all flex flex-col justify-between"
                 >
                   <div>
-                    {/* Real Microscopy / Nature Header Plate */}
-                    <div className="relative h-32 w-full overflow-hidden bg-[#0A100E]">
+                    {/* Clean Domain-Specific Header Photograph */}
+                    <div className="relative h-36 w-full overflow-hidden bg-[#0A100E]">
                       <Image
                         src={plateImg}
                         alt={seg.name}
@@ -297,17 +290,6 @@ export function MasterBusinessClient() {
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 20vw"
                         className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                       />
-                      <div
-                        className="absolute inset-0 pointer-events-none"
-                        style={{
-                          background:
-                            "linear-gradient(180deg, rgba(8,12,14,0.34) 0%, rgba(8,12,14,0.05) 55%, rgba(8,12,14,0.48) 100%)",
-                        }}
-                      />
-                      <span className="platform-specimen-pill absolute top-2.5 left-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[8.5px] uppercase tracking-[0.1em] text-white/95">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                        {String(idx + 1).padStart(2, "0")} · {seg.priorityTier}
-                      </span>
                     </div>
 
                     <div className="p-5 space-y-2">
@@ -428,7 +410,6 @@ export function MasterBusinessClient() {
               plate={{
                 image: "/images/platform/moss-chloroplasts.jpg",
                 alt: "Brightfield microscopy of living moss leaf cells packed with emerald chloroplasts",
-                specimenPill: "PLATE 04 · BRIGHTFIELD · CELLULAR CHLOROPLASTS",
                 headline: "Multi-resolution measurement, clearly governed.",
                 subline: "WEARABLES · LOINC LABS · PROSPECTIVE METHYLATION",
                 badge: "TIERED",

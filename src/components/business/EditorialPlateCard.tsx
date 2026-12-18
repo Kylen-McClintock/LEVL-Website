@@ -18,10 +18,9 @@ interface EditorialPlateCardProps {
 }
 
 /**
- * Signature LEVL Rounded Exhibition Plate:
- * Vibrant real microscopy or nature photograph inside a rounded-[20px] frame,
- * dark translucent top specimen pill with glowing emerald dot, and a translucent
- * frosted white rounded info box floating over the lower edge.
+ * Clean Rounded Photography Plate:
+ * Unobstructed real-world or scientific photography inside a rounded-[20px] frame
+ * with a translucent frosted white rounded info box floating over the lower edge.
  */
 export function EditorialPlateCard({
   plate,
@@ -44,28 +43,15 @@ export function EditorialPlateCard({
           plate.objectPosition || "object-center"
         }`}
       />
-      {/* Balanced edge vignette keeping photography vivid while guaranteeing crisp pill legibility */}
+      {/* Gentle bottom scrim preserving full photographic vibrancy */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(8,12,14,0.38) 0%, rgba(8,12,14,0) 32%, rgba(8,12,14,0.06) 56%, rgba(8,12,14,0.44) 100%)",
+            "linear-gradient(180deg, rgba(8,12,14,0.08) 0%, rgba(8,12,14,0) 45%, rgba(8,12,14,0.36) 100%)",
         }}
       />
-
-      {/* Top Specimen Pill(s) */}
-      <div className="absolute top-3.5 left-3.5 right-3.5 flex flex-wrap items-center justify-between gap-2 z-10">
-        <span className="platform-specimen-pill inline-flex items-center gap-2 px-3 py-1 rounded-full font-mono text-[9.5px] tracking-[0.11em] uppercase text-white/95">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
-          <span className="truncate">{plate.specimenPill}</span>
-        </span>
-        {plate.rightPill && (
-          <span className="platform-specimen-pill px-3 py-1 rounded-full font-mono text-[9.5px] tracking-[0.09em] uppercase text-white/85">
-            {plate.rightPill}
-          </span>
-        )}
-      </div>
 
       {/* Bottom Translucent Frosted White Rounded Info Dock */}
       <div className="absolute left-3.5 right-3.5 bottom-3.5 z-10">
@@ -100,8 +86,6 @@ export function EditorialPlateCard({
 interface EditorialMetricPlateProps {
   image: string;
   alt: string;
-  specimenPill: string;
-  rightPill?: string;
   metrics: PlateMetricItem[];
   minHeightClass?: string;
   objectPosition?: string;
@@ -111,13 +95,11 @@ interface EditorialMetricPlateProps {
 
 /**
  * Wide Hero/Gallery Plate with Translucent Frosted White Multi-Metric Dock
- * (matches LEVL Platform Plate 01 confocal cytoskeleton + 4-metric glass dock).
+ * and completely unobstructed photography above.
  */
 export function EditorialMetricPlate({
   image,
   alt,
-  specimenPill,
-  rightPill,
   metrics,
   minHeightClass = "min-h-[420px] sm:min-h-[470px]",
   objectPosition = "object-center",
@@ -146,22 +128,9 @@ export function EditorialMetricPlate({
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(180deg, rgba(6,12,10,0.38) 0%, rgba(6,12,10,0) 28%, rgba(6,12,10,0.08) 56%, rgba(5,10,8,0.52) 100%)",
+            "linear-gradient(180deg, rgba(6,12,10,0.08) 0%, rgba(6,12,10,0) 48%, rgba(5,10,8,0.44) 100%)",
         }}
       />
-
-      {/* Top Specimen Badges */}
-      <div className="absolute top-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
-        <span className="platform-specimen-pill inline-flex items-center gap-2 px-3 py-1.5 rounded-full font-mono text-[10px] tracking-[0.11em] uppercase text-white/95">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
-          <span>{specimenPill}</span>
-        </span>
-        {rightPill && (
-          <span className="platform-specimen-pill px-3 py-1.5 rounded-full font-mono text-[10px] tracking-[0.09em] uppercase text-white/85">
-            {rightPill}
-          </span>
-        )}
-      </div>
 
       {/* Signature Frosted White Rounded Multi-Metric Info Dock */}
       <div className="absolute left-4 right-4 bottom-4 z-10">

@@ -148,17 +148,9 @@ export function DeckSlideRenderer({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(180deg, rgba(8,12,14,0.40) 0%, rgba(8,12,14,0.05) 35%, rgba(8,12,14,0.48) 100%)",
+                "linear-gradient(180deg, rgba(8,12,14,0.08) 0%, rgba(8,12,14,0.02) 45%, rgba(8,12,14,0.42) 100%)",
             }}
           />
-
-          {/* Top Specimen Pill */}
-          <div className="absolute top-3 left-3 right-3">
-            <span className="platform-specimen-pill inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-mono text-[8.5px] tracking-[0.1em] uppercase text-white/95">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shrink-0" />
-              <span className="truncate">{plateMedia.specimenPill}</span>
-            </span>
-          </div>
 
           {/* Bottom Frosted White Translucent Rounded Info Box */}
           <div className="absolute left-3 right-3 bottom-3">

@@ -9,7 +9,6 @@ import {
   WORLD_TOKENS,
   SEGMENT_WORLD_MAP,
   SEGMENT_HERO_IMAGE,
-  SEGMENT_SPECIMEN_LABEL,
   SEGMENT_EDITORIAL_PLATES,
 } from "@/data/business/themes";
 import { BusinessShell } from "@/components/business/BusinessShell";
@@ -40,7 +39,6 @@ export function SegmentLandingClient({ segment }: SegmentLandingClientProps) {
   const world = SEGMENT_WORLD_MAP[segment.slug];
   const tokens = WORLD_TOKENS[world];
   const heroImage = SEGMENT_HERO_IMAGE[segment.slug];
-  const specimenLabel = SEGMENT_SPECIMEN_LABEL[segment.slug];
   const [plateA, plateB] = SEGMENT_EDITORIAL_PLATES[segment.slug];
 
   const relatedSegments = BUSINESS_SEGMENTS.filter(
@@ -153,7 +151,6 @@ export function SegmentLandingClient({ segment }: SegmentLandingClientProps) {
                 config={segment.mockup}
                 world={world}
                 backdropImage={heroImage}
-                specimenLabel={specimenLabel}
                 showWatchCompanion={world === "obsidian" || segment.slug === "clinics"}
               />
             </div>
