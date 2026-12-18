@@ -1,178 +1,274 @@
 "use client";
 
-import React, { useState } from 'react';
-import { Button, ButtonProps } from './Button';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, Loader2 } from 'lucide-react';
-import { sendPartnerEmail } from '@/app/actions/contact';
+import React, { useEffect, useId, useRef, useState } from "react";
+import { Button, ButtonProps } from "./Button";
+import { X, CheckCircle, Loader2 } from "lucide-react";
+import { sendPartnerEmail } from "@/app/actions/contact";
 
 interface PartnerButtonProps extends ButtonProps {
-    children: React.ReactNode;
+  children: React.ReactNode;
 }
 
-export function PartnerButton({ children, className, ...props }: PartnerButtonProps) {
-    const [isOpen, setIsOpen] = useState(false);
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSuccess, setIsSuccess] = useState(false);
-    const [errorMsg, setErrorMsg] = useState('');
-    
-    // Form state
-    const [name, setName] = useState('');
-    const [email, setEmail] = useState('');
-    const [role, setRole] = useState('Scientist / Researcher');
-    const [message, setMessage] = useState('');
+export function PartnerButton({
+  children,
+  className,
+  ...props
+}: PartnerButtonProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSubmitting(true);
-        setErrorMsg('');
-        
-        try {
-            const res = await sendPartnerEmail({ name, email, role, message });
-            
-            if (res.success) {
-                setIsSuccess(true);
-                setTimeout(() => {
-                    setIsOpen(false);
-                    // Reset form after closing
-                    setTimeout(() => {
-                        setIsSuccess(false);
-                        setName('');
-                        setEmail('');
-                        setMessage('');
-                    }, 300);
-                }, 2000);
-            } else {
-                setErrorMsg(res.error || 'Failed to send message.');
-            }
-        } catch (error) {
-            setErrorMsg('An unexpected error occurred.');
-        } finally {
-            setIsSubmitting(false);
-        }
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
+
+  // Form state
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [role, setRole] = useState("Scientist / Researcher");
+  const [message, setMessage] = useState("");
+
+  // Light-dismiss fallback for browsers without native <dialog closedby="any"> (e.g., Safari)
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (
+      typeof HTMLDialogElement !== "undefined" &&
+      "closedBy" in HTMLDialogElement.prototype
+    ) {
+      return;
+    }
+
+    const isOutside = (e: PointerEvent) => {
+      const r = dialog.getBoundingClientRect();
+      return (
+        e.clientX < r.left ||
+        e.clientX > r.right ||
+        e.clientY < r.top ||
+        e.clientY > r.bottom
+      );
     };
 
-    return (
-        <>
-            <Button {...props} className={className} onClick={() => setIsOpen(true)}>
-                {children}
-            </Button>
+    let pressedOutside = false;
+    const onPointerDown = (e: PointerEvent) => {
+      pressedOutside = isOutside(e);
+    };
+    const onPointerUp = (e: PointerEvent) => {
+      if (pressedOutside && isOutside(e)) {
+        dialog.close();
+      }
+      pressedOutside = false;
+    };
 
-            <AnimatePresence>
-                {isOpen && (
-                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                        <motion.div 
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            exit={{ opacity: 0 }}
-                            onClick={() => setIsOpen(false)}
-                            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-                        />
-                        
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.95, y: 20 }}
-                            animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.95, y: 20 }}
-                            className="relative w-full max-w-lg bg-[var(--color-levl-panel)] border border-[var(--color-levl-panel-border)] shadow-2xl rounded-3xl overflow-hidden"
-                        >
-                            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[var(--color-levl-cyan)] to-[var(--color-levl-magenta)]" />
-                            
-                            <div className="p-6 sm:p-8">
-                                <div className="flex justify-between items-start mb-6">
-                                    <div>
-                                        <h3 className="text-2xl font-bold text-white mb-1">Partner With Us</h3>
-                                        <p className="text-[var(--color-levl-text-secondary)] text-sm">Join us in building the infrastructure for the next generation of personalized longevity.</p>
-                                    </div>
-                                    <button 
-                                        onClick={() => setIsOpen(false)}
-                                        className="text-white/50 hover:text-white transition-colors p-1"
-                                    >
-                                        <X className="w-5 h-5" />
-                                    </button>
-                                </div>
+    dialog.addEventListener("pointerdown", onPointerDown);
+    dialog.addEventListener("pointerup", onPointerUp);
+    return () => {
+      dialog.removeEventListener("pointerdown", onPointerDown);
+      dialog.removeEventListener("pointerup", onPointerUp);
+    };
+  }, []);
 
-                                <form onSubmit={handleSubmit} className="space-y-4">
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        <div className="space-y-1">
-                                            <label className="text-xs font-medium text-white/70 ml-1">Name</label>
-                                            <input 
-                                                required
-                                                type="text" 
-                                                value={name}
-                                                onChange={e => setName(e.target.value)}
-                                                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[var(--color-levl-cyan)]/50 focus:ring-1 focus:ring-[var(--color-levl-cyan)]/50 transition-all"
-                                                placeholder="Dr. Jane Doe"
-                                            />
-                                        </div>
-                                        <div className="space-y-1">
-                                            <label className="text-xs font-medium text-white/70 ml-1">Email</label>
-                                            <input 
-                                                required
-                                                type="email" 
-                                                value={email}
-                                                onChange={e => setEmail(e.target.value)}
-                                                className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white placeholder:text-white/30 focus:outline-none focus:border-[var(--color-levl-cyan)]/50 focus:ring-1 focus:ring-[var(--color-levl-cyan)]/50 transition-all"
-                                                placeholder="jane@institute.edu"
-                                            />
-                                        </div>
-                                    </div>
+  const openModal = () => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+  };
 
-                                    <div className="space-y-1">
-                                        <label className="text-xs font-medium text-white/70 ml-1">Role / Affiliation</label>
-                                        <select 
-                                            value={role}
-                                            onChange={e => setRole(e.target.value)}
-                                            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-2.5 text-white focus:outline-none focus:border-[var(--color-levl-cyan)]/50 focus:ring-1 focus:ring-[var(--color-levl-cyan)]/50 transition-all appearance-none"
-                                        >
-                                            <option value="Scientist / Researcher">Scientist / Researcher</option>
-                                            <option value="Clinician / Practitioner">Clinician / Practitioner</option>
-                                            <option value="Biomarker / Diagnostics Company">Biomarker / Diagnostics Company</option>
-                                            <option value="Investor">Investor</option>
-                                            <option value="Other">Other</option>
-                                        </select>
-                                    </div>
+  const closeModal = () => {
+    const dialog = dialogRef.current;
+    if (dialog && dialog.open) {
+      dialog.close();
+    }
+  };
 
-                                    <div className="space-y-1">
-                                        <label className="text-xs font-medium text-white/70 ml-1">Message</label>
-                                        <textarea 
-                                            required
-                                            value={message}
-                                            onChange={e => setMessage(e.target.value)}
-                                            rows={4}
-                                            className="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-white placeholder:text-white/30 focus:outline-none focus:border-[var(--color-levl-cyan)]/50 focus:ring-1 focus:ring-[var(--color-levl-cyan)]/50 transition-all resize-none"
-                                            placeholder="Tell us about how we could collaborate..."
-                                        />
-                                    </div>
+  const handleDialogClose = () => {
+    const dialog = dialogRef.current;
+    if (dialog) {
+      dialog.returnValue = "";
+    }
+  };
 
-                                    <div className="pt-2">
-                                        <Button type="submit" variant="primary" className="w-full h-12" disabled={isSubmitting || isSuccess}>
-                                            {isSubmitting ? (
-                                                <><Loader2 className="w-5 h-5 mr-2 animate-spin" /> Sending...</>
-                                            ) : isSuccess ? (
-                                                <><CheckCircle className="w-5 h-5 mr-2 text-green-400" /> Sent Successfully</>
-                                            ) : (
-                                                "Send Message"
-                                            )}
-                                        </Button>
-                                    </div>
-                                    
-                                    {errorMsg && (
-                                        <p className="text-center text-sm text-red-400 mt-2">
-                                            {errorMsg}
-                                        </p>
-                                    )}
-                                    
-                                    {!errorMsg && !isSuccess && (
-                                        <p className="text-center text-xs text-white/40 mt-3">
-                                            We typically respond within 24 hours.
-                                        </p>
-                                    )}
-                                </form>
-                            </div>
-                        </motion.div>
-                    </div>
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setErrorMsg("");
+
+    try {
+      const res = await sendPartnerEmail({ name, email, role, message });
+
+      if (res.success) {
+        setIsSuccess(true);
+        setTimeout(() => {
+          closeModal();
+          setTimeout(() => {
+            setIsSuccess(false);
+            setName("");
+            setEmail("");
+            setMessage("");
+          }, 300);
+        }, 1800);
+      } else {
+        setErrorMsg(res.error || "Failed to send message.");
+      }
+    } catch {
+      setErrorMsg("An unexpected error occurred.");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <>
+      <Button
+        type="button"
+        {...props}
+        className={className}
+        onClick={openModal}
+      >
+        {children}
+      </Button>
+
+      {/* Native top-layer modal <dialog>: immune to overflow-hidden & backdrop-filter clipping */}
+      <dialog
+        ref={dialogRef}
+        aria-labelledby={titleId}
+        onClose={handleDialogClose}
+        {...({ closedby: "any" } as Record<string, string>)}
+        className="m-auto w-[min(32rem,calc(100vw-2rem))] max-h-[90dvh] overflow-y-auto rounded-3xl border border-white/12 bg-[#0D1311] p-0 text-white shadow-2xl backdrop:bg-black/65 backdrop:backdrop-blur-sm"
+      >
+        <div className="h-1 w-full bg-gradient-to-r from-[#047857] via-[#10B981] to-[#34D399]" />
+
+        <div className="p-6 sm:p-8">
+          <div className="flex justify-between items-start gap-4 mb-6">
+            <div>
+              <h1
+                id={titleId}
+                className="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-white mb-1.5"
+              >
+                Partner With LEVL
+              </h1>
+              <p className="text-white/65 text-sm leading-relaxed">
+                Collaborate on longevity discovery, formulations, diagnostics,
+                or validation inside the open LEVL Protocol.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={closeModal}
+              aria-label="Close dialog"
+              className="text-white/55 hover:text-white transition-colors p-1.5 rounded-full hover:bg-white/10 cursor-pointer shrink-0"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-white/75 ml-1 block">
+                  Name
+                </label>
+                <input
+                  required
+                  autoFocus
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="w-full bg-white/[0.05] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399]/50 transition-all"
+                  placeholder="Dr. Jane Doe"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium text-white/75 ml-1 block">
+                  Email
+                </label>
+                <input
+                  required
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full bg-white/[0.05] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399]/50 transition-all"
+                  placeholder="jane@institute.edu"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-white/75 ml-1 block">
+                Role / Affiliation
+              </label>
+              <select
+                value={role}
+                onChange={(e) => setRole(e.target.value)}
+                className="w-full bg-[#131B18] border border-white/12 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399]/50 transition-all"
+              >
+                <option value="Scientist / Researcher">
+                  Scientist / Researcher
+                </option>
+                <option value="Clinician / Practitioner">
+                  Clinician / Practitioner
+                </option>
+                <option value="Biomarker / Diagnostics Company">
+                  Biomarker / Diagnostics Company
+                </option>
+                <option value="Formulation / Brand Partner">
+                  Formulation / Brand Partner
+                </option>
+                <option value="Investor">Investor</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-white/75 ml-1 block">
+                Message
+              </label>
+              <textarea
+                required
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                rows={4}
+                className="w-full bg-white/[0.05] border border-white/12 rounded-xl px-4 py-3 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-[#34D399] focus:ring-1 focus:ring-[#34D399]/50 transition-all resize-none"
+                placeholder="Tell us about how we could collaborate..."
+              />
+            </div>
+
+            <div className="pt-2">
+              <Button
+                type="submit"
+                variant="primary"
+                className="w-full h-12 !bg-[#34D399] !text-[#09120F] hover:!bg-[#5EEAD4] !font-semibold !shadow-none"
+                disabled={isSubmitting || isSuccess}
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="w-4 h-4 mr-2 animate-spin" /> Sending...
+                  </>
+                ) : isSuccess ? (
+                  <>
+                    <CheckCircle className="w-4 h-4 mr-2 text-[#064E3B]" /> Sent
+                    Successfully
+                  </>
+                ) : (
+                  "Send Message"
                 )}
-            </AnimatePresence>
-        </>
-    );
+              </Button>
+            </div>
+
+            {errorMsg && (
+              <p className="text-center text-sm text-red-400 mt-2">
+                {errorMsg}
+              </p>
+            )}
+
+            {!errorMsg && !isSuccess && (
+              <p className="text-center text-xs text-white/45 mt-2">
+                We typically respond within 24 hours.
+              </p>
+            )}
+          </form>
+        </div>
+      </dialog>
+    </>
+  );
 }

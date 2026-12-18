@@ -245,7 +245,7 @@ export default function PlatformPage() {
                   02 · The Science of Combinations
                 </div>
                 <h2 className="font-serif font-light text-[38px] sm:text-[48px] leading-[1.04] tracking-[-0.028em] text-[#121716]">
-                  Four ways molecules{" "}
+                  How molecules{" "}
                   <em className="italic font-light text-[#047857]">
                     multiply
                   </em>{" "}
@@ -258,10 +258,14 @@ export default function PlatformPage() {
                   <strong className="font-medium text-[#121716]">
                     1 + 1 can equal 20
                   </strong>
-                  —or cancel out completely. LEVL’s AI Synergy Discovery Engine
-                  searches across four core biological synergy mechanisms to
-                  find combinations that unlock absorption, protect fragile
-                  pathways, and converge on cellular repair.
+                  —or cancel out completely. Bioactive compounds synergize in
+                  dozens of distinct ways; below are{" "}
+                  <strong className="font-medium text-[#121716]">
+                    four illustrative mechanisms
+                  </strong>{" "}
+                  LEVL’s AI Synergy Discovery Engine models across 180+
+                  modalities—from unlocking absorption to protecting fragile
+                  pathways and converging on cellular repair.
                 </p>
               </div>
             </div>

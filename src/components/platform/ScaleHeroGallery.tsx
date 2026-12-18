@@ -72,7 +72,7 @@ const PROTOCOL_LOOP = [
   {
     num: "02 · SYNERGY ENGINE",
     title: "Multi-Compound Discovery",
-    detail: "Bioavailability, preservation, dual-substrate & multi-node synergy",
+    detail: "Absorption, pathway defense, co-substrates & multi-node synergy",
   },
   {
     num: "03 · FORMULATIONS",
