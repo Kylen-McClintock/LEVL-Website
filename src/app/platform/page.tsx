@@ -103,6 +103,18 @@ const PHOTO_CREDITS = [
   "Colored SEM of Coscinodiscus oculus-iridis diatom: Pavel Somov (Wikimedia Commons, CC BY-SA 4.0)",
   "Moon jellyfish (Aurelia aurita): Luc Viatour (Wikimedia Commons, CC BY-SA 3.0)",
   "Alpine woodland sunbeams in mist: Kuhnmi (Wikimedia Commons, CC BY-SA 4.0)",
+  "Hallmark 01 (Genomic Instability) — 3D-SIM Prophase 3-color chromosomes: Lothar Schermelleh (Wikimedia Commons, CC BY-SA 3.0)",
+  "Hallmark 02 (Telomere Attrition) — Nikon Confocal A1R 3D cellular reconstruction: National Institutes of Health (CC BY 2.0)",
+  "Hallmark 03 (Epigenetic Alterations) — Human iPSCs fluorescence: Wikimedia Commons (CC BY-SA 4.0)",
+  "Hallmark 04 (Loss of Proteostasis) — Neuroblastoma actin cytoskeleton fluorescence: Wikimedia Commons (CC BY 4.0)",
+  "Hallmark 05 (Disabled Macroautophagy) — Living PC-12 multicolor fluorescence: Wikimedia Commons (CC BY-SA 4.0)",
+  "Hallmark 06 (Nutrient Sensing) — Mouse kidney Alexa Fluor confocal: Carl Zeiss Microscopy GLAM (CC BY 2.0)",
+  "Hallmark 07 (Mitochondrial Dysfunction) — Human fibroblast mitochondrial network: NIH Life: Magnified (CC BY 2.0)",
+  "Hallmark 08 (Cellular Senescence) — HEK-293 dual-channel immunofluorescence: Wikimedia Commons (CC BY-SA 4.0)",
+  "Hallmark 09 (Stem Cell Exhaustion) — GFP neural progenitor network: Wikimedia Commons (CC BY-SA 4.0)",
+  "Hallmark 10 (Intercellular Signaling) — Purkinje neuron dendritic confocal: Wikimedia Commons (CC BY 4.0)",
+  "Hallmark 11 (Chronic Inflammation) — Activated immune neutrophil (Leo 1550 SEM): Volker Brinkmann / PLoS Pathogens (CC BY 2.5)",
+  "Hallmark 12 (Gut Dysbiosis) — Intestinal mucosal villi microscopy: Wikimedia Commons (CC BY 4.0)",
 ];
 
 export default function PlatformPage() {
@@ -763,7 +775,7 @@ export default function PlatformPage() {
             {/* Discreet Open-License Scientific Microscopy & Photography Credits */}
             <details className="mt-8 rounded-[14px] border border-[#E2E6E2] bg-white/75 px-5 py-3.5 text-xs text-[#64706B]">
               <summary className="cursor-pointer font-mono text-[10.5px] uppercase tracking-[0.11em] text-[#4B5753] hover:text-[#121716] transition-colors select-none">
-                Scientific Microscopy &amp; Nature Photography Credits (10 Real Plates)
+                Scientific Microscopy &amp; Nature Photography Credits (22 Real Plates)
               </summary>
               <ul className="mt-3 pt-3 border-t border-[#E2E6E2] grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1.5 text-[11.5px] leading-relaxed">
                 {PHOTO_CREDITS.map((credit) => (

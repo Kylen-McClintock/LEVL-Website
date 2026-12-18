@@ -725,6 +725,38 @@ dialog::backdrop {
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
+/* Lighter translucent frosted glass specifically for Hallmark of Aging micrographs */
+.platform-hallmark-glass {
+  background: rgba(255, 255, 255, 0.56);
+  -webkit-backdrop-filter: blur(14px) saturate(170%);
+  backdrop-filter: blur(14px) saturate(170%);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 8px 22px rgba(8, 14, 12, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68);
+}
+
+/* Native <details> neutral Hallmarks of Aging disclosure (modern-web-guidance) */
+details.platform-neutral-disclosure > summary {
+  list-style: none;
+}
+details.platform-neutral-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+details.platform-neutral-disclosure::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+details.platform-neutral-disclosure:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details.platform-neutral-disclosure::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete;
+  }
+}
+
 .platform-specimen-pill {
   background: rgba(10, 16, 14, 0.52);
   -webkit-backdrop-filter: blur(12px);
