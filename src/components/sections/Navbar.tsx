@@ -11,6 +11,7 @@ import { useCart } from "@/context/CartContext";
 import { useFounder } from "@/context/FounderContext";
 
 const navLinks = [
+    { name: "Protocol", href: "/protocol/" },
     { name: "Science", href: "/#science" },
     { name: "App", href: "/app/" },
     { name: "About", href: "/about" },

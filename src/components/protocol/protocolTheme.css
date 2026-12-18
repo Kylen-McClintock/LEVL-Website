@@ -1,0 +1,239 @@
+/* ==========================================================================
+   LEVL Protocol — Direction 3: Bioluminescent Engine Theme System
+   Void Specular (Dark) & Optical Quartz (Light)
+   Scoped cleanly under [data-protocol-root] with smooth anchor wayfinding.
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+[data-protocol-root],
+[data-protocol-root][data-protocol-theme="dark"] {
+  color-scheme: dark;
+  --proto-bg: #05070b;
+  --proto-bg-elevated: #080c14;
+  --proto-surface: #0b1019;
+  --proto-surface-2: #111927;
+  --proto-surface-glass: rgba(11, 16, 25, 0.78);
+  --proto-border: rgba(255, 255, 255, 0.09);
+  --proto-border-strong: rgba(255, 255, 255, 0.2);
+  --proto-specular-top: rgba(255, 255, 255, 0.16);
+  --proto-fg: #f8fafc;
+  --proto-body: #cbd5e1;
+  --proto-muted: #8899b2;
+  --proto-accent: #22d3ee;
+  --proto-accent-ink: #04121a;
+  --proto-accent-2: #818cf8;
+  --proto-accent-3: #34d399;
+  --proto-warn: #fbbf24;
+  --proto-danger: #fb7185;
+  --proto-accent-soft: rgba(34, 211, 238, 0.11);
+  --proto-accent-2-soft: rgba(129, 140, 248, 0.13);
+  --proto-accent-3-soft: rgba(52, 211, 153, 0.12);
+  --proto-danger-soft: rgba(251, 113, 133, 0.12);
+  --proto-warn-soft: rgba(251, 191, 36, 0.12);
+  --proto-grid: rgba(34, 211, 238, 0.04);
+  --proto-core-bg: linear-gradient(145deg, #0d1726 0%, #090f1b 55%, #12142b 100%);
+  --proto-core-shadow:
+    0 24px 80px -20px rgba(34, 211, 238, 0.24),
+    0 0 0 1px rgba(34, 211, 238, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  --proto-card-shadow:
+    0 12px 32px -16px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --proto-font-display: var(--font-outfit), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
+  --proto-font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-outfit), system-ui, sans-serif;
+  --proto-font-mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+
+  background-color: var(--proto-bg);
+  color: var(--proto-fg);
+  font-family: var(--proto-font-body);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-protocol-root][data-protocol-theme="light"] {
+  color-scheme: light;
+  --proto-bg: #f6f8fc;
+  --proto-bg-elevated: #eef3fa;
+  --proto-surface: #ffffff;
+  --proto-surface-2: #edf2f9;
+  --proto-surface-glass: rgba(255, 255, 255, 0.86);
+  --proto-border: rgba(15, 23, 42, 0.09);
+  --proto-border-strong: rgba(15, 23, 42, 0.2);
+  --proto-specular-top: rgba(255, 255, 255, 0.95);
+  --proto-fg: #090f1d;
+  --proto-body: #334155;
+  --proto-muted: #586982;
+  --proto-accent: #0284c7;
+  --proto-accent-ink: #ffffff;
+  --proto-accent-2: #4f46e5;
+  --proto-accent-3: #059669;
+  --proto-warn: #d97706;
+  --proto-danger: #e11d48;
+  --proto-accent-soft: rgba(2, 132, 199, 0.09);
+  --proto-accent-2-soft: rgba(79, 70, 229, 0.09);
+  --proto-accent-3-soft: rgba(5, 150, 105, 0.1);
+  --proto-danger-soft: rgba(225, 29, 72, 0.08);
+  --proto-warn-soft: rgba(217, 119, 6, 0.1);
+  --proto-grid: rgba(2, 132, 199, 0.045);
+  --proto-core-bg: linear-gradient(145deg, #ffffff 0%, #eff6ff 56%, #eef2ff 100%);
+  --proto-core-shadow:
+    0 28px 70px -22px rgba(79, 70, 229, 0.18),
+    0 0 0 1px rgba(2, 132, 199, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  --proto-card-shadow:
+    0 10px 30px -16px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  background-color: var(--proto-bg);
+  color: var(--proto-fg);
+}
+
+/* Precision Optical Grid Background */
+.proto-optical-grid {
+  background-image:
+    linear-gradient(to right, var(--proto-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--proto-grid) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Typography Helpers */
+.proto-display {
+  font-family: var(--proto-font-display);
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+}
+
+.proto-mono {
+  font-family: var(--proto-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Specular Cards & Core Surfaces */
+.proto-card {
+  background-color: var(--proto-surface);
+  border: 1px solid var(--proto-border);
+  box-shadow: var(--proto-card-shadow);
+  transition: border-color 0.22s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.proto-card-hover:hover {
+  border-color: var(--proto-border-strong);
+}
+
+.proto-core {
+  background: var(--proto-core-bg);
+  box-shadow: var(--proto-core-shadow);
+}
+
+.proto-surface-2 {
+  background-color: var(--proto-surface-2);
+  border: 1px solid var(--proto-border);
+}
+
+/* Spectral Verification Top Hairline */
+.proto-spectral-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--proto-accent) 28%,
+    var(--proto-accent-3) 50%,
+    var(--proto-accent-2) 72%,
+    transparent 100%
+  );
+}
+
+.proto-vertical-spine {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    var(--proto-accent) 18%,
+    var(--proto-accent-3) 55%,
+    var(--proto-accent-2) 85%,
+    transparent 100%
+  );
+}
+
+/* Smooth Anchor Offset below Sticky Navbar + Protocol Sub-Bar */
+.proto-anchor {
+  scroll-margin-top: 124px;
+}
+
+/* Kinetic SVG Conduit Animation */
+@keyframes protoFlowDash {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.proto-flow-active {
+  stroke-dasharray: 6 6;
+  animation: protoFlowDash 1.15s linear infinite;
+}
+
+@keyframes protoPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.proto-live-dot {
+  animation: protoPulse 2.3s ease-in-out infinite;
+}
+
+/* Accessible Range Slider Styling */
+.proto-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--proto-surface-2);
+  border: 1px solid var(--proto-border);
+  outline: none;
+}
+
+.proto-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--proto-accent);
+  border: 2px solid var(--proto-surface);
+  box-shadow: 0 0 0 3px var(--proto-accent-soft);
+  cursor: pointer;
+}
+
+.proto-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--proto-accent);
+  border: 2px solid var(--proto-surface);
+  box-shadow: 0 0 0 3px var(--proto-accent-soft);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .proto-flow-active,
+  .proto-live-dot {
+    animation: none;
+  }
+  [data-protocol-root],
+  .proto-card {
+    transition: none;
+  }
+}
