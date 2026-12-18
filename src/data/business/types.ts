@@ -103,7 +103,11 @@ export interface SegmentConfig {
   problemStatement: {
     heading: string;
     description: string;
-    painPoints: { title: string; detail: string }[];
+    painPoints: {
+      title: string;
+      detail: string;
+      businessImpact?: string;
+    }[];
   };
   opportunitySummary: {
     heading: string;
@@ -118,6 +122,8 @@ export interface SegmentConfig {
       | "Configurable White-Label"
       | "Active Engineering"
       | "Roadmap / Integration";
+    icon?: string;
+    gradient?: string;
   }[];
   useCases: {
     title: string;

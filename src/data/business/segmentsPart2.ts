@@ -30,25 +30,34 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
         "Contrast therapy and biohacking studios are exploding, which means local competition is intensifying fast. When members view sauna and cold plunge purely as an occasional treat rather than a quantified weekly longevity protocol, membership utilization drops and cancellations rise.",
       painPoints: [
         {
-          title: "Unmeasured Biological Payoff",
+          title: "Month-3 Novelty Fade & Silent Membership Churn",
+          businessImpact: "Class-pack buyers rarely upgrade",
           detail:
-            "Members feel great walking out, but rarely see objective proof of how 11 min/week of cold + 57 min/week of sauna improves their nocturnal HRV, resting HR, and deep sleep.",
+            "Drop-in contrast therapy feels exhilarating on week one, but when members treat sauna and cold plunge as an occasional indulgence instead of a tracked weekly protocol, visits dip and cancellations spike.",
         },
         {
-          title: "Zero Relationship Outside Studio Walls",
+          title: "Mindbody & Mariana Tek Only Book Bays—Zero Biological Proof",
+          businessImpact: "Invisible overnight recovery ROI",
           detail:
-            "Between 2–3 weekly studio visits, members get zero guidance on hydration, electrolytes, timing around strength training, or home recovery habits.",
+            "Booking software handles billing and calendars, but never shows a member how their Tuesday 185°F sauna + 50°F plunge raised nocturnal HRV by +14% or deepened slow-wave sleep.",
         },
         {
-          title: "Commoditized Local Studio Pricing",
+          title: "Members Guessing Doses—or Blunting Muscle Gains",
+          businessImpact: "Sub-optimal thermal timing",
           detail:
-            "Competing studios copy your tubs and saunas—leaving price discounts as the only differentiator unless you own the member's personalized longevity program.",
+            "Without live dosing guidance, members routinely miss the evidence-backed 11-min cold / 57-min sauna weekly threshold—or plunge right after heavy leg day and blunt hypertrophy.",
+        },
+        {
+          title: "Local Copycat Studios Competing Purely on Price",
+          businessImpact: "Discounting destroys unit margins",
+          detail:
+            "Anyone can buy cedar saunas and commercial chillers. Owning the member's personalized, wearable-connected recovery and longevity app turns your studio into an uncopyable health brand.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Your physical facility is a uniquely high-signal biological verification engine.",
-      body: "Because your saunas, plunges, red-light bays, and recovery tools operate at known temperatures and durations, combining facility check-ins with LEVL's live thermal Applets and wearable BioSync creates independent V3–V4 verification—proving real recovery ROI to every member while positioning your studio as a serious longevity hub.",
+      body: "Because your saunas, cold plunges, red-light panels, and compression bays operate at known temperatures and durations, pairing facility check-ins with LEVL's live thermal Applets and wearable BioSync delivers automatic V3–V4 verification—proving real recovery ROI to every member while unlocking higher-tier recurring memberships.",
       metrics: [
         { label: "Weekly Thermal Targets", value: "11m / 57m", note: "Søberg cold & Finnish sauna dosing built into live Applets" },
         { label: "Verification Fidelity", value: "V3 – V4", note: "Facility check-in + temp/duration + wearable HR & sleep shift" },
@@ -57,39 +66,51 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
     },
     valuePropositions: [
       {
-        title: "Live Sauna & 50°F Søberg Cold Immersion Applets",
+        title: "Guided Sauna & 50°F Cold Plunge Watch Apps",
+        icon: "flame",
+        gradient: "amber-rose",
         description:
-          "Interactive session timers with acute cold-shock breathing gates, water/air temperature logging, weekly 11-min cold & Finnish sauna targets, and live Apple Watch HR tracking.",
+          "Live wrist and phone timers with cold-shock breathing gates, exact water/air temp logging, weekly 11-min cold & 57-min sauna rings, and real-time heart-rate guidance.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Session → Sleep & HRV Outcome Loop",
+        title: "Next-Morning Sleep & HRV Recovery Proof",
+        icon: "activity",
+        gradient: "emerald-cyan",
         description:
-          "Automatically pairs tonight's deep sleep, resting HR, and HRV RMSSD (with confounder masking for alcohol or illness) against each studio contrast session.",
+          "Automatically matches each studio contrast session to that night's deep sleep, resting HR, and HRV RMSSD (masking alcohol or illness) so members see why consistency pays off.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Smart Timing & Hypertrophy Guards",
+        title: "Automatic Post-Lift Hypertrophy Guard",
+        icon: "snowflake",
+        gradient: "sky-indigo",
         description:
-          "Prevents members from blunting muscle growth by automatically spacing 50°F cold immersion 4+ hours away from heavy lifting—while recommending post-lift sauna.",
+          "Syncs with members' workouts to warn against cold plunging within 4 hours of strength training while automatically recommending post-lift sauna and electrolytes.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Facility Check-In & Hardware Telemetry Pathways",
+        title: "NFC Bay Check-In & Booking Sync",
+        icon: "watch",
+        gradient: "violet-fuchsia",
         description:
-          "Connect Mindbody/booking check-ins, NFC studio bay taps, or LEVL Compatible temperature sensors to verify sessions with near-zero member friction.",
+          "Integrate Mindbody/Mariana Tek check-ins, studio bay NFC taps, or LEVL Compatible bath/sauna sensors so verified exposures log automatically with zero typing.",
         capabilityTag: "Roadmap / Integration",
       },
       {
-        title: "Daily Home Longevity Companion",
+        title: "Daily Home Routine That Drives Studio Visits",
+        icon: "sun",
+        gradient: "teal-lime",
         description:
-          "Extend your brand beyond the studio with morning sunlight, sleep, breathwork, Zone 2, and hydration routines that reinforce consistent weekly studio visits.",
+          "Stay in members' pockets on non-studio days with morning sunlight, breathwork, sleep hygiene, and weekly thermal progress reminders that prompt their next bay booking.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Premium Recovery+ Membership Tiers",
+        title: "High-Margin 'Recovery+' Longevity Tiers",
+        icon: "trending",
+        gradient: "rose-amber",
         description:
-          "Bundle unlimited sessions with your branded longevity app, quarterly functional/biomarker benchmarks, and studio recovery challenges.",
+          "Bundle unlimited studio access with your branded longevity app, quarterly functional/lab benchmarks, and studio contrast challenges for an extra $35–$75/mo in pure software margin.",
         capabilityTag: "Configurable White-Label",
       },
     ],
@@ -246,63 +267,108 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
         "Destination spas and wellness resorts spend heavily to acquire affluent, health-conscious guests for 3–7 day stays. The moment they board the flight home, the relationship goes silent until next year's promotional email.",
       painPoints: [
         {
-          title: "Zero Post-Stay Recurring Revenue",
+          title: "72-Hour Post-Checkout 'Retreat Amnesia'",
+          businessImpact: "Transformation fades at home",
           detail:
-            "Once a guest checks out, a $5,000–$15,000 stay generates $0/month until they happen to rebook.",
+            "Guests spend $5,000–$18,000 on an unforgettable 5-day wellness stay, then collapse back into red-eye flights, stress, and late dinners within 72 hours—diluting the lasting aura of your brand.",
         },
         {
-          title: "The 'Retreat Hangover'",
+          title: "$0 Off-Property Recurring Revenue Between Trips",
+          businessImpact: "100% episodic occupancy dependence",
           detail:
-            "Without adaptive daily routines at home, guests slip back into late nights, stress, and missed movement—weakening the lasting impact of your brand.",
+            "Once checkout closes, your property generates zero recurring income from your most affluent, brand-loyal guests for the remaining 360 days of the year.",
         },
         {
-          title: "Unconnected Pre-Arrival & On-Property Experience",
+          title: "High Repeat-Guest Acquisition & OTA Commissions",
+          businessImpact: "15–25% booking channel leakage",
           detail:
-            "Static welcome packets and printed spa menus feel dated compared to modern wearable-connected luxury wellness.",
+            "Relying on generic seasonal email blasts and third-party OTAs to win back past guests wastes marketing dollars when you could hold a calm daily home-screen presence.",
+        },
+        {
+          title: "Paper Spa Menus Feel Dated to Wearable-Era Travelers",
+          businessImpact: "Missed luxury personalization",
+          detail:
+            "Today's luxury guests arrive wearing Oura Rings, Apple Watches, and WHOOPs—yet still receive printed itineraries with zero jet-lag prep or physiological continuity.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Own the year-round wellness lifestyle of your most loyal guests.",
-      body: "LEVL powers a bespoke digital companion under your hospitality brand: 14-day pre-arrival circadian & sleep prep, live on-property thermal/breathwork/movement Applets, and a seamless 'Retreat at Home' subscription with direct repeat-stay invitations and branded retail.",
+      body: "LEVL powers a serene digital sanctuary under your hospitality brand: 14-day pre-arrival circadian & jet-lag prep, effortless on-property thermal/breathwork/movement companions, and a recurring 'Retreat at Home' club that keeps rituals alive daily and invites direct seasonal return stays.",
       metrics: [
         { label: "Lifecycle Span", value: "365 Days", note: "Pre-arrival → On-property → Year-round home membership" },
-        { label: "Post-Stay Subscription", value: "$79–$199", note: "High-margin recurring luxury wellness membership" },
-        { label: "Repeat Booking Lift", value: "Direct CTA", note: "Quarterly progress summaries invite seasonal return stays" },
+        { label: "Post-Stay Club", value: "$79–$199", note: "High-margin recurring luxury wellness membership" },
+        { label: "Direct Rebooking", value: "Zero OTA", note: "Quarterly vitality reviews invite seasonal return stays" },
       ],
     },
     valuePropositions: [
       {
-        title: "Pre-Arrival Circadian & Jet-Lag Calibration",
+        title: "14-Day Pre-Arrival Jet-Lag & Sleep Prep",
+        icon: "compass",
+        gradient: "sky-indigo",
         description:
-          "Delight guests 14 days before arrival with light-timing, hydration, and sleep prep tailored to their travel itinerary and wearable baseline.",
+          "Delight guests before they even board their flight with personalized light-timing, hydration, and wearable sleep baselines so they arrive ready to absorb every treatment.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Immersive On-Property Ritual Companion",
+        title: "Calm On-Property Ritual & Thermal Companion",
+        icon: "sun",
+        gradient: "amber-rose",
         description:
-          "Pair resort hydrotherapy, thermal circuits, forest walks, breathwork, and spa treatments with calm, phone-light interactive Applets.",
+          "Pair hydrotherapy, geothermal circuits, forest walks, breathwork, and spa menus with tranquil, phone-light watch and mobile microapps that capture real recovery shifts.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "'Retreat at Home' Recurring Membership",
+        title: "'Bring the Retreat Home' Monthly Membership",
+        icon: "repeat",
+        gradient: "emerald-cyan",
         description:
-          "At checkout, guests keep the exact sleep, breathwork, sunlight, movement, and nutrition rituals they loved—adapted to real-world schedules via the 80/20 Shield.",
+          "Every stay includes 30 complimentary days of your branded home app—adapting the guest's favorite sleep, breathwork, sunlight, and movement rituals to busy workweeks before converting into a $79–$199/mo club.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Curated Resort Retail & Diagnostics",
+        title: "Direct Seasonal Return-Stay Invitations",
+        icon: "schedule",
+        gradient: "violet-fuchsia",
         description:
-          "Integrate your branded botanicals, spa products, sleep tools, or prospective at-home biological age kits directly into the member dashboard.",
+          "Deliver calm 90-day vitality reviews showing sleep and HRV progress since their visit, paired with 1-tap direct-booking offers for seasonal tune-up retreats.",
+        capabilityTag: "Configurable White-Label",
+      },
+      {
+        title: "Branded Apothecary Retail & At-Home Diagnostics",
+        icon: "sparkles",
+        gradient: "rose-amber",
+        description:
+          "Weave your signature botanicals, bath salts, sleep tools, or prospective at-home biological age kits naturally into the member's morning and evening routine.",
+        capabilityTag: "Configurable White-Label",
+      },
+      {
+        title: "Zero Resort Engineering Overhead",
+        icon: "shield",
+        gradient: "teal-lime",
+        description:
+          "Launch across one flagship property or a global portfolio on LEVL's multi-tenant platform—complete with custom sanctuary branding and spa team onboarding.",
         capabilityTag: "Configurable White-Label",
       },
     ],
     useCases: [
       {
-        title: "The Destination Wellness Resort",
-        scenario: "Hosts 2,500 wellness guests/year on 5-night retreats; wants to convert guests into a recurring $129/mo club that drives annual return visits.",
-        levlSolution: "Includes 30 days of branded LEVL continuity with every stay, seamlessly transitioning into a year-round 'Sanctuary Club' membership.",
-        outcome: "Creates predictable off-season SaaS revenue while keeping return bookings top-of-mind.",
+        title: "The Destination Alpine / Desert Wellness Resort",
+        scenario: "Hosts 2,500 affluent guests/year on 5-night stays; wants off-season recurring revenue and higher direct repeat bookings.",
+        levlSolution: "Activates a branded 'Sanctuary Club' app 14 days pre-arrival, records on-property thermal & sleep gains, and transitions guests into a $129/mo post-stay membership.",
+        outcome: "Creates predictable 12-month subscription revenue while lifting direct repeat-stay conversion without OTA fees.",
+      },
+      {
+        title: "The Urban Luxury Day Spa & Thermal Bathhouse",
+        scenario: "High weekend single-visit volume, but guests average only 2.4 visits per year and rarely buy retail kits.",
+        levlSolution: "Pairs monthly thermal passes with a daily circadian, breathwork, and sleep app that reminds guests to book monthly restoration circuits and replenish retail botanicals.",
+        outcome: "Doubles annual visit frequency and adds a high-margin digital wellness tier.",
+      },
+      {
+        title: "The Boutique Longevity Retreat Operator",
+        scenario: "Runs 6 quarterly cohorts/year of 30 guests; alumni beg for accountability between retreats.",
+        levlSolution: "Turns every retreat cohort into a private year-round community inside the operator's branded LEVL app with shared challenges and pre-retreat biomarker check-ins.",
+        outcome: "Retains alumni across multiple retreat cycles while compounding referral word-of-mouth.",
       },
     ],
     memberJourney: [
@@ -432,63 +498,108 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
         "Nutrition outcomes depend on timing, context, sleep, stress, and consistency—not just calorie spreadsheets. Static PDFs and generic food trackers create logging fatigue and leave practitioners stuck in hourly billing.",
       painPoints: [
         {
-          title: "Logging Fatigue Kills Adherence",
+          title: "Week-2 Food-Logging Exhaustion Kills Adherence",
+          businessImpact: "Rapid drop-off on calorie trackers",
           detail:
-            "Manual gram-by-gram food tracking drives rapid drop-off after week 2.",
+            "Asking busy adults to weigh every gram of olive oil and manually search databases drives 70%+ abandonment by week two—leaving practitioners guessing what clients actually ate.",
         },
         {
-          title: "Nutrition Doesn't Happen in Isolation",
+          title: "Nutrition Apps Ignore Sleep, Stress & Glucose Timing",
+          businessImpact: "Broken metabolic context",
           detail:
-            "Poor sleep, late dinners, stress, and missed movement spike glucose and cravings—yet nutrition apps ignore circadian and wearable context.",
+            "One 5-hour night of sleep or a 9 PM dinner drives massive next-day glucose excursions and cravings—yet conventional food trackers never connect circadian windows, wearables, or Dexcom CGM.",
         },
         {
-          title: "Hourly Consult Ceiling",
+          title: "Trapped in Hourly Consults & 3-Session Packages",
+          businessImpact: "Revenue stops when sessions end",
           detail:
-            "Without a branded membership experience, revenue stops the moment a client finishes a 3-session package.",
+            "Dietitians and functional nutritionists trade hours for sessions, losing recurring revenue the moment a client finishes their initial 60-day package.",
+        },
+        {
+          title: "Supplement Timing & Mineral Clashes Handled on Paper",
+          businessImpact: "Poor nutrient bioavailability",
+          detail:
+            "Separating iron from calcium/zinc, pairing fat-soluble D3/polyphenols with EVOO, and timing magnesium pre-sleep takes tedious spreadsheets that clients never follow consistently.",
         },
       ],
     },
     opportunitySummary: {
-      heading: "Unify nutrition timing, multimodal capture, and whole-lifestyle accountability.",
-      body: "LEVL combines Nutrition 2.0 Omni-Log (barcode, label OCR, voice), live Dexcom CGM and postprandial walk Applets, fasting window coordination, supplement spacing, and bloodwork visualization—all inside your branded subscription practice.",
+      heading: "Unify nutrition timing, frictionless capture, and whole-lifestyle accountability.",
+      body: "LEVL combines Nutrition 2.0 Omni-Log (barcode, label OCR, quick voice), live Dexcom CGM + 12-minute post-meal GLUT4 walk Applets, circadian fasting windows, smart supplement spacing, and metabolic bloodwork tracking—all inside your branded recurring practice.",
       metrics: [
-        { label: "Friction-Ordered Capture", value: "2–10s", note: "Voice, label OCR, 1-tap meal anchors & live CGM sync" },
+        { label: "Frictionless Capture", value: "2–10s", note: "Voice, label OCR, 1-tap meal anchors & live CGM sync" },
         { label: "Entry Plan", value: "$79/mo", note: "Preliminary LEVL Coach plan · $0 setup + $4/active client" },
-        { label: "Metabolic Microapps", value: "Live", note: "16:8–72h Fasting, Postprandial GLUT4 Walk & EVOO pairing" },
+        { label: "Metabolic Microapps", value: "Live", note: "14:10–72h Fasting, Post-Meal GLUT4 Walk & EVOO pairing" },
       ],
     },
     valuePropositions: [
       {
-        title: "Circadian Meal Timing & Fasting Coordination",
+        title: "Circadian Meal Timing & Fasting Windows",
+        icon: "utensils",
+        gradient: "emerald-cyan",
         description:
-          "Align eating windows, 3-hour pre-bed dinner cutoffs, protein anchors, and fat-soluble nutrient pairings (like EVOO with polyphenols/D3) automatically.",
+          "Automate 3-hour pre-bed dinner cutoffs, personalized eating windows (14:10 / 16:8), protein-first breakfast anchors, and automatic gentle shifts during high stress or luteal phases.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Live CGM & Postprandial Glucose Walk Applet",
+        title: "Live Dexcom CGM + 12-Min Post-Meal Walk Applet",
+        icon: "activity",
+        gradient: "amber-rose",
         description:
-          "Pair Dexcom CGM trends with timed 12-minute watch-tracked post-meal walks so clients see immediate glycemic stabilization.",
+          "Pair real-time CGM glucose trends with automatic watch nudges for a 12-minute brisk post-meal walk so clients watch their own glucose spike drop 20–30 mg/dL in real time.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Multimodal Nutrition 2.0 Omni-Log",
+        title: "2-Second Multimodal Omni-Log (No Shame Streaks)",
+        icon: "wand",
+        gradient: "violet-fuchsia",
         description:
-          "Reduce logging friction with barcode scan, label OCR, and quick voice notes—paired with honest adherence design instead of shame-inducing streaks.",
+          "Replace tedious macro-counting with voice notes, barcode scan, and nutrition-label OCR—designed around calm, sustainable habit adherence instead of punitive calorie guilt.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Biomarker Trends & Supplement Spacing",
+        title: "Automatic Nutrient Synergy & Mineral Spacing",
+        icon: "pill",
+        gradient: "teal-lime",
         description:
-          "Track HbA1c, fasting insulin, ApoB, and micronutrients over time while automatically separating mineral absorption clashes.",
+          "Automatically pair fat-soluble vitamins and polyphenols with meals/EVOO while separating competing minerals and timing evening electrolytes away from sleep disruption.",
         capabilityTag: "Live Foundation",
+      },
+      {
+        title: "Metabolic Bloodwork Trends in Plain Language",
+        icon: "microscope",
+        gradient: "sky-indigo",
+        description:
+          "Upload client lab PDFs to track HbA1c, fasting insulin, triglycerides/HDL, ApoB, and vitamin D longitudinally alongside meal timing and sleep consistency.",
+        capabilityTag: "Live Foundation",
+      },
+      {
+        title: "Scalable Cohorts & Ongoing Subscription Tiers",
+        icon: "users",
+        gradient: "rose-amber",
+        description:
+          "Convert 1-on-1 graduates into $49–$99/mo ongoing nutrition-longevity members and run high-margin 8-week Metabolic Reset cohorts with automated check-ins.",
+        capabilityTag: "Configurable White-Label",
       },
     ],
     useCases: [
       {
-        title: "The Functional Dietitian Practice",
-        scenario: "Works with clients on metabolic resilience and gut/inflammation support; wants to turn 1-on-1 clients into a $69/mo ongoing community.",
-        levlSolution: "Deploys branded meal-timing, fasting, postprandial walk, and supplement protocols with automated check-ins and lab PDF tracking.",
-        outcome: "Higher long-term glycemic consistency and recurring subscription income between consults.",
+        title: "The Functional Registered Dietitian Practice",
+        scenario: "Specializes in insulin resistance, perimenopause, and gut health; wants recurring revenue beyond 1-on-1 visits.",
+        levlSolution: "Launches a branded $69/mo 'Metabolic Rhythm Club' with Dexcom CGM walk triggers, circadian meal cutoffs, and quarterly bloodwork upload reviews.",
+        outcome: "Clients stay consistent for 12+ months while the practice adds predictable recurring revenue alongside consults.",
+      },
+      {
+        title: "The 8-Week Metabolic Reset Cohort Coach",
+        scenario: "Runs quarterly 40-person cohorts via messy Facebook groups and static PDF meal guides.",
+        levlSolution: "Moves every cohort into a branded LEVL app with synchronized fasting windows, daily Omni-Log anchors, and automated wearable progress recaps.",
+        outcome: "Cuts weekly admin hours by 60% and turns 40%+ of cohort graduates into ongoing monthly subscribers.",
+      },
+      {
+        title: "The Integrative Nutritionist Supporting GLP-1 Clients",
+        scenario: "Clients on metabolic medications struggle to hit protein targets and avoid muscle loss or GI discomfort.",
+        levlSolution: "Delivers structured protein-pacing reminders, hydration/electrolyte timers, and resistance-training Applets coordinated automatically around appetite windows.",
+        outcome: "Higher client satisfaction, preserved lean mass, and strong clinician referral partnerships.",
       },
     ],
     memberJourney: [
@@ -617,63 +728,108 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
         "Rising DTC acquisition costs make 1-order buyers unprofitable. Most supplement churn happens simply because customers forget doses, take ingredients at the wrong circadian window, or have no structured way to notice subtle sleep, energy, or biomarker shifts.",
       painPoints: [
         {
-          title: "Month-2 Subscription Cliff",
+          title: "The Month-2 'Cabinet Graveyard' Subscription Cliff",
+          businessImpact: "Avg DTC retention stuck at 2–3 mos",
           detail:
-            "Customers cancel subscriptions not because a product lacks value, but because inconsistent dosing leaves them unsure if it worked.",
+            "Most subscribers cancel before refill #3 not because your formula failed, but because they forgot half their doses, accumulated unopened bottles, and never saw objective proof it worked.",
         },
         {
-          title: "Transactional Email-Only Relationship",
+          title: "Brutal Meta & TikTok CAC Inflation",
+          businessImpact: "1st-order breakeven impossible",
           detail:
-            "Brands only show up in a customer's life to announce a shipment or discount—not as a trusted daily health partner.",
+            "With $55–$95+ acquisition costs, adding even 1.5–2.5 months of average subscriber lifetime value is the difference between burning cash and compounding profitable growth.",
         },
         {
-          title: "The Supplement Trust Deficit",
+          title: "Zero Visibility Into Timing, Cofactors & Real Adherence",
+          businessImpact: "Blinded product efficacy",
           detail:
-            "Skeptical consumers demand transparent science and real-world human evidence—not vague marketing claims.",
+            "Customers take fat-soluble bioactives fasted, swallow energizing compounds at 9 PM, or stack clashing minerals—then blame the product when they feel nothing.",
+        },
+        {
+          title: "Rising Consumer Skepticism & FTC/FDA Scrutiny",
+          businessImpact: "Trust & substantiation moat",
+          detail:
+            "Sophisticated longevity buyers ignore hype claims and demand transparent mechanisms, honest science, and independent real-world verification separated from marketing spin.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Own the daily ritual around your product—with ironclad scientific credibility.",
-      body: "Scan a QR code on your bottle to launch a branded longevity companion: smart circadian dosing reminders, interaction/spacing checks, synergistic lifestyle protocols, refill orchestration, and optional firewalled real-world outcome evaluation governed by independent LEVL standards.",
+      body: "Print a QR code on every bottle or insert to launch your branded longevity companion: smart circadian dosing reminders, automatic interaction/cofactor pairing, synergistic daily Applets, adherence-synced refill nudges, and optional independent evaluation across a hard neutrality firewall.",
       metrics: [
-        { label: "Primary Lever", value: "Retention", note: "Higher daily adherence extends average subscription lifetime" },
-        { label: "Bottle → App Bridge", value: "QR / Lot", note: "Instant onboarding with automated circadian timing" },
+        { label: "Primary P&L Lever", value: "LTV Lift", note: "Higher daily adherence directly extends refill retention" },
+        { label: "Bottle → App Bridge", value: "QR / Lot", note: "Instant 30-second onboarding with auto-timed dosing" },
         { label: "Scientific Firewall", value: "Strict", note: "Brand commerce stays strictly separated from independent evaluation" },
       ],
     },
     valuePropositions: [
       {
-        title: "Automated Circadian Supplement Scheduling",
+        title: "QR Bottle Onboarding & Smart Circadian Timing",
+        icon: "pill",
+        gradient: "amber-rose",
         description:
-          "Place your product in the optimal biological window (fasted AM, fat-soluble midday, or pre-sleep evening) while respecting interactions with the customer's broader stack.",
+          "Customers scan your bottle to place your formula into the optimal biological window (fasted AM, with healthy fats at lunch, or 45m pre-bed) with gentle watch and phone reminders.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Synergistic Lifestyle Protocols",
+        title: "Synergistic Habit Applets That Amplify Results",
+        icon: "watch",
+        gradient: "emerald-cyan",
         description:
-          "Pair a sleep, cellular, cognitive, or metabolic formulation with the exact behavioral anchors (light, breathwork, Zone 2, fasting) that amplify real-world results.",
+          "Pair a sleep, cellular, cognitive, or metabolic formula with the exact 5-minute behavioral multipliers (evening breathwork, morning light, Zone 2, fasting) that help customers feel real change.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Complementary Subscription & Refill Sync",
+        title: "Adherence-Synced Refills & Digital Upsell Tiers",
+        icon: "repeat",
+        gradient: "sky-indigo",
         description:
-          "Tie adherence counts to smart refill notifications and optional premium digital longevity tiers—expanding LTV beyond pure commodity bottles.",
+          "Sync Shopify/Recharge subscription timing with actual doses taken—eliminating 'too many bottles' cancellations while unlocking optional $9–$29/mo longevity companion memberships.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Scientifically Responsible Outcome Tracking",
+        title: "Stack Conflict & Bioavailability Protection",
+        icon: "schedule",
+        gradient: "violet-fuchsia",
         description:
-          "With explicit customer opt-in, measure confounder-masked 24–72h functional responses and longitudinal trends—while maintaining a hard firewall between brand marketing and independent scientific evaluation.",
+          "Ensure customers don't accidentally cancel out your formula by pairing it with competing minerals or mistimed caffeine—maximizing perceived and measured effectiveness.",
+        capabilityTag: "Live Foundation",
+      },
+      {
+        title: "Wearable N=1 Before-and-After Visibility",
+        icon: "activity",
+        gradient: "teal-lime",
+        description:
+          "Let consenting customers watch their own 28-day sleep latency, deep sleep, resting HR, and HRV trends (masked for travel/alcohol) so retention is backed by personal data.",
+        capabilityTag: "Live Foundation",
+      },
+      {
+        title: "Hard-Firewalled Independent Scientific Evaluation",
+        icon: "shield",
+        gradient: "deepcell-prism",
+        description:
+          "Opt into neutral, pre-registered human evaluation under the open LEVL Protocol—maintaining an ironclad legal and scientific wall between brand marketing and independent evidence.",
         capabilityTag: "Roadmap / Integration",
       },
     ],
     useCases: [
       {
         title: "The Cellular & Sleep Nutraceutical Brand",
-        scenario: "High CAC ($65) with average subscriber retention of 2.6 months; customers frequently forget evening doses.",
-        levlSolution: "Prints a 'Launch Your Daily Ritual' QR code on every bottle launching a branded LEVL app with 45-min pre-bed reminders, 4-7-8 breathwork Applet, and wearable deep-sleep trend cards.",
-        outcome: "Extending average retention by even 1.5–2 months transforms unit economics.",
+        scenario: "$65 Meta CAC with 2.6-month average subscription lifetime; #1 cancellation reason in Recharge is 'I still have half a bottle left.'",
+        levlSolution: "Prints a 'Start Your Evening Ritual' QR code launching a branded LEVL app with 45-min pre-bed cues, 4-7-8 breathwork Applet, and 28-day wearable deep-sleep trends.",
+        outcome: "Turns forgotten capsules into an automatic nightly ritual—extending average LTV by 1.5–3+ months.",
+      },
+      {
+        title: "The Multi-SKU Longevity Stack Brand",
+        scenario: "Sells AM energy, midday metabolic, and PM recovery SKUs, but 80% of buyers only purchase a single bottle.",
+        levlSolution: "Shows each customer's complete circadian timeline inside the branded companion app, organically surfacing complementary protocol gaps without pushy popups.",
+        outcome: "Lifts multi-SKU bundle adoption and average order value while keeping dosing effortless.",
+      },
+      {
+        title: "The Science-First Formulation Startup",
+        scenario: "Wants credible real-world human signal without spending $1.5M upfront on an academic trial before validating responder profiles.",
+        levlSolution: "Enrolls consenting customers into a firewalled, confounder-masked observational cohort with lot-tracked adherence and baseline-to-90-day wearable/lab tracking.",
+        outcome: "Generates clean, transparent responder insights while preserving strict regulatory discipline.",
       },
     ],
     memberJourney: [
@@ -803,25 +959,34 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
         "Before you can ship a differentiated UI, AI coach, or clinic product, your engineering team gets buried in HealthKit/Health Connect quirks, HRV SDNN vs. RMSSD contamination, LOINC lab parsing, supplement interaction logic, watchOS timers, and circadian scheduling.",
       painPoints: [
         {
-          title: "Brittle Multi-Wearable & Lab Pipelines",
+          title: "12–18 Months Burned Rebuilding Fragile Health Plumbing",
+          businessImpact: "$1.5M–$3M+ sunken eng capital",
           detail:
-            "Silently mixing Apple Watch SDNN with Oura RMSSD or dropping assay provenance corrupts downstream AI and personalization models.",
+            "Every digital health startup sinks a year of senior engineering into HealthKit/Health Connect quirks, LOINC lab parsing, watchOS HR timers, and timezone-aware schedulers before shipping anything unique.",
         },
         {
-          title: "Dangerous Unstructured LLM Stacks",
+          title: "Silent Physiological Data Corruption (SDNN vs. RMSSD)",
+          businessImpact: "Broken downstream AI models",
           detail:
-            "Raw LLMs hallucinate doses, miss CYP3A4 or cold-after-lifting clashes, and emit un-executable free text.",
+            "Mixing Apple Watch SDNN with Oura/WHOOP RMSSD or stripping assay provenance quietly ruins personalization models, sleep analytics, and clinical trend charts.",
         },
         {
-          title: "Zero Interoperability Across Apps",
+          title: "Raw LLM Wrappers Hallucinate Unsafe Stacks",
+          businessImpact: "Liability & un-executable text",
           detail:
-            "Every digital health app invents proprietary strings for interventions and outcomes—making cross-app sync and validation impossible.",
+            "Unconstrained LLMs invent unverified doses, miss CYP3A4 or cold-after-lifting clashes, and output walls of chat text instead of deterministic, wearable-executable protocol objects.",
+        },
+        {
+          title: "Walled-Garden Schemas Prevent Ecosystem Sync",
+          businessImpact: "Zero cross-app interoperability",
+          detail:
+            "Proprietary string tables for interventions and biomarkers make it impossible for users to bring their trainer's, clinic's, and lab's data into your application cleanly.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Own 100% of your UI and user relationship. Inherit LEVL's entire biological stack.",
-      body: "Headless LEVL exposes our Canonical Modality & Protocol Specification, Multi-Resolution Lossless Outcome Ontology, BioSync normalization, 7 deterministic protocol-intelligence engines, Portable Applet Runtime, and LEVL Pace specifications through clean APIs/SDKs—paired with an open self-hostable protocol core (Apache 2.0 / MIT planned).",
+      body: "Headless LEVL exposes our Canonical Modality & Protocol Specification, Multi-Resolution Lossless Outcome Ontology, BioSync normalization, 7 deterministic protocol-intelligence engines, Portable Applet Runtime, and LEVL Pace specifications through clean APIs/SDKs—paired with an open self-hostable protocol core.",
       metrics: [
         { label: "Engineering Saved", value: "12–24 mo", note: "Skip rebuilding BioSync, safety guards, ontology & Applets" },
         { label: "Deployment Freedom", value: "SaaS / Self", note: "Managed Headless SaaS or open self-hosted protocol nodes" },
@@ -830,54 +995,72 @@ export const SEGMENTS_PART_2: SegmentConfig[] = [
     },
     valuePropositions: [
       {
-        title: "Canonical Modality & Composable Protocol Spec",
+        title: "Structured Modality & Composable Protocol JSON",
+        icon: "code",
+        gradient: "sky-indigo",
         description:
-          "Machine-readable JSON objects carrying canonical IDs, UCUM dose/temp/HR bounds, circadian slots, 12-Hallmarks tags, synergy/clash edges, contraindications, and PMIDs.",
+          "Machine-readable Canonical Modality objects carrying UCUM dose/temp/HR bounds, circadian windows, 12-Hallmarks tags, synergy/clash edges, contraindications, and PubMed PMIDs.",
         capabilityTag: "Active Engineering",
       },
       {
-        title: "7 Composable Protocol-Intelligence APIs",
+        title: "7 Deterministic Protocol-Intelligence APIs",
+        icon: "cpu",
+        gradient: "violet-fuchsia",
         description:
-          "Call LEVL's Pre-Flight Temporal Spacing, Circadian Waveform, 80/20 Survival Shield, Infradian Cycle, and Auditable LEVL Score APIs—or swap in your own algorithms.",
+          "Call LEVL's Pre-Flight Temporal Spacing, Circadian Waveform, 80/20 Survival Shield, Infradian Cycle, and Auditable LEVL Score endpoints—or plug in your own custom models.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Portable LEVL Applet SDK",
+        title: "Embeddable Portable Watch & Phone Applet SDK",
+        icon: "watch",
+        gradient: "emerald-cyan",
         description:
-          "Embed sensor-connected Zone 2, thermal, sunlight, breathwork, and video-coaching microapps directly into your own iOS, Android, or web frontend.",
+          "Drop sensor-connected Zone 2, thermal contrast, morning sunlight, breathwork, and fasting microapps natively into your iOS, Android, or web frontend in days.",
         capabilityTag: "Roadmap / Integration",
       },
       {
-        title: "Multi-Resolution Lossless Outcome Ontology",
+        title: "Clean BioSync & Confounder-Masked BioTraces",
+        icon: "activity",
+        gradient: "amber-rose",
         description:
-          "Store raw L0 sensor/assay provenance permanently while rolling cleanly up to calibrated L1 z-scores, L2 biological domains, and L3 Pace of Aging vectors.",
-        capabilityTag: "Roadmap / Integration",
-      },
-      {
-        title: "BioSync & Confounder-Masked BioTraces",
-        description:
-          "Strict HRV SDNN/RMSSD separation, automated acute-illness/alcohol/sleep confounder masks, and V0–V4 verification grading on every record.",
+          "Production HealthKit, Health Connect, and Dexcom CGM normalization keeping HRV SDNN vs. RMSSD strictly separated, with automated acute-illness/alcohol confounder masks.",
         capabilityTag: "Live Foundation",
+      },
+      {
+        title: "Lossless L0→L3 Outcome Ontology (LOINC / FHIR)",
+        icon: "layers",
+        gradient: "teal-lime",
+        description:
+          "Retain raw L0 sensor and lab assay provenance permanently while rolling cleanly up to calibrated L1 z-scores, L2 biological domains, and L3 Pace of Aging vectors.",
+        capabilityTag: "Roadmap / Integration",
       },
       {
         title: "Zero Vendor Lock-In + Optional LEVLBench",
+        icon: "globe",
+        gradient: "deepcell-prism",
         description:
-          "Self-host local BioTrace vaults with 100% private data, or optionally benchmark your proprietary AI protocol agent on neutral Track A/B LEVLBench.",
+          "Self-host private BioTrace vaults with full customer data sovereignty, or optionally benchmark your proprietary longevity AI agent on neutral Track A/B LEVLBench.",
         capabilityTag: "Roadmap / Integration",
       },
     ],
     useCases: [
       {
         title: "The Vertical Health Startup (Veloce // HUD Model)",
-        scenario: "Building a dark pro-athlete telemetry app; wants to launch in 90 days without a 10-engineer bioinformatics team.",
-        levlSolution: "Owns 100% of the custom HUD frontend while calling Headless LEVL APIs for BioSync, spacing guards, and embedded Zone 2 / Cold Plunge Applets.",
-        outcome: "Ships in a fraction of the time and capital while staying interoperable with the broader LEVL Protocol ecosystem.",
+        scenario: "Seed-stage team building a bespoke pro-athlete telemetry HUD; wants to launch in 8 weeks instead of hiring a 10-engineer bioinformatics team.",
+        levlSolution: "Owns 100% of the custom SwiftUI/React HUD while calling Headless LEVL APIs for BioSync, conflict spacing, and embedded Zone 2 / Cold Plunge Applets.",
+        outcome: "Saves 14+ months of engineering burn while staying natively interoperable with the open LEVL Protocol.",
       },
       {
-        title: "The Enterprise Wellness or Hardware Platform",
-        scenario: "Smart sauna, wearable, or corporate wellness platform looking to add personalized longevity protocols and verified exposure logging.",
-        levlSolution: "Certifies hardware as LEVL Compatible and integrates the Headless Protocol & Applet SDK into its companion app.",
-        outcome: "Turns raw device telemetry into actionable daily healthspan outcomes.",
+        title: "The Enterprise Wearable or Connected-Hardware Brand",
+        scenario: "Ships great hardware (ring, mattress, sauna, or cold plunge) with raw telemetry charts—but users churn because numbers don't tell them what to do today.",
+        levlSolution: "Embeds LEVL's deterministic protocol scheduler and safety spacing engine directly behind the hardware app's native UI.",
+        outcome: "Turns passive sensor graphs into adaptive daily protocols that lift hardware subscription attach rates.",
+      },
+      {
+        title: "The Health-AI Agent & Diagnostics Company",
+        scenario: "Built an AI biomarker interpreter, but raw LLM recommendations suffer from timing conflicts, hallucinated doses, and zero execution tracking.",
+        levlSolution: "Routes AI agent outputs through LEVL's Canonical Modality schema, Pre-Flight conflict checker, and BioTrace v0.3 verification loop.",
+        outcome: "Ships deterministic, safety-checked, watch-executable care plans with clean longitudinal feedback.",
       },
     ],
     memberJourney: [

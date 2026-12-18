@@ -9,6 +9,7 @@ import {
   EditorialMetricPlate,
   EditorialPlateCard,
 } from "@/components/business/EditorialPlateCard";
+import { LevlGradientIcon } from "@/components/business/LevlGradientIcon";
 import { FlywheelDiagram } from "@/components/business/FlywheelDiagram";
 import { BusinessInquiryForm } from "@/components/business/BusinessInquiryForm";
 import { BUSINESS_SEGMENTS } from "@/data/business/segments";
@@ -227,18 +228,16 @@ export function MasterBusinessClient() {
             {LEVL_EIGHT_DIFFERENTIATORS.map((d) => (
               <div
                 key={d.id}
-                className="rounded-[20px] bg-[#F8F9F7] border border-[#E2E6E2] p-6 flex flex-col justify-between gap-4 hover:border-[#047857]/40 transition-colors"
+                className="rounded-[20px] bg-[#F8F9F7] border border-[#E2E6E2] p-6 flex flex-col justify-between gap-4 hover:border-[#047857]/40 hover:shadow-[0_14px_34px_rgba(14,22,19,0.06)] transition-all"
               >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full bg-[#047857]/10 text-[#047857]">
-                      {d.number}
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#64706B]">
+                <div className="space-y-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <LevlGradientIcon icon={d.icon} gradient={d.gradient} size="md" />
+                    <span className="font-mono text-[9.5px] uppercase tracking-wider text-[#64706B] text-right leading-snug pt-0.5 max-w-[140px]">
                       {d.versus}
                     </span>
                   </div>
-                  <h3 className="text-[16px] font-semibold tracking-[-0.01em] text-[#121716]">
+                  <h3 className="text-[16.5px] font-semibold tracking-[-0.015em] text-[#121716] leading-snug">
                     {d.title}
                   </h3>
                   <p className="text-[13px] leading-[1.6] text-[#4B5753]">

@@ -15,6 +15,12 @@ import {
 import { BusinessShell } from "@/components/business/BusinessShell";
 import { BrandedPhonePreview } from "@/components/business/BrandedPhonePreview";
 import { EditorialPlateCard } from "@/components/business/EditorialPlateCard";
+import {
+  LevlGradientIcon,
+  GRADIENT_CYCLE,
+  type LevlGradientKey,
+  type LevlIconName,
+} from "@/components/business/LevlGradientIcon";
 import { SegmentInteractiveDemo } from "@/components/business/SegmentInteractiveDemo";
 import { InteractiveRoiCalculator } from "@/components/business/InteractiveRoiCalculator";
 import { BusinessInquiryForm } from "@/components/business/BusinessInquiryForm";
@@ -241,31 +247,41 @@ export function SegmentLandingClient({ segment }: SegmentLandingClientProps) {
             {segment.problemStatement.painPoints.map((p, idx) => (
               <div
                 key={p.title}
-                className="rounded-[18px] border p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-3"
+                className="rounded-[18px] border p-5 sm:p-6 space-y-2.5"
                 style={{
                   borderColor: tokens.hairline,
                   backgroundColor: tokens.pageBg,
                 }}
               >
-                <div className="sm:col-span-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span
-                    className="inline-block font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+                    className="inline-block font-mono text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full"
                     style={{
                       backgroundColor: tokens.accentSoft,
                       color: tokens.accent,
                     }}
                   >
-                    0{idx + 1}
+                    0{idx + 1} · REAL-WORLD FRICTION
                   </span>
+                  {p.businessImpact && (
+                    <span
+                      className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-0.5 rounded-full border"
+                      style={{
+                        borderColor: tokens.hairlineStrong,
+                        color: tokens.muted,
+                        backgroundColor: tokens.surfaceBg,
+                      }}
+                    >
+                      {p.businessImpact}
+                    </span>
+                  )}
                 </div>
-                <div className="sm:col-span-10 space-y-1.5">
-                  <h3 className="text-base font-semibold" style={{ color: tokens.fg }}>
-                    {p.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: tokens.muted }}>
-                    {p.detail}
-                  </p>
-                </div>
+                <h3 className="text-base font-semibold" style={{ color: tokens.fg }}>
+                  {p.title}
+                </h3>
+                <p className="text-sm leading-relaxed" style={{ color: tokens.muted }}>
+                  {p.detail}
+                </p>
               </div>
             ))}
           </div>
@@ -349,28 +365,38 @@ export function SegmentLandingClient({ segment }: SegmentLandingClientProps) {
             </p>
           </div>
 
-          {/* Rounded Value Propositions Grid */}
+          {/* Rounded Value Propositions Grid with Colorful LEVL Gradient Icons */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {segment.valuePropositions.map((vp) => (
+            {segment.valuePropositions.map((vp, idx) => (
               <div
                 key={vp.title}
-                className="rounded-[20px] border p-6 sm:p-7 flex flex-col justify-between gap-4"
+                className="rounded-[20px] border p-6 sm:p-7 flex flex-col justify-between gap-4 hover:shadow-[0_14px_34px_rgba(14,22,19,0.06)] transition-shadow"
                 style={{
                   borderColor: tokens.hairline,
                   backgroundColor: tokens.pageBg,
                 }}
               >
-                <div className="space-y-3">
-                  <span
-                    className="inline-block text-[10px] font-mono uppercase tracking-[0.11em] px-2.5 py-1 rounded-full"
-                    style={{
-                      backgroundColor: tokens.accentSoft,
-                      color: tokens.accent,
-                    }}
-                  >
-                    {vp.capabilityTag}
-                  </span>
-                  <h3 className="text-base font-semibold" style={{ color: tokens.fg }}>
+                <div className="space-y-3.5">
+                  <div className="flex items-start justify-between gap-3">
+                    <LevlGradientIcon
+                      icon={(vp.icon as LevlIconName) || "sparkles"}
+                      gradient={
+                        (vp.gradient as LevlGradientKey) ||
+                        GRADIENT_CYCLE[idx % GRADIENT_CYCLE.length]
+                      }
+                      size="md"
+                    />
+                    <span
+                      className="inline-block text-[9.5px] font-mono uppercase tracking-[0.11em] px-2.5 py-1 rounded-full shrink-0"
+                      style={{
+                        backgroundColor: tokens.accentSoft,
+                        color: tokens.accent,
+                      }}
+                    >
+                      {vp.capabilityTag}
+                    </span>
+                  </div>
+                  <h3 className="text-[16.5px] font-semibold leading-snug" style={{ color: tokens.fg }}>
                     {vp.title}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: tokens.muted }}>

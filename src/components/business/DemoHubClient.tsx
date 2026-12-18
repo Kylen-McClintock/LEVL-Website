@@ -145,11 +145,11 @@ export function DemoHubClient() {
         <div className="max-w-[1380px] mx-auto px-5 sm:px-8 lg:px-12">
           <div className="relative rounded-[24px] overflow-hidden bg-[#0F1513] p-4 sm:p-8 lg:p-10 ring-1 ring-[#121716]/12 shadow-[0_22px_54px_rgba(14,22,19,0.12)]">
             <Image
-              src="/images/platform/emerald-fern-spiral.jpg"
-              alt="Focus stack photograph of unfurling emerald fern spiral"
+              src="/images/discover/hero_glymphatic_clearance.jpg"
+              alt="Tranquil architectural oceanfront sleep recovery sanctuary at dusk"
               fill
               sizes="(max-width: 1380px) 100vw, 1380px"
-              className="object-cover"
+              className="object-cover object-center"
             />
             <div
               aria-hidden="true"

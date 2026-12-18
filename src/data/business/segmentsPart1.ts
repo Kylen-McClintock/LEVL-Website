@@ -30,66 +30,87 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
         "You have spent years building trust, intellectual property, and distribution. Yet today your business depends on volatile social algorithms, one-off sponsorships, affiliate links, or static PDFs that followers never actually turn into daily habits.",
       painPoints: [
         {
-          title: "Passive Content Doesn't Change Biology",
+          title: "Passive Content Doesn't Change Biology—or Build Habit Equity",
+          businessImpact: "90%+ drop-off within 72 hrs",
           detail:
-            "A 90-minute podcast or viral reel inspires viewers, but without timing coordination, reminders, or wearable guidance, almost no one executes consistently.",
+            "A 90-minute podcast or viral reel sparks motivation, but followers don't know how to space Zone 2, lifting, sunlight, caffeine, and supplements around a 9-to-5 job and kids—so they fall off by Wednesday.",
         },
         {
-          title: "Sponsorship & Algorithm Volatility",
+          title: "Volatile CPMs, Brand-Deal Fatigue & Platform Risk",
+          businessImpact: "Revenue resets to $0 every month",
           detail:
-            "Relying on ad reads and platform reach means your income resets every month, even when your intellectual property delivers lifelong value.",
+            "Ad reads cap your upside, dilute audience trust when sponsors clash with your science, and leave your entire income exposed to one YouTube or Instagram algorithm shift.",
         },
         {
-          title: "Building Real Health Software Costs Millions",
+          title: "Endless Repetitive DMs & One-Time PDF Churn",
+          businessImpact: "Unscalable audience questions",
           detail:
-            "Generic course apps can't sync Apple Watch or Oura, run live Zone 2/sauna microapps, check supplement clashes, or track biological progress.",
+            "Your inbox is flooded with 'What magnesium dose?', 'Can I plunge right after lifting?', and 'What if I only have 20 minutes?'—while static Kajabi courses and Notion PDFs lose members after month one.",
+        },
+        {
+          title: "Generic Community Apps Can't Run Real Health Software",
+          businessImpact: "$1.5M+ to build native wearables",
+          detail:
+            "Patreon, Circle, and Skool give you chat threads and video playlists—zero Apple Watch / Oura / Garmin sync, zero live timers, zero supplement conflict checks, and zero biomarker tracking.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Own a recurring software business powered by your IP.",
-      body: "With LEVL, you launch a flagship branded longevity membership under your own identity. Our Content-to-Protocol Compiler ingests your authorized content library, maps recommendations to structured LEVL modalities, verifies scientific evidence and safety guards, and publishes an interactive app personalized to every follower's goals, budget, and biology.",
+      body: "With LEVL, you launch a flagship branded longevity membership under your own identity. Our Content-to-Protocol Compiler ingests your authorized back-catalog, maps recommendations to structured LEVL habits, verifies peer-reviewed evidence and safety spacing, and publishes a live watch-and-phone app tailored to every follower's schedule, budget, and biology.",
       metrics: [
         { label: "Upfront Build Cost", value: "$0", note: "For selected launch & founding creator partners" },
         { label: "Creator Revenue Share", value: "80–85%", note: "Preliminary rev-share hypothesis on net subscriptions" },
-        { label: "Time to Preview", value: "Days", note: "Draft app generated from your existing content library" },
+        { label: "Time to Live Preview", value: "Days", note: "Draft app compiled from your existing content library" },
       ],
     },
     valuePropositions: [
       {
-        title: "Content-to-Protocol Compiler",
+        title: "Turn Your Content Library Into an App",
+        icon: "wand",
+        gradient: "violet-fuchsia",
         description:
-          "Import authorized YouTube videos, podcasts, newsletters, books, or courses. LEVL extracts interventions into structured protocol cards, flags safety clashes, and generates a draft app for your review.",
+          "Import authorized YouTube episodes, podcasts, newsletters, books, or PDF guides. LEVL extracts your exact routines, attaches PubMed studies, checks safety clashes, and builds a draft app for your 1-click review.",
         capabilityTag: "Roadmap / Integration",
       },
       {
-        title: "Sensor-Connected Execution Microapps",
+        title: "Interactive Phone & Watch Microapps",
+        icon: "watch",
+        gradient: "emerald-cyan",
         description:
-          "Give followers live interactive experiences for your recommendations—morning sunlight lux-minute dosing, real-time Zone 2 watch HR lock, 50°F cold plunge timers, sauna sessions, and breathwork.",
+          "Give followers live guided tools for everything you teach—morning sunlight lux-minute dosing, Apple Watch Zone 2 HR lock, 50°F cold plunge timers, Finnish sauna tracking, cyclic sighing, and fasting windows.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Personalized Beyond 1-on-1 Coaching",
+        title: "Auto-Personalized for Busy Real Lives",
+        icon: "schedule",
+        gradient: "amber-rose",
         description:
-          "Every subscriber's version of your program adapts automatically to their sleep debt (80/20 Survival Shield), wearable HRV, schedule, and budget—without you manually messaging thousands of people.",
+          "Every subscriber's daily plan adapts automatically to their time budget, wearable HRV, and short-sleep nights (via LEVL's 80/20 Survival Shield)—delivering 1-on-1 feel to 10,000+ members without manual coaching.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Branded AI Coach Grounded in Your Content",
+        title: "AI Companion Grounded Strictly in Your Voice",
+        icon: "sparkles",
+        gradient: "sky-indigo",
         description:
-          "Answer member questions 24/7 with an AI companion grounded in your approved philosophy, protocol library, and peer-reviewed PubMed citations.",
+          "Eliminate repetitive DM questions 24/7 with a branded AI assistant trained strictly on your approved library, exact philosophy, and peer-reviewed citations—never generic internet hallucinations.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Community Challenges & Cohort Engagement",
+        title: "Verified Cohort Challenges & Community Pulse",
+        icon: "users",
+        gradient: "teal-lime",
         description:
-          "Run 30-day sleep regularity, Zone 2 base, or thermal contrast challenges with verified completion tracking and cohort progress dashboards.",
+          "Launch 30-day Sleep Regularity, 180-Min Zone 2, or Thermal Contrast challenges with smartwatch-verified completion boards and live engagement analytics that keep monthly churn low.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Flexible Commerce & Testing Optionality",
+        title: "Own Your Recurring Revenue & Optional Commerce",
+        icon: "trending",
+        gradient: "rose-amber",
         description:
-          "Recommend your own products, curated third-party brands, LEVL formulations (DeepCell live), or prospective at-home diagnostics—or run a 100% product-neutral subscription.",
+          "Control your monthly membership price ($19–$99/mo), keep 80–85% of net recurring revenue, and optionally connect your own products, curated third-party brands, LEVL formulations, or prospective test kits.",
         capabilityTag: "Configurable White-Label",
       },
     ],
@@ -255,66 +276,87 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
         "Competing medspas are locked in price wars over injectables, lasers, and facials. Meanwhile, your highest-LTV clients are already spending thousands elsewhere on supplements, wearables, bloodwork, GLP-1s, IV therapy, and longevity apps.",
       painPoints: [
         {
-          title: "Episodic Revenue & Long Gaps Between Visits",
+          title: "90–120 Day Dead Zones Between Appointments",
+          businessImpact: "Clients drift to promo competitors",
           detail:
-            "Without a structured daily relationship, clients drift between quarterly appointments and shop competitors on Groupon-style promos.",
+            "After Botox, lasers, or facials, clients vanish for 3–4 months with zero daily touchpoint from your brand—leaving them wide open to local discount promos and rival medspas.",
         },
         {
-          title: "Fragmented Wellness Add-Ons",
+          title: "GLP-1 & Weight-Management Clients Losing Lean Muscle",
+          businessImpact: "Clinical & aesthetic dissatisfaction",
           detail:
-            "Many medspas offer IV drips, hormone optimization, red light, or weight management—but lack a cohesive digital membership connecting in-clinic treatments to daily home routines.",
+            "Medspas offering semaglutide/tirzepatide face growing client concern over muscle loss and 'gaunt' facial aging—yet lack daily resistance-training, protein-timing, and recovery apps to protect lean mass.",
         },
         {
-          title: "Commodity Differentiation Trap",
+          title: "Injectable & Laser Margin Compression",
+          businessImpact: "Device commoditization squeeze",
           detail:
-            "Every medspa on the block has the same devices. A branded, science-backed cellular longevity program immediately elevates your positioning.",
+            "Every competing medspa within 5 miles owns the same lasers and neurotoxins. Competing on unit price destroys margin, while cellular longevity memberships command $149–$599/mo in high-margin recurring revenue.",
+        },
+        {
+          title: "IV Drips, Red Light & Labs Siloed From Daily Habits",
+          businessImpact: "Low retail & package renewal",
+          detail:
+            "Even medspas offering NAD+ IVs, hormone optimization, or blood panels hand clients paper printouts—losing thousands in supplement refills and repeat re-testing bookings.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Capture the booming cellular longevity category with your existing clientele.",
-      body: "Launch a white-labeled multi-tier longevity membership alongside your aesthetic services. Connect in-clinic treatments (IV therapy, red light, weight management, bloodwork, recovery) with personalized at-home sleep, nutrition, circadian, and supplementation protocols—driving predictable monthly recurring revenue and higher re-booking frequency.",
+      body: "Launch a white-labeled multi-tier longevity membership alongside your aesthetic services. Connect in-clinic treatments (GLP-1 weight management, IV therapy, red light, hormone support, bloodwork) with personalized daily sleep, protein/strength, circadian, and skincare/supplement protocols—driving predictable MRR and higher appointment re-booking.",
       metrics: [
         { label: "New MRR Stream", value: "$149–$599", note: "Typical multi-tier medspa longevity membership pricing" },
-        { label: "Between-Visit Touchpoints", value: "Daily", note: "Branded app engagement instead of quarterly reminders" },
-        { label: "Operational Overhead", value: "Minimal", note: "Turnkey protocols, automated re-engagement & booking CTAs" },
+        { label: "Between-Visit Touchpoints", value: "Daily", note: "Branded app engagement instead of quarterly email reminders" },
+        { label: "Staff Workload", value: "Automated", note: "Turnkey protocols, automated re-booking & retail refill cues" },
       ],
     },
     valuePropositions: [
       {
-        title: "Multi-Tier Branded Membership Architecture",
+        title: "3-Tier Branded Longevity Memberships",
+        icon: "sparkles",
+        gradient: "rose-amber",
         description:
-          "Launch Foundation, Cellular Optimization, and Executive Longevity tiers combining in-clinic perks with daily personalized app protocols under your own brand.",
+          "Launch Foundation ($149/mo), Cellular+ ($299/mo), and Executive ($599/mo) memberships bundling your in-clinic credits with a luxury daily longevity app styled to your exact spa identity.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Connect In-Clinic Treatments to At-Home Routines",
+        title: "GLP-1 Muscle & Metabolic Companion Protocols",
+        icon: "dumbbell",
+        gradient: "emerald-cyan",
         description:
-          "Pair in-spa red light, IV hydration, weight management, or aesthetic procedures with pre- and post-visit hydration, sleep, collagen/cellular nutrition, and recovery protocols.",
+          "Protect lean mass and metabolic rate for weight-management clients with guided Centenarian Strength watch timers, daily protein anchors, hydration cues, and sleep/recovery tracking.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Automated Retesting & Re-Booking Prompts",
+        title: "Automated Quarterly Re-Booking & Retest Triggers",
+        icon: "repeat",
+        gradient: "violet-fuchsia",
         description:
-          "Drive recurring clinic visits with intelligent quarterly bloodwork, body-composition, and treatment check-in reminders wired directly into your booking link.",
+          "Replace manual front-desk follow-up with intelligent 90-day bloodwork, DEXA/InBody, IV drip, and aesthetic check-in prompts wired directly to your Zenoti, Boulevard, or Jane booking link.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Bloodwork & Prospective Epigenetic Testing",
+        title: "Bloodwork & Prospective Biological Age Dashboards",
+        icon: "activity",
+        gradient: "sky-indigo",
         description:
-          "Ingest client bloodwork PDFs today for clean longitudinal dashboards—with turnkey at-home methylation testing (exploring TruDiagnostic / Muhdo) on the integration roadmap.",
+          "Turn uploaded bloodwork PDFs into clean, luxury longitudinal dashboards today—with turnkey at-home methylation kits (exploring TruDiagnostic & Muhdo) on our integration roadmap.",
         capabilityTag: "Roadmap / Integration",
       },
       {
-        title: "Branded Commerce Without Operational Friction",
+        title: "Timed Retail Skincare & Nutraceutical Refills",
+        icon: "pill",
+        gradient: "amber-rose",
         description:
-          "Integrate your curated retail skincare, nutraceuticals, or LEVL LIFESPAN+ formulations directly into each client's timed daily schedule to boost refill adherence.",
+          "Place your curated medical-grade skincare, collagen/peptide topicals, retail supplements, or LEVL DeepCell directly into each client's morning and evening schedule so products actually get finished and reordered.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Clear Wellness vs. Clinical Permissions",
+        title: "Clean Wellness vs. Medical Director Boundaries",
+        icon: "shield",
+        gradient: "teal-lime",
         description:
-          "Keep general wellness routines cleanly separated from clinician-directed medical services overseen by your licensed medical director.",
+          "Keep general lifestyle, sleep, and nutrition routines cleanly separated from physician-directed clinical services overseen exclusively by your licensed medical director.",
         capabilityTag: "Live Foundation",
       },
     ],
@@ -475,67 +517,88 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
         "Conventional gyms compete on square footage and monthly price while losing 30–50% of members annually. Members who only chase scale weight quit when results plateau—because they never see how strength and cardio are extending their functional healthspan.",
       painPoints: [
         {
-          title: "High Churn After Month 2–3",
+          title: "Predictable Month-3 to Month-6 Member Churn",
+          businessImpact: "30–50% annual club attrition",
           detail:
-            "Without measurable internal progress (VO2max, grip strength, HRV, functional age), members lose momentum and cancel.",
+            "Members who join only to chase scale weight or mirror aesthetics cancel the moment weight plateaus—because nobody showed them how VO2max, grip force, and HRV are actively reversing functional aging.",
         },
         {
-          title: "Blind to the Other 23 Hours",
+          title: "Blind to the 164 Hours Outside Your Gym Walls",
+          businessImpact: "Sabotaged member outcomes",
           detail:
-            "Even connected gym hardware only captures 45 minutes on the floor—missing the sleep, circadian light, nutrition, and recovery that drive results.",
+            "Even $200K+ of connected machines only sees 4 hours of training per week—missing the poor sleep, late-night eating, stress, and cold-plunge timing mistakes that stall member progress.",
         },
         {
-          title: "Flat Membership ARPU",
+          title: "Commoditized Equipment Arms Race & Flat ARPU",
+          businessImpact: "Squeezed membership margins",
           detail:
-            "Clubs need compelling, science-backed reasons for members to upgrade into $50–$150+/mo premium longevity tiers.",
+            "Rival clubs buy the exact same racks and treadmills. Without a science-backed 'Longevity Club' membership tier (+$40–$95/mo), clubs stay trapped competing on monthly dues.",
+        },
+        {
+          title: "Under-Monetized 40–65 Demographic",
+          businessImpact: "Highest-LTV untapped cohort",
+          detail:
+            "Affluent adults over 40 care deeply about bone density, VO2max, joint durability, and staying independent at 85—yet most gym marketing and apps still look built for 22-year-old bodybuilders.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Elevate your facility from 'workout room' to 'healthspan headquarters.'",
-      body: "LEVL gives health clubs a turnkey branded longevity layer: Strength Age, Cardiovascular VO2max Fitness Age, functional baseline assessments, live Zone 2 and 4×4 HIIT watch microapps, recovery/sleep tracking, and club-wide longevity challenges.",
+      body: "LEVL gives health clubs a turnkey branded longevity layer: Strength Age, Cardiovascular VO2max Fitness Age, quarterly functional assessments, live Zone 2 and Norwegian 4×4 watch microapps, 24-hour recovery/sleep guidance, and club-wide longevity challenges.",
       metrics: [
         { label: "Core Healthspan Drivers", value: "VO2 + Grip", note: "Cardiorespiratory fitness & strength are top longevity predictors" },
         { label: "24-Hour Member Reach", value: "In & Out", note: "Unifies gym sessions with sleep, sauna, nutrition & recovery" },
-        { label: "Retention Lever", value: "Quarterly", note: "Repeatable functional age benchmarks keep members anchored" },
+        { label: "Retention Anchor", value: "Quarterly", note: "Repeatable Functional Age benchmarks keep members renewing" },
       ],
     },
     valuePropositions: [
       {
-        title: "Strength Age, Cardio Age & Functional Benchmarks",
+        title: "Strength Age & VO2max Functional Benchmarks",
+        icon: "dumbbell",
+        gradient: "amber-rose",
         description:
-          "Deliver structured grip strength, balance, dead-hang, VO2max/Zone 2, and body-composition assessments that give every member a tangible functional baseline.",
+          "Run standardized quarterly assessments—grip force, dead-hang, single-leg balance, VO2max/Zone 2 efficiency, and body comp—giving every member a motivating 'Functional Age' score to beat.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Real-Time Smartwatch Execution Applets",
+        title: "Real-Time Smartwatch Cardio & Lifting Applets",
+        icon: "watch",
+        gradient: "emerald-cyan",
         description:
-          "Members launch your branded Zone 2 Mitochondrial Base, Norwegian 4×4 VO2max HIIT, Centenarian Strength, and Sauna/Cold Applets right on Apple Watch or Wear OS.",
+          "Members launch your club's branded Zone 2 Mitochondrial Base, Norwegian 4×4 HIIT, Centenarian Strength, and Sauna/Plunge Applets directly on Apple Watch or Wear OS.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Daily Out-of-Gym Longevity Programs",
+        title: "24-Hour Out-of-Gym Recovery & Sleep Coaching",
+        icon: "heart",
+        gradient: "violet-fuchsia",
         description:
-          "Keep members connected to your club every day with adaptive recovery triage, morning sunlight, protein/meal timing, and sleep regularity guidance.",
+          "Keep your club top-of-mind on rest days with adaptive sleep triage (80/20 Shield), morning sunlight anchoring, protein timing, and automatic post-lift sauna vs. cold spacing.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Club-Wide Longevity Challenges",
+        title: "High-Margin 'Longevity+' Membership Tiers",
+        icon: "trending",
+        gradient: "sky-indigo",
         description:
-          "Run seasonal VO2max, 180-min/week Zone 2, or Sleep Consistency challenges with live cohort adherence dashboards.",
+          "Package branded app access, quarterly functional benchmarks, bloodwork dashboards, and optional recovery studio perks into a $45–$120/mo premium upgrade tier.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Wearable & Equipment Ecosystem Integration",
+        title: "Club-Wide Verified Longevity Challenges",
+        icon: "users",
+        gradient: "teal-lime",
         description:
-          "Syncs Apple Health, Android Health Connect, and major wearables today, with structured integration pathways for connected club hardware (EGYM, Technogym) and booking systems.",
+          "Boost community stickiness with seasonal 180-Min/Week Zone 2, Grip Strength, and Sleep Consistency challenges backed by wearable-verified progress leaderboards.",
+        capabilityTag: "Configurable White-Label",
+      },
+      {
+        title: "Wearables Today + Club Hardware Roadmap",
+        icon: "cpu",
+        gradient: "deepcell-prism",
+        description:
+          "Syncs Apple Health, Android Health Connect, Oura, Garmin, and WHOOP today, with integration pathways for connected club hardware (EGYM, Technogym) and club management software.",
         capabilityTag: "Roadmap / Integration",
-      },
-      {
-        title: "Premium Membership Tier Monetization",
-        description:
-          "Package LEVL-powered assessments, personalized protocols, and optional bloodwork/biological age tracking into high-margin Longevity Club tiers.",
-        capabilityTag: "Configurable White-Label",
       },
     ],
     useCases: [
@@ -691,25 +754,34 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
         "Even the best trainers hit a hard ceiling at 25–35 active 1-on-1 clients. Meanwhile, workout-only apps like Trainerize track sets and macros, but leave you scrambling across spreadsheets, PDFs, and text threads when clients ask about sleep, supplements, sauna, HRV, or bloodwork.",
       painPoints: [
         {
-          title: "Hard Ceiling on 1-on-1 Hours",
+          title: "Hard Income Ceiling at 25–30 1-on-1 Clients",
+          businessImpact: "Sunday-night check-in burnout",
           detail:
-            "Every new client requires manual programming tweaks, check-in texts, and custom adjustments when they travel or sleep poorly.",
+            "Every additional client adds hours of manual program edits, Loom reviews, and text threads—capping your income unless you compromise coaching quality.",
         },
         {
-          title: "Workout Apps Stop at the Gym Door",
+          title: "Tool Spaghetti Across 5 Disconnected Apps",
+          businessImpact: "Friction kills client follow-through",
           detail:
-            "Clients want holistic longevity guidance—sleep, Zone 2, stress, recovery, supplements—but generic fitness apps weren't built for whole-body protocols.",
+            "TrueCoach/Trainerize for workouts, MyFitnessPal for macros, WhatsApp for texts, Google Sheets for supplements, and Oura screenshots via email—none of them talk to each other.",
         },
         {
-          title: "Life Derails Clients—and They Quit",
+          title: "One Bad Sleep Week Derails Rigid Plans",
+          businessImpact: "90-day client drop-off spiral",
           detail:
-            "One stressful work week or bad night of sleep breaks rigid workout plans, triggering guilt and subscription cancellations.",
+            "When an executive client travels across time zones or sleeps 4.5 hours, static workout plans trigger missed sessions, guilt, and quiet cancellation emails.",
+        },
+        {
+          title: "Graduating Clients Take $0 Recurring Value With Them",
+          businessImpact: "Constant lead-gen treadmill",
+          detail:
+            "When a 1-on-1 client hits their goal or moves cities, your revenue drops to zero instead of stepping down smoothly into a $49–$99/mo branded longevity membership.",
         },
       ],
     },
     opportunitySummary: {
       heading: "Deliver concierge-level longevity coaching at 5× the client capacity.",
-      body: "Encode your coaching philosophy into reusable LEVL protocol templates. LEVL automatically handles daily circadian timing, wearable readiness adaptation (80/20 Survival Shield), interactive watch execution, and adherence tracking—so you spend your human time on high-impact coaching moments.",
+      body: "Encode your coaching philosophy into reusable LEVL protocol templates. LEVL automatically handles daily circadian timing, wearable readiness adaptation (80/20 Survival Shield), interactive watch execution, and adherence radar—so you invest your human energy into high-leverage coaching moments.",
       metrics: [
         { label: "Starting Base", value: "$79/mo", note: "Preliminary LEVL Coach plan · $0 setup + $4/active client" },
         { label: "Auto-Adaptation", value: "80/20 Shield", note: "Automatically swaps heavy lifts on <6h sleep or -12% HRV" },
@@ -718,39 +790,51 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
     },
     valuePropositions: [
       {
-        title: "Automated Readiness & 80/20 Survival Shield",
+        title: "Automatic Busy-Day & Bad-Sleep Adjustments",
+        icon: "shield",
+        gradient: "emerald-cyan",
         description:
-          "When a client sleeps 5 hours or travels, LEVL proposes smart, science-backed swaps (e.g., heavy squats → 15m mobility flow + 10g creatine) automatically—protecting adherence without manual texts.",
+          "When a client logs <6h sleep or a -12% HRV dip, LEVL's 80/20 Survival Shield automatically swaps heavy deadlifts for 15-min mobility + 10g creatine—protecting consistency without 6 AM emergency texts.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Whole-Human Longevity Beyond Workouts",
+        title: "One App for Training, Sleep, Recovery & Supplements",
+        icon: "layers",
+        gradient: "sky-indigo",
         description:
-          "Layer sleep optimization, Zone 2 cardio, morning sunlight, breathwork, sauna/cold, meal timing, and supplement schedules seamlessly into your client programs.",
+          "Replace 5 fragmented coaching apps with one branded daily timeline spanning strength, Zone 2 cardio, morning sunlight, sauna/cold, breathwork, nutrition timing, and supplement schedules.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Keep Your Signature Coaching Voice & Brand",
+        title: "Morning Roster Radar & Exception Triage",
+        icon: "activity",
+        gradient: "amber-rose",
         description:
-          "Preserve your unique branding, copper/dark/light studio aesthetic, and custom coaching video cues inside portable LEVL Applets.",
+          "Spend 10 minutes each morning seeing exactly which clients are green, who hit a recovery dip, and who missed 3 sessions—letting one coach calmly serve 150+ members.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Roster Triage & Adherence Radar",
+        title: "Embed Your Coaching Videos & Signature Brand",
+        icon: "wand",
+        gradient: "violet-fuchsia",
         description:
-          "See at a glance which clients are thriving, who hit a sleep/HRV dip, and who needs a quick 30-second voice note—scaling to 100+ clients calmly.",
+          "Your colors, your logo, your exercise cues, and your coaching philosophy—embedded natively inside interactive phone and Apple Watch microapps.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Multi-Tier Coaching Monetization",
+        title: "Turn Past Clients Into Recurring Members",
+        icon: "repeat",
+        gradient: "teal-lime",
         description:
-          "Offer $49/mo scalable digital longevity subscriptions to former 1-on-1 clients, waitlist leads, and online followers while charging $300–$800+/mo for high-touch hybrid coaching.",
+          "Step graduating 1-on-1 clients, waitlist prospects, and online followers into a $49–$99/mo self-guided longevity tier while reserving $350–$800+/mo slots for high-touch hybrid coaching.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Measurable Client Progress & Proof",
+        title: "Objective Healthspan Proof That Earns Renewals",
+        icon: "trending",
+        gradient: "rose-amber",
         description:
-          "Show clients real gains across resting HR, HRV, sleep consistency, functional strength, and optional bloodwork—turning 3-month trainees into multi-year subscribers.",
+          "Show clients unmistakable multi-month gains across resting HR, HRV, deep sleep, VO2max, grip strength, and uploaded bloodwork—turning 90-day trainees into multi-year members.",
         capabilityTag: "Live Foundation",
       },
     ],
@@ -906,25 +990,34 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
         "Longevity and functional physicians invest hours interpreting 100+ biomarkers and crafting sophisticated protocols—only to hand patients a static PDF, scattered supplement links, and a follow-up appointment six months later.",
       painPoints: [
         {
-          title: "The 8,700-Hour Adherence Blind Spot",
+          title: "The 8,700-Hour Blind Spot Between Appointments",
+          businessImpact: "Biology vs. adherence mystery",
           detail:
-            "When a patient's ApoB or HbA1c hasn't moved at 90 days, clinicians rarely know whether the protocol failed biologically or was simply never executed.",
+            "When a patient's ApoB, fasting insulin, or hs-CRP hasn't improved at their 90-day retest, physicians rarely know whether the protocol lacked biological efficacy—or was abandoned on day 12.",
         },
         {
-          title: "Fragmented Communication & Manual Follow-Up",
+          title: "40-Page Static PDF Care Plans Patients Abandon",
+          businessImpact: "Low follow-through on complex stacks",
           detail:
-            "Care coordinators drown in portal messages, screenshots of Oura rings, and spreadsheet supplement schedules.",
+            "Clinicians spend hours crafting nuanced lifestyle, timing, and supplement regimens, only to deliver an overwhelming PDF alongside separate Quest portals and Fullscript links.",
         },
         {
-          title: "Dashboards Don't Drive Daily Behavior",
+          title: "Care-Team Burnout From Uncontextualized Portal Noise",
+          businessImpact: "Hours lost per physician/week",
           detail:
-            "Existing clinic overlays visualize past labs and wearable charts, but don't help patients execute timed sunlight, Zone 2, thermal, or supplement routines in everyday life.",
+            "Nurses and health coaches drown in emailed Oura screenshots, raw Apple Health exports mixing SDNN with RMSSD, and panicked patient messages caused by normal alcohol or travel HRV dips.",
+        },
+        {
+          title: "Justifying $4,000–$15,000/yr Concierge Renewals",
+          businessImpact: "Annual membership retention pressure",
+          detail:
+            "High-net-worth patients expect a calm, private-banking-grade digital companion—not clunky legacy EHR portals—plus clear multi-quarter proof that their investment is working.",
         },
       ],
     },
     opportunitySummary: {
       heading: "A quiet-luxury patient operating system built for scientific rigor.",
-      body: "Modeled after the Aurelia Longevity Clinic architecture in the LEVL Whitepaper, LEVL translates complex multi-modality care plans into an effortless daily patient interface—pairing LOINC-coded lab trends, strict HRV SDNN/RMSSD separation, confounder-masked BioTraces, and explicit clinician permission tiers.",
+      body: "Modeled after the Aurelia Longevity Clinic architecture in the LEVL Whitepaper, LEVL turns complex multi-modality care plans into a serene daily patient ritual—pairing LOINC-coded lab trends, strict HRV SDNN/RMSSD separation, confounder-masked BioTraces, and explicit clinician permission tiers.",
       metrics: [
         { label: "Between-Visit Coverage", value: "8,700 hrs", note: "Continuous structured execution outside the clinic" },
         { label: "Data Interoperability", value: "LOINC / FHIR", note: "Standards-aligned ontology & lossless L0 raw provenance" },
@@ -933,39 +1026,51 @@ export const SEGMENTS_PART_1: SegmentConfig[] = [
     },
     valuePropositions: [
       {
-        title: "Quiet-Luxury Branded Patient App",
+        title: "Quiet-Luxury Branded Patient Companion",
+        icon: "stethoscope",
+        gradient: "emerald-cyan",
         description:
-          "Deliver a serene, physician-grade mobile and web experience styled to your clinic's exact aesthetic (like our illustrative Aurelia Longevity Clinic concept)—never cluttered gamification.",
+          "Deliver a serene, physician-grade mobile and web experience styled to your clinic's exact aesthetic (like our illustrative Aurelia Longevity Clinic concept)—never noisy gamification.",
         capabilityTag: "Configurable White-Label",
       },
       {
-        title: "Complex Protocol Coordination & Safety Guards",
+        title: "Complex Stack Spacing & Interaction Guardrails",
+        icon: "schedule",
+        gradient: "amber-rose",
         description:
-          "Coordinate circadian timing, supplement-medication spacing (CYP3A4 & mineral absorption flags), exercise/thermal sequencing, and CTCAE-lite adverse-event triage.",
+          "Automatically space circadian timing, mineral/medication absorption windows (CYP3A4 & timing flags), exercise/thermal order, and structured adverse-event check-ins.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Lossless Lab + Wearable + Functional Integration",
+        title: "Unified LOINC Labs, Wearables & CGM",
+        icon: "microscope",
+        gradient: "sky-indigo",
         description:
-          "Ingest bloodwork PDFs with LOINC/UCUM structure alongside HealthKit, Health Connect, Dexcom CGM, and functional tests—preserving exact assay provenance and measurement uncertainty.",
+          "Ingest Quest/Labcorp PDFs into LOINC-structured longitudinal charts alongside HealthKit, Health Connect, Dexcom CGM, and functional tests—keeping SDNN/RMSSD strictly separated.",
         capabilityTag: "Live Foundation",
       },
       {
-        title: "Intention-to-Treat vs. Per-Protocol Visibility",
+        title: "Adherence vs. Biological Response Clarity",
+        icon: "shield",
+        gradient: "teal-lime",
         description:
-          "At every 90-day visit, see clearly what was prescribed (V0–V1), what was self-logged (V2), and what was sensor- or clinic-verified (V3–V4)—masked for acute illness or travel.",
+          "Walk into every 90-day consult knowing what was recommended (V0–V1), self-logged (V2), and sensor/clinic-verified (V3–V4)—automatically masked for acute illness, alcohol, or jet lag.",
         capabilityTag: "Active Engineering",
       },
       {
-        title: "Clinician-Controlled Permissions Architecture",
+        title: "Explicit Wellness vs. Licensed Clinical Permissions",
+        icon: "file",
+        gradient: "violet-fuchsia",
         description:
-          "Explicit separation between general/advanced wellness routines and clinical interventions governed solely by independently licensed clinicians.",
+          "Built-in permission tiers cleanly separate daily lifestyle execution from licensed medical prescribing and diagnostic interpretation—with formal HIPAA BAA clinical workflows on our Phase 3–5 roadmap.",
         capabilityTag: "Roadmap / Integration",
       },
       {
-        title: "Optional Governed Research & Longitudinal Outcomes",
+        title: "Optional IRB-Governed Outcomes & Research",
+        icon: "globe",
+        gradient: "deepcell-prism",
         description:
-          "Clinics interested in measuring real-world cohort effectiveness can opt into strictly governed, IRB-reviewed longitudinal evaluation frameworks as they mature.",
+          "Clinics wanting to benchmark real-world protocol effectiveness can opt into strictly governed, consented longitudinal evaluation networks as they launch.",
         capabilityTag: "Roadmap / Integration",
       },
     ],
