@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: var(--font-outfit);
+@theme inline {
+  --font-sans: var(--font-outfit), system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-editorial-serif), Georgia, "Iowan Old Style", Cambria, "Times New Roman", Times, serif;
+}
+
+@theme {
 
   --color-brand-dark: #050505;
   --color-brand-purple: #4c1d95;
@@ -524,5 +527,284 @@ input.quiz-email-input.user-valid-fallback {
     position-try-fallbacks: flip-block, flip-inline;
     inset: auto;
     margin: 0 0 0.45rem 0;
+  }
+}
+
+/* ======================================================== */
+/* LEVL Business UI Utilities (modern-web-guidance)         */
+/* ======================================================== */
+.visually-hidden {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+input.business-input:user-invalid {
+  border-color: #f87171;
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+input.business-input:user-valid {
+  border-color: rgba(52, 211, 153, 0.55);
+}
+
+/* Native accessible accordion with progressive ::details-content slide (3-World token-aware) */
+.business-accordion details {
+  border-top: 1px solid var(--biz-hairline, rgba(255, 255, 255, 0.12));
+  background: transparent;
+  overflow: hidden;
+}
+
+.business-accordion details:last-child {
+  border-bottom: 1px solid var(--biz-hairline, rgba(255, 255, 255, 0.12));
+}
+
+.business-accordion summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.2rem 0.25rem;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--biz-fg, #ffffff);
+}
+
+.business-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.business-accordion summary::before {
+  content: "";
+  inline-size: 0.48rem;
+  block-size: 0.48rem;
+  flex-shrink: 0;
+  border-inline-end: 1.5px solid var(--biz-accent, #0b6e4f);
+  border-block-end: 1.5px solid var(--biz-accent, #0b6e4f);
+  transform: rotate(-45deg);
+  margin-inline-end: 0.15rem;
+}
+
+.business-accordion details[open] > summary::before {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .business-accordion summary::before {
+    transition: transform 0.2s ease;
+  }
+}
+
+.business-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.business-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .business-accordion details::details-content {
+    transition: block-size 0.28s ease-in-out, content-visibility 0.28s allow-discrete;
+  }
+}
+
+/* Brand-consistent native range slider for ROI & Pricing Calculators (Light & Dark aware) */
+input[type="range"].business-range {
+  --slider-track-size: 0.2rem;
+  --slider-thumb-size: 1.05rem;
+  --slider-track-radius: 999px;
+  --slider-track-color: var(--biz-hairline-strong, rgba(255, 255, 255, 0.22));
+  --slider-fill-color: var(--biz-accent, #0b6e4f);
+  --slider-progress: calc(
+    (var(--control-value, 50) - var(--attr-min, 0)) /
+    max(1, (var(--attr-max, 100) - var(--attr-min, 0))) * 100%
+  );
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].business-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+input[type="range"].business-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border-radius: 50%;
+  border: 2px solid var(--biz-bg, #f5f4f0);
+  background: var(--slider-fill-color);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+input[type="range"].business-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+input[type="range"].business-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].business-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border-radius: 50%;
+  border: 2px solid var(--biz-bg, #f5f4f0);
+  background: var(--slider-fill-color);
+}
+
+input[type="range"].business-range:focus-visible {
+  outline: 2px solid var(--slider-fill-color);
+  outline-offset: 4px;
+  border-radius: 0.25rem;
+}
+
+/* Native <dialog> scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Responsive sticky data tables */
+.business-table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+/* ======================================================== */
+/* LEVL Platform — World 1 Translucent Optical Glass & Tabs */
+/* ======================================================== */
+.platform-glass-dock {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    0 16px 40px rgba(10, 18, 15, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+
+.platform-glass-dock--airy {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  backdrop-filter: blur(20px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    0 14px 36px rgba(10, 18, 15, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.platform-specimen-pill {
+  background: rgba(10, 16, 14, 0.52);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.platform-glass-dock--dark {
+  background: rgba(12, 18, 16, 0.72);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Accessible single-row tablist with non-color underline (WCAG 1.4.1) */
+.platform-tablist {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+}
+
+.platform-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+.platform-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.platform-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  border-block-end: 2px solid #047857;
+}
+
+/* Progressive scroll-driven entry reveal (modern-web-guidance) */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes platform-plate-reveal {
+      from {
+        opacity: 0.72;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .platform-scroll-reveal {
+      animation: platform-plate-reveal auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 34%;
+    }
+  }
+}
+
+/* Print-ready 16:9 Slide Deck & One-Pager Export */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.2in;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .print-slide-page {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
   }
 }
