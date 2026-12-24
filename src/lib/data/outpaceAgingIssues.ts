@@ -8268,8 +8268,8 @@ export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
           },
           nodes: [
             {
-              x: 135,
-              y: 44,
+              x: 147,
+              y: 54,
               curve: 'solid',
               badge: '💉 Intravenous [18F]FPyGal',
               valueTag: 'Rapid Tissue Delivery',
@@ -8582,7 +8582,7 @@ export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
       limits:
         'The 14-organ single-cell atlas was generated in male mice under an extreme long-term high-fat diet rather than human nutritional interventions, and sex-specific differences in female animals were not profiled here. Human clinical data are needed to confirm whether blocking IgG accumulation or raising LARS2 activity slows multi-organ aging in people.',
       futureImplications:
-        'Pinpointing IgG-driven senescence and LARS2 mitochondrial protein-assembly loss across 14 organs unites metabolic stress with core aging biology. Keeping post-meal blood lipids and inflammation low protects LARS2 mitochondrial maintenance, while LARS2 activators and Fcgr4-blocking strategies emerge as systemic geroprotectors.',
+        'Mapping IgG senescence and LARS2 loss across 14 organs links chronic diet stress to cellular aging. Keeping post-meal blood lipids low shields mitochondria, positioning LARS2 boosters as future geroprotectors.',
       studyUrl: 'https://doi.org/10.1038/s43587-026-01285-x',
       doiLabel: 'Nature Aging • 10.1038/s43587-026-01285-x',
       visualSpec: {
@@ -9240,7 +9240,7 @@ export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
         optimalDoseBadge: '45–60 Min @ Conversational Pace',
         beginnerDoseBadge: '2× 30-Min Easy Bike or Incline Walk',
         optimalInstruction:
-          'Complete 45 to 60 minutes on a stationary bike, rower, or incline treadmill at a pace where you can speak in full sentences but cannot sing (roughly 65–75% max heart rate, lactate <2.0 mmol/L) to multiply muscle mitochondria.',
+          'Complete 45 to 60 min on a bike, rower, or incline treadmill at conversational pace (65–75% max heart rate, lactate <2.0 mmol/L) to multiply mitochondria.',
         beginnerInstruction:
           'Start with two 30-minute brisk nasal-breathing walks or easy cycling sessions per week, adding 5 minutes per session until comfortable at 45 minutes.'
       },
@@ -9262,7 +9262,7 @@ export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
         optimalDoseBadge: '4 × 4 Min @ 90–95% HRmax (3m Easy)',
         beginnerDoseBadge: '4 × 2 Min Brisk Uphill Intervals',
         optimalInstruction:
-          'After an 8-minute warmup, perform four 4-minute hard aerobic efforts at 90–95% max heart rate separated by 3 minutes of easy spinning or jogging to expand left-ventricular heart stroke volume.',
+          'After an 8-min warmup, perform four 4-min hard efforts at 90–95% max heart rate with 3-min easy recovery spins to boost cardiac stroke volume.',
         beginnerInstruction:
           'Start with four 2-minute brisk uphill efforts (hard breathing, not all-out sprinting) separated by 3 minutes of flat walking.'
       },
@@ -9273,7 +9273,7 @@ export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
         optimalDoseBadge: '5 g Creatine + 2 g EPA / 1 g DHA',
         beginnerDoseBadge: '3–5 g Creatine + 2 g EPA/DHA',
         optimalInstruction:
-          'Take 5 g creatine monohydrate daily to buffer brain and muscle ATP energy, plus 2,000 mg EPA and 1,000 mg DHA with a fat-containing meal to push your red blood cell Omega-3 Index above 8%.',
+          'Take 5 g creatine monohydrate daily for brain and muscle ATP buffering, plus 2,000 mg EPA and 1,000 mg DHA with meals to keep your Omega-3 Index above 8%.',
         beginnerInstruction:
           'Pair 3 to 5 g creatine in morning water with a daily purified fish oil capsule at your largest meal.'
       }
