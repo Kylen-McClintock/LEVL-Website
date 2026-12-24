@@ -8154,7 +8154,1346 @@ export const OUTPACE_AGING_ISSUE_06: OutpaceAgingIssue = {
     'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
 }
 
+export const OUTPACE_AGING_ISSUE_07: OutpaceAgingIssue = {
+  issueNumber: 7,
+  shortSlug: 'edition-7',
+  slug: 'issue-07-senescence-pet-tracer-dsbal-serpina3m-brain-synergy-aifm2',
+  title: 'Outpace Aging: LEVL Weekly Longevity Roundup',
+  catalogHeadline:
+    'First Human Senescence PET Scan ([18F]FPyGal), Fat-to-Brain Longevity Signal (DsbA-L/Serpina3m), 14-Organ High-Fat Aging Atlas, 34,910-Brain Synergy Map & Ovarian Lipid Protection (AIFM2)',
+  subtitle:
+    'Live Whole-Body Senescence Imaging, Fat-Tissue Mitochondrial Longevity Signals, Multi-Organ Diet Protection, Brain Network Resilience & Metabolic Protocols for Longevity Escape Velocity',
+  dateLabel: 'December 24, 2026',
+  isoDate: '2026-12-24',
+  readTimeLabel: '8 min read',
+  levSnapshot: {
+    optimalDate: 'February 2036',
+    optimalShiftText: '18 days closer this week',
+    activeDate: 'September 2041',
+    activeShiftText: '12 days closer this week',
+    poaOptimal: '0.640',
+    poaActive: '0.825',
+    poaShiftText: '-0.0022 yr/yr this week'
+  },
+  levStateOfPlayParagraph:
+    'One of the hardest problems in longevity medicine is seeing hidden cellular wear before symptoms appear. Over the past seven days, five peer-reviewed studies in Cell, Nature Aging, Advanced Science, and Aging Cell delivered breakthroughs on both sides of that challenge: a first-in-class human PET scan that lights up aged senescent cells inside living patients, a fat-tissue mitochondrial protein that sends a lifespan-extending signal across the body, a 14-organ map of how diet stress accelerates aging, a 34,910-brain scan study tying high blood sugar to weaker cognitive coordination, and a lipid defense pathway that protects ovarian lifespan.',
+  levStateOfPlayExpandedNote:
+    'On the live LEVL x FutureGraph Observatory this week, Metaculus Question #6592 (152 forecasters, 679 forecasts) held steady near mid-2053 while Manifold Markets priced a 33.8 percent chance of frontier escape velocity by 2036, 47.8 percent odds that at least one person alive today crosses it, 10.6 percent odds before 2030, and 30.0 percent odds for 12-month Robust Mouse Rejuvenation. Combined with five peer-reviewed breakthroughs spanning live human senescence PET imaging, fat-tissue DsbA-L/Serpina3m lifespan extension, 14-organ high-fat diet aging, 34,910 UK Biobank brain scans, and 140,259-woman ovarian lipid longevity, our conservative Optimal Protocol (99th-percentile) Longevity Escape Velocity intercept moved 18 days closer within February 2036 (and 12 days closer into September 2041 for Active Health 80th-percentile adopters), lowering the Optimal Pace of Aging benchmark by 0.0022 to 0.640 biological years per calendar year (and 0.825 for Active Health adopters).',
+  introSummaryParagraph:
+    'This week, we start with a milestone every senolytic drug trial has waited for: a non-invasive PET scan tracer ([18F]FPyGal) tested in a human clinical trial that lets doctors watch aged, inflammatory senescent cells accumulate or clear in living organs instead of guessing from small tissue biopsies. Next, we examine how boosting one mitochondrial helper protein (DsbA-L) inside fat tissue prompts fat cells to broadcast a centenarian-linked longevity signal (Serpina3m) that extends mouse lifespan in both sexes, and how a 14-organ single-cell atlas revealed two concrete levers behind diet-driven organ aging. We then look at 34,910 UK Biobank brain scans showing why systemic inflammation erodes sensory backup while high blood sugar weakens integrative thinking synergy, and a 140,259-woman analysis revealing how phosphocholine shields aging ovaries from iron-driven lipid rusting. We close by translating these discoveries into Dr. Peter Attia\'s Centenarian Decathlon Protocol and daily 10-to-15-minute Post-Meal Glucose Walks.',
+  socialLeadHook: {
+    headline: 'Live Human Senescence PET Scans & Fat-to-Brain Longevity Signals',
+    subheadline:
+      'In Cell, Nature Aging, and Advanced Science: a PET scan spots aged cells in living patients, fat mitochondria extend mouse lifespan via Serpina3m, and 34,910 brain scans link blood sugar to cognitive aging.'
+  },
+  themes: [
+    {
+      id: 'theme-live-senescence-imaging',
+      title: '1. Watching Cellular Aging & Diet Stress in Real Time',
+      summary:
+        'A first-in-class [18F]FPyGal PET tracer visualizes senescent cells in living patients, while a 14-organ atlas exposes IgG inflammation and mitochondrial loss.'
+    },
+    {
+      id: 'theme-mitochondrial-organ-crosstalk',
+      title: '2. Fat Mitochondria & Blood Sugar Shape Brain & Lifespan',
+      summary:
+        'Fat-tissue DsbA-L raises centenarian-linked Serpina3m to extend mouse lifespan, while 34,910 human fMRI scans tie blood sugar and inflammation to brain aging.'
+    },
+    {
+      id: 'theme-lipid-shield-movement-protocols',
+      title: '3. Protecting Mitochondria & Glucose Curves Every Day',
+      summary:
+        'Phosphocholine guards ovaries via AIFM2 anti-ferroptosis, pairing with Zone 2 aerobic volume, strength loading, and 10-to-15-minute post-meal glucose walks.'
+    }
+  ],
+  studies: [
+    // =========================================================================
+    // STUDY 1: Cell - First-in-Class [18F]FPyGal Senescence PET Tracer
+    // =========================================================================
+    {
+      number: 1,
+      id: 'study-1-fpygal-senescence-pet-tracer',
+      journal: 'Cell',
+      publishDate: 'December 18, 2026',
+      headline:
+        'A first-in-class PET scan tracer lights up aged senescent cells inside living patients',
+      socialHeadline:
+        'Researchers built the first PET scan tracer to see senescent cells in living humans',
+      socialSummary:
+        'In Cell, scientists validated [18F]FPyGal, a non-invasive PET radiotracer that detects senescent cells via their signature SA-beta-Gal enzyme in mice and Phase I/II human patients, matching tissue biopsy senescence markers.',
+      keyStatBadge: 'First Human PET Tracer • Cell',
+      themeTag: 'Live Senescence Imaging',
+      accentColor: 'purple',
+      paragraphs: [
+        'Senescent cells are worn-out cells that stop dividing after stress or aging yet refuse to clear out, instead pumping out inflammatory signals that stiffen nearby tissues, impair healing, and accelerate organ decline. Until now, measuring senescent cell burden inside living people required invasive tissue biopsies or postmortem samples, making it nearly impossible to tell whether a senolytic (senescent-cell clearing) therapy actually hit its target across whole organs.',
+        'Publishing in Cell, Jonathan Cotton, Bernd Pichler, Lars Zender, and colleagues at University Hospital Tübingen engineered [18F]FPyGal, a first-in-class positron emission tomography (PET) imaging tracer designed to track cellular senescence non-invasively inside living bodies. The molecule carries a safe fluorine-18 medical imaging tag attached to a sugar cap that stays chemically silent until it encounters senescence-associated beta-galactosidase (SA-β-Gal), the signature lysosomal cleanup enzyme that rises sharply inside senescent cells.',
+        'After confirming clean safety, low background organ signal, and smooth kidney clearance in healthy volunteers, the team reported an interim Phase I/II human clinical trial analysis (EudraCT 2019-002846-19) in patients with lung, esophagogastric, and rectal cancers after neoadjuvant (pre-surgery) therapy. Across preclinical mouse models, [18F]FPyGal also successfully tracked natural aging senescence and confirmed senescent-cell reductions after targeted senolytic intervention. In the human patients, normalized [18F]FPyGal PET signals acquired 46 to 60 minutes after injection correlated significantly with gold-standard biopsy staining (X-gal, a laboratory dye activated by SA-β-Gal) and revealed pronounced differences in senescence burden between tumors, shifting cellular senescence from a surgical biopsy metric into a repeatable live clinical readout.'
+      ],
+      limits:
+        'Interim human Phase I/II validation focused on cancer patients after neoadjuvant therapy rather than healthy older adults undergoing routine longevity checkups. Because the tracer clears continuously through the kidneys and liver, accurate quantification relies on standardized 46-to-60-minute imaging windows and tumor-to-liver normalization.',
+      futureImplications:
+        'Giving clinicians a safe, repeatable whole-body PET scan to count senescent cells in living patients solves a bottleneck that has slowed senolytic and senomorphic drug trials for a decade. Researchers can now confirm who carries high senescence burden, verify whether targeted therapies clear those cells, and tailor dosing without waiting years for survival endpoints.',
+      studyUrl: 'https://doi.org/10.1016/j.cell.2026.11.032',
+      doiLabel: 'Cell • 10.1016/j.cell.2026.11.032',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: '[18F]FPyGal PET Imaging of Senescent Cells in Living Patients',
+        chartSubtitle: 'Phase I/II Human Trial (EudraCT 2019-002846-19) • 46–60 Min Optimal Signal Window',
+        sourceFigureBadge: 'SOURCE: Cell (Dec 18, 2026) • DOI: 10.1016/j.cell.2026.11.032 • PMID: 43211633',
+        curveSpec: {
+          id: 'study1_fpygal_pet_curve',
+          tabLabel: '📡 Live Senescence PET',
+          title: '[18F]FPyGal PET Signal Separation: Senescent Tissue vs. Healthy Baseline',
+          subtitle: 'SA-β-Gal Enzyme Cleavage Traps Tracer Inside Aged Cells During 46–60 Min Window',
+          yAxisLabel: 'PET Signal Retention',
+          yAxisTicks: ['High Burden', 'Washout Drop', 'Low Background'],
+          xAxisLabels: ['0m Inject', '15m Flow', '30m Clear', '46–60m Scan', '90m+'],
+          colorScheme: 'purple_cyan',
+          phaseZones: [
+            { x: 52, width: 155, label: 'BLOOD-POOL DELIVERY', tint: 'cyan' },
+            { x: 207, width: 185, label: '46–60M DIAGNOSTIC WINDOW', tint: 'emerald' },
+            { x: 392, width: 133, label: 'RENAL CLEARANCE', tint: 'slate' }
+          ],
+          solidCurve: {
+            label: 'Senescent Cell Tissue (SA-β-Gal Retained)',
+            path: 'M 52,148 C 115,44 175,34 255,46 C 325,58 415,82 525,108',
+            areaPath:
+              'M 52,148 C 115,44 175,34 255,46 C 325,58 415,82 525,108 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 207,38 C 255,46 325,58 392,76'
+          },
+          secondaryCurve: {
+            label: 'Healthy Non-Senescent Tissue (Fast Washout)',
+            path: 'M 52,148 C 95,78 155,108 245,142 C 335,156 425,162 525,164',
+            style: 'crossover_partner'
+          },
+          nodes: [
+            {
+              x: 135,
+              y: 44,
+              curve: 'solid',
+              badge: '💉 Intravenous [18F]FPyGal',
+              valueTag: 'Rapid Tissue Delivery',
+              mechanismDetail:
+                'Tracer distributes across organs; healthy tissue clears unbound dye via kidneys and bladder.'
+            },
+            {
+              x: 285,
+              y: 52,
+              curve: 'solid',
+              badge: '🔬 SA-β-Gal Enzyme Lock',
+              valueTag: 'Matches Biopsy X-gal',
+              mechanismDetail:
+                'At 46–60 minutes, normalized PET signal correlates significantly with histological senescence markers.'
+            },
+            {
+              x: 455,
+              y: 92,
+              curve: 'solid',
+              badge: '🎯 Heterogeneity Map',
+              valueTag: 'Tracks Senolytics Live',
+              mechanismDetail:
+                'Exposes marked patient-to-patient and tumor-to-tumor senescence differences without surgery.'
+            }
+          ],
+          citation: {
+            study: 'Cotton, Zender, Pichler et al., Cell (2026)',
+            pmid: '43211633',
+            url: 'https://doi.org/10.1016/j.cell.2026.11.032',
+            keyMetric: 'First-in-Class Human [18F]FPyGal PET Tracer Matches Biopsy Senescence'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Human Phase I/II PET vs. Tissue Biopsy Match',
+            deltaText: 'Significant Correlation',
+            percentWidth: 93,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          },
+          {
+            label: 'Healthy Volunteer Safety & Low Organ Noise',
+            deltaText: 'Well-Tolerated (Renal Clear)',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Therapy-Induced Tumor Senescence Contrast',
+            deltaText: '46–60 Min Window',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-blue-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Safe [18F]FPyGal Infusion',
+            detail:
+                'Radiofluorinated galactoside probe circulates smoothly and clears cleanly through the kidneys.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'SA-β-Gal Enzyme Cleavage',
+            detail:
+                'Elevated senescence-associated beta-galactosidase inside aged cells cleaves and retains the probe.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 3,
+            title: '46–60 Min Liver-Normalized Scan',
+            detail:
+                'Non-invasive PET imaging separates senescent pockets from surrounding healthy background tissue.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Personalized Senolytic Guidance',
+            detail:
+                'Enables before-and-after measurement of senolytic and senomorphic therapies in living patients.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #1 [18F]FPyGal Clinical & Preclinical Validation (Cell, Dec 18, 2026)',
+          headers: ['Validation Stage', 'Model / Cohort', 'Key Measured Outcome'],
+          rows: [
+            {
+              col1: 'Phase I Safety & Dosimetry',
+              col2: 'Healthy volunteers & patients',
+              col3: 'Safe, low background, renal excretion',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Phase II Interim Biopsy Match',
+              col2: 'NSCLC, AEG & rectal cancer',
+              col3: 'PET signal matches X-gal histology',
+              col3ColorClass: 'text-purple-300 font-bold'
+            },
+            {
+              col1: 'Quantification Window',
+              col2: '46–60 min post-injection',
+              col3: 'Maps intratumor senescence heterogeneity',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 2: Nature Aging - Adipose DsbA-L & Serpina3m Lifespan Extension
+    // =========================================================================
+    {
+      number: 2,
+      id: 'study-2-dsbal-serpina3m-adipose-longevity',
+      journal: 'Nature Aging',
+      publishDate: 'December 23, 2026',
+      headline:
+        'Boosting mitochondria in fat tissue extends mouse lifespan via a centenarian-linked blood signal',
+      socialHeadline:
+        'Healthier fat-tissue mitochondria extended lifespan in male and female mice via Serpina3m',
+      socialSummary:
+        'Publishing in Nature Aging, boosting mitochondrial chaperone DsbA-L inside fat tissue raised blood levels of the signaling protein Serpina3m (centenarian-enriched SERPINA3 in humans), improving memory and extending mouse median lifespan in both sexes.',
+      keyStatBadge: 'Lifespan +11–13% • Nature Aging',
+      themeTag: 'Adipose Mitochondrial Signaling',
+      accentColor: 'emerald',
+      paragraphs: [
+        'As animals and humans age, cellular power plants (mitochondria) lose efficiency across multiple organs, yet scientists did not know whether upgrading mitochondria inside adipose (fat) tissue alone could slow aging across the entire body. Publishing in Nature Aging, Zixin Cai and colleagues tested that idea by boosting a protective mitochondrial protein-folding helper called DsbA-L (disulfide-bond A oxidoreductase-like protein) selectively inside mouse fat cells.',
+        'The systemic payoff was striking: upgrading fat-tissue mitochondria with higher DsbA-L preserved mitochondrial resilience during aging, improved whole-body glucose metabolism, preserved muscle performance, sharpened cognitive memory scores, and extended median lifespan in both sexes. Specifically, female median survival increased from 787 to 888 days (+12.8 percent) and male median survival rose from 762 to 848 days (+11.3 percent). Confirming deep evolutionary conservation across species, removing the fruit-fly equivalent protein (Spn42De) inside fly fat bodies shortened lifespan, whereas boosting it extended survival.',
+        'Tracing how fat cells communicated with distant organs like the brain and liver, the researchers discovered that DsbA-L reprograms fat gene activity to secrete a circulating hormone-like protease regulator called Serpina3m into the bloodstream. Suppressing Serpina3m wiped out the metabolic and physical movement gains, confirming it as the required messenger carrying the youth signal. Notably, its human counterpart SERPINA3 turned out to be naturally enriched in human centenarians, and screening existing metabolic compounds showed that berberine directly increases DsbA-L expression inside fat cells.'
+      ],
+      limits:
+        'Direct lifespan extension from adipose-specific DsbA-L overexpression and Serpina3m signaling was demonstrated in mice and fruit flies rather than a randomized human longevity trial. While human centenarians show higher SERPINA3 levels and berberine elevates DsbA-L in preclinical models, human Serpina3m dosing and long-term safety remain untested.',
+      futureImplications:
+        'Proving that fat tissue acts as an endocrine longevity hub that broadcasts mitochondrial fitness to the brain and metabolism opens a druggable path beyond hard-to-reach neurons. Therapies and metabolic protocols that preserve adipose mitochondrial chaperones like DsbA-L or mimic Serpina3m could deliver body-wide healthspan benefits.',
+      studyUrl: 'https://doi.org/10.1038/s43587-026-01293-x',
+      doiLabel: 'Nature Aging • 10.1038/s43587-026-01293-x',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Fat-Tissue DsbA-L Rewires Systemic Aging via Serpina3m',
+        chartSubtitle: 'Mouse Survival in Both Sexes, Fruit Fly Conservation & Centenarian SERPINA3 Link',
+        sourceFigureBadge: 'SOURCE: Nature Aging (Dec 23, 2026) • DOI: 10.1038/s43587-026-01293-x • PMID: 43234973',
+        curveSpec: {
+          id: 'study2_dsbal_serpina3m_curve',
+          tabLabel: '🔋 Fat-to-Brain Longevity',
+          title: 'Adipose DsbA-L → Serpina3m Endocrine Axis Extends Lifespan',
+          subtitle: 'Median Survival Gains in Female (+12.8%) & Male (+11.3%) Mice + Cognitive Rescue',
+          yAxisLabel: 'Healthspan & Survival',
+          yAxisTicks: ['888d Median', '800d Median', 'Aged Decline'],
+          xAxisLabels: ['Young', 'Midlife', 'DsbA-L ↑', 'Serpina3m ↑', 'Brain/Metabolic', '888d Survival'],
+          colorScheme: 'emerald_teal',
+          phaseZones: [
+            { x: 52, width: 155, label: 'FAT MITOCHONDRIA BOOST', tint: 'cyan' },
+            { x: 207, width: 165, label: 'SERPINA3M BLOOD SIGNAL', tint: 'emerald' },
+            { x: 372, width: 153, label: '+11–13% LIFESPAN GAIN', tint: 'amber' }
+          ],
+          solidCurve: {
+            label: 'Adipose DsbA-L (787→888d F / 762→848d M)',
+            path: 'M 52,44 C 135,46 225,52 315,62 C 395,74 465,86 525,102',
+            areaPath:
+              'M 52,44 C 135,46 225,52 315,62 C 395,74 465,86 525,102 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 315,62 C 395,74 465,86 525,102'
+          },
+          secondaryCurve: {
+            label: 'Control Aging Trajectory (787d F / 762d M)',
+            path: 'M 52,44 C 135,54 225,78 315,106 C 395,134 465,152 525,164',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 155,
+              y: 48,
+              curve: 'solid',
+              badge: '⚡ DsbA-L Chaperone',
+              valueTag: 'Boosted by Berberine',
+              mechanismDetail:
+                'Upgrading mitochondrial folding protein DsbA-L in fat tissue reprograms systemic metabolism.'
+            },
+            {
+              x: 315,
+              y: 62,
+              curve: 'solid',
+              badge: '🩸 Circulating Serpina3m',
+              valueTag: 'Centenarian Link',
+              mechanismDetail:
+                'Fat cells release Serpina3m; human SERPINA3 is enriched in centenarians and required for benefit.'
+            },
+            {
+              x: 525,
+              y: 102,
+              curve: 'solid',
+              badge: '🧬 Dual-Sex Lifespan',
+              valueTag: '888d F • 848d M (+12%)',
+              mechanismDetail:
+                'Female median lifespan rose 787→888 days (+12.8%) and male 762→848 days (+11.3%) with sharper cognition.'
+            }
+          ],
+          citation: {
+            study: 'Cai et al., Nature Aging (Dec 23, 2026)',
+            pmid: '43234973',
+            url: 'https://doi.org/10.1038/s43587-026-01293-x',
+            keyMetric: 'Adipose DsbA-L Extends Mouse Lifespan +11–13% via Serpina3m'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Female Mouse Median Lifespan Extension',
+            deltaText: '787 → 888 Days (+12.8%)',
+            percentWidth: 94,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          },
+          {
+            label: 'Male Mouse Median Lifespan Extension',
+            deltaText: '762 → 848 Days (+11.3%)',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Human Centenarian Ortholog & Drug Tractability',
+            deltaText: 'SERPINA3 ↑ • Berberine ↑',
+            percentWidth: 90,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-emerald-400',
+            textColorClass: 'text-amber-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Fat-Tissue DsbA-L Upregulated',
+            detail:
+                'Mitochondrial chaperone DsbA-L enhances fat-cell bioenergetics and responds to berberine.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Serpina3m Hormone Released',
+            detail:
+                'Reprogrammed fat cells secrete Serpina3m into circulation to coordinate distant organ repair.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Cognition & Metabolism Sharpened',
+            detail:
+                'Circulating Serpina3m improves glucose handling, physical mobility, and memory performance.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Both Sexes Live +11–13% Longer',
+            detail:
+                'Median lifespan extends in male and female mice, matching centenarian human SERPINA3.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #2 Cross-Species DsbA-L → Serpina3m Validation (Nature Aging, Dec 23, 2026)',
+          headers: ['Species / Cohort', 'Intervention / Marker', 'Measured Longevity Outcome'],
+          rows: [
+            {
+              col1: 'Female & Male Mice',
+              col2: 'Adipose DsbA-L overexpression',
+              col3: '787→888d (F) & 762→848d (M) median',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            },
+            {
+              col1: 'Drosophila Fat Body',
+              col2: 'Spn42De gain vs. knockdown',
+              col3: 'Extends vs. shortens fly lifespan',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Human Centenarians & Drug Screen',
+              col2: 'SERPINA3 + berberine test',
+              col3: 'Centenarian-enriched; berberine ↑ DsbA-L',
+              col3ColorClass: 'text-amber-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 3: Nature Aging - 14-Organ High-Fat Diet Aging Atlas (IgG & LARS2)
+    // =========================================================================
+    {
+      number: 3,
+      id: 'study-3-14-organ-diet-aging-igg-lars2',
+      journal: 'Nature Aging',
+      publishDate: 'December 17, 2026',
+      headline:
+        'A 14-organ map shows chronic high-fat diets accelerate aging via antibody buildup and mitochondrial loss',
+      socialHeadline:
+        'Across 14 organs, chronic high-fat diet mimicked biological aging via IgG and LARS2 loss',
+      socialSummary:
+        'Publishing in Nature Aging, single-cell atlases across 14 mouse organs showed long-term high-fat diet triggers aging-like decline through inflammatory IgG antibody accumulation and loss of mitochondrial builder LARS2, which when restored reversed stem-cell senescence.',
+      keyStatBadge: '14 Organs Mapped • Nature Aging',
+      themeTag: 'Diet & Multi-Organ Aging',
+      accentColor: 'amber',
+      paragraphs: [
+        'Excess dietary fat and chronic metabolic overload are widely recognized drivers of diabetes and cardiovascular disease, yet scientists lacked a head-to-toe cellular map showing whether chronic diet stress accelerates biological aging inside every organ simultaneously. Publishing in Nature Aging, Shuai Ma, Juan Carlos Izpisua Belmonte, Guang-Hui Liu, Jing Qu, and colleagues combined behavioral testing, histopathology, and single-cell gene atlases across 14 different tissues in male mice fed a long-term high-fat diet.',
+        'Across tissues ranging from blood vessels and liver to immune and connective niches, chronic high-fat feeding drove a synchronized aging signature marked by inflammatory activation, tissue remodeling, and mitochondrial decline across all 14 organs. Digging into the shared molecular culprits, the team uncovered two converging faults: first, organs accumulated excess immunoglobulin G (IgG, normally an infection-fighting blood antibody), which directly pushed core functional organ cells and blood-vessel lining cells into senescent, inflammatory states partly via the Fcgr4 immune receptor.',
+        'Second, both natural aging and chronic high-fat feeding suppressed LARS2 (mitochondrial leucyl-tRNA synthetase, an essential enzyme that assembles proteins needed inside cellular power plants). Reducing LARS2 activity in human mesenchymal stem cells (adult tissue-repair stem cells) caused mitochondrial breakdown and rapid cellular senescence, whereas boosting LARS2 gene expression rebuilt mitochondrial energy homeostasis and reversed those aged cellular signatures. Together, the 14-organ map frames chronic metabolic overload as a whole-body aging accelerator.'
+      ],
+      limits:
+        'The 14-organ single-cell atlas was generated in male mice under an extreme long-term high-fat diet rather than human nutritional interventions, and sex-specific differences in female animals were not profiled here. Human clinical data are needed to confirm whether blocking IgG accumulation or raising LARS2 activity slows multi-organ aging in people.',
+      futureImplications:
+        'Pinpointing IgG-driven senescence and LARS2 mitochondrial protein-assembly loss across 14 organs unites metabolic stress with core aging biology. Keeping post-meal blood lipids and inflammation low protects LARS2 mitochondrial maintenance, while LARS2 activators and Fcgr4-blocking strategies emerge as systemic geroprotectors.',
+      studyUrl: 'https://doi.org/10.1038/s43587-026-01285-x',
+      doiLabel: 'Nature Aging • 10.1038/s43587-026-01285-x',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: '14-Organ High-Fat Diet Aging Atlas: IgG Rise & LARS2 Loss',
+        chartSubtitle: 'Twin Drivers of Synchronized Multi-Organ Metabolic Senescence',
+        sourceFigureBadge: 'SOURCE: Nature Aging (Dec 17, 2026) • DOI: 10.1038/s43587-026-01285-x • PMID: 43206549',
+        curveSpec: {
+          id: 'study3_14organ_hfd_lars2_curve',
+          tabLabel: '🔬 14-Organ LARS2 Rescue',
+          title: 'Multi-Organ Diet Aging: IgG Senescence vs. LARS2 Mitochondrial Rescue',
+          subtitle: 'Restoring Mitochondrial Protein-Builder LARS2 Reverses Stem-Cell Senescence',
+          yAxisLabel: 'Mitochondrial Health',
+          yAxisTicks: ['Youthful LARS2', 'High Stress', 'IgG Senescence'],
+          xAxisLabels: ['Healthy Diet', 'Chronic HFD', 'IgG Buildup', 'LARS2 Drop', 'LARS2 Rescue'],
+          colorScheme: 'amber_cyan',
+          phaseZones: [
+            { x: 52, width: 145, label: 'HEALTHY ORGAN BASELINE', tint: 'emerald' },
+            { x: 197, width: 175, label: 'IGG↑ + LARS2↓ SENESCENCE', tint: 'amber' },
+            { x: 372, width: 153, label: 'LARS2 MITO RESCUE', tint: 'cyan' }
+          ],
+          solidCurve: {
+            label: 'LARS2 Restoration (Rebuilds Mito Homeostasis)',
+            path: 'M 52,38 C 125,48 195,92 275,134 C 345,128 425,68 525,42',
+            areaPath:
+              'M 52,38 C 125,48 195,92 275,134 C 345,128 425,68 525,42 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 275,134 C 345,128 425,68 525,42'
+          },
+          secondaryCurve: {
+            label: 'Untreated Chronic HFD (14-Organ Decline)',
+            path: 'M 195,92 C 285,134 395,152 525,162',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 197,
+              y: 92,
+              curve: 'solid',
+              badge: '⚠️ IgG Antibody Buildup',
+              valueTag: 'Fcgr4 Senescence ↑',
+              mechanismDetail:
+                'Tissue IgG accumulation drives inflammatory senescence across vascular and organ cells.'
+            },
+            {
+              x: 275,
+              y: 134,
+              curve: 'solid',
+              badge: '🔋 LARS2 Suppressed',
+              valueTag: 'Mito Assembly Halts',
+              mechanismDetail:
+                'Aging and chronic high-fat diet converge to suppress mitochondrial leucyl-tRNA synthetase LARS2.'
+            },
+            {
+              x: 525,
+              y: 42,
+              curve: 'solid',
+              badge: '♻️ LARS2 Activation',
+              valueTag: 'Senescence Reversed',
+              mechanismDetail:
+                'Transcriptional LARS2 activation restores mitochondrial function and clears stem-cell senescence.'
+            }
+          ],
+          citation: {
+            study: 'Ma, Izpisua Belmonte, Liu, Qu et al., Nature Aging (2026)',
+            pmid: '43206549',
+            url: 'https://doi.org/10.1038/s43587-026-01285-x',
+            keyMetric: '14-Organ Atlas Ties Diet Aging to IgG Senescence & LARS2 Loss'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'Synchronized Multi-Organ Aging Across Tissues',
+            deltaText: '14 Tissues Profiled',
+            percentWidth: 95,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-rose-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'IgG Antibody Accumulation & Vascular Senescence',
+            deltaText: 'Fcgr4-Linked Inflammation',
+            percentWidth: 86,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: 'Stem-Cell Rescue via LARS2 Activation',
+            deltaText: 'Mitochondria Restored',
+            percentWidth: 91,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Chronic High-Fat Stress (14 Organs)',
+            detail:
+                'Long-term lipid overload drives concordant inflammatory and metabolic shifts across 14 tissues.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 2,
+            title: 'IgG Triggers Cell Senescence',
+            detail:
+                'Accumulated IgG engages Fcgr4 receptors to push vascular and parenchymal cells into senescence.',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Mitochondrial LARS2 Suppressed',
+            detail:
+                'Diet stress and aging suppress mitochondrial protein builder LARS2, disrupting energy balance.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'LARS2 Boost Reverses Senescence',
+            detail:
+                'Reactivating LARS2 restores mitochondrial homeostasis and reverses stem-cell aging markers.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #3 Twin Pathways in 14-Organ Aging Atlas (Nature Aging, Dec 17, 2026)',
+          headers: ['Pathway Axis', 'Effect of Chronic HFD', 'Mechanistic Rescue'],
+          rows: [
+            {
+              col1: 'IgG / Fcgr4 Immune Axis',
+              col2: 'IgG builds up across organs',
+              col3: 'Drives vascular & liver cell senescence',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'LARS2 Mitochondrial Enzyme',
+              col2: 'Suppressed by HFD & aging',
+              col3: 'Loss triggers stem-cell senescence',
+              col3ColorClass: 'text-rose-300 font-bold'
+            },
+            {
+              col1: 'LARS2 Transcriptional Boost',
+              col2: 'Tested in mesenchymal stem cells',
+              col3: 'Restores mitochondria & clears aging',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 4: Advanced Science - 34,910 UK Biobank Brain Synergy & Redundancy
+    // =========================================================================
+    {
+      number: 4,
+      id: 'study-4-34910-ukb-brain-information-architecture',
+      journal: 'Advanced Science',
+      publishDate: 'December 20, 2026',
+      headline:
+        '34,910 human brain scans tie systemic inflammation to lost backup wiring and high blood sugar to weaker thinking',
+      socialHeadline:
+        'Tracking 34,910 UK Biobank brain scans showed how inflammation and high blood sugar erode neural coordination',
+      socialSummary:
+        'In Advanced Science, researchers analyzed 34,910 UK Biobank fMRI brain scans using information decomposition, showing aging sensory backup drops alongside inflammation while higher-order brain synergy tracks fluid intelligence and degrades with hyperglycemia.',
+      keyStatBadge: '34,910 Brains • Advanced Science',
+      themeTag: 'Brain Network Aging',
+      accentColor: 'cyan',
+      paragraphs: [
+        'Standard brain MRI scans map which regions flash together, yet statistical correlation cannot tell whether two brain regions are merely repeating the same message or actively combining distinct signals to solve complex problems. Publishing in Advanced Science, Xinran Wu, Barbara Sahakian, Trevor Robbins, Andrea Luppi, Jie Zhang, and colleagues applied Integrated Information Decomposition (ΦID, a mathematical framework measuring how information flows over time across neural networks) to time-lagged functional MRI scans from 34,910 UK Biobank participants.',
+        'Separating brain communication across the sensory-to-association hierarchy into redundancy (reliable backup signaling across lower-order sensory circuits) and synergy (integrative cross-region processing across higher-thinking association networks) revealed diverging aging vulnerabilities. In lower-order sensory cortices, backup redundancy declined with age while synergy rose proportionally, and lower sensory redundancy correlated directly with circulating systemic inflammation markers, environmental stressors, and poorer mental health scores.',
+        'Meanwhile, integrative synergy in higher-order association networks followed a distinct trajectory: it correlated positively with fluid intelligence (abstract problem-solving capacity) and genetic variants tied to calcium-channel signaling, yet proved acutely vulnerable to metabolic strain. Elevated blood sugar (hyperglycemia) and diabetes significantly disrupted integrative neural synergy across cognitive hubs, positioning steady glucose control and low systemic inflammation as measurable defenders of complex brain coordination.'
+      ],
+      limits:
+        'The 34,910-participant UK Biobank brain-imaging analysis is predominantly cross-sectional and skewed toward older European-ancestry volunteers, so causal direction between metabolic markers and neural information metrics cannot be finalized without longitudinal scans. fMRI BOLD blood-flow signals also serve as an indirect proxy for millisecond neural firing.',
+      futureImplications:
+        'Splitting brain aging into sensory backup (sensitive to systemic inflammation) and higher-order synergy (sensitive to blood sugar spikes and diabetes) gives clinical trials sharper neuroimaging endpoints. Everyday metabolic protocols that flatten post-meal glucose swings and lower inflammation may directly protect integrative brain performance.',
+      studyUrl: 'https://doi.org/10.1002/advs.79228',
+      doiLabel: 'Advanced Science • 10.1002/advs.79228',
+      visualSpec: {
+        defaultChartType: 'telemetry_curve',
+        chartTitle: 'Brain Information Architecture Across 34,910 UK Biobank Scans',
+        chartSubtitle: 'Sensory Redundancy Tracks Inflammation; Higher-Order Synergy Tracks Glucose & Intelligence',
+        sourceFigureBadge: 'SOURCE: Advanced Science (Dec 20, 2026) • DOI: 10.1002/advs.79228 • PMID: 43218810',
+        curveSpec: {
+          id: 'study4_ukb_brain_synergy_curve',
+          tabLabel: '🧠 34.9K Brain Architecture',
+          title: 'Brain Aging: Sensory Backup (Redundancy) vs. Integrative Synergy',
+          subtitle: '34,910 UK Biobank fMRI Scans Link Inflammation & Hyperglycemia to Network Shifts',
+          yAxisLabel: 'Network Integrity',
+          yAxisTicks: ['Peak Synergy', 'Midlife Shift', 'Metabolic Drop'],
+          xAxisLabels: ['Healthy Glucose', 'Mild Rise', 'Inflammation ↑', 'Hyperglycemia', 'Diabetes Risk'],
+          colorScheme: 'cyan_emerald',
+          phaseZones: [
+            { x: 52, width: 165, label: 'LOW INFLAMMATION & NORMOGLYCEMIA', tint: 'emerald' },
+            { x: 217, width: 155, label: 'SENSORY BACKUP LOSS', tint: 'cyan' },
+            { x: 372, width: 153, label: 'HYPERGLYCEMIC SYNERGY DROP', tint: 'amber' }
+          ],
+          solidCurve: {
+            label: 'Higher-Order Synergy (Fluid Intelligence)',
+            path: 'M 52,38 C 145,42 235,54 315,74 C 395,96 465,122 525,144',
+            areaPath:
+              'M 52,38 C 145,42 235,54 315,74 C 395,96 465,122 525,144 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 52,38 C 145,42 235,54 315,74'
+          },
+          secondaryCurve: {
+            label: 'Unimodal Sensory Backup (Drops w/ Age)',
+            path: 'M 52,58 C 145,76 235,104 325,128 C 405,146 475,156 525,162',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 115,
+              y: 41,
+              curve: 'solid',
+              badge: '🧩 Fluid Intelligence Link',
+              valueTag: 'n = 34,910 fMRI Scans',
+              mechanismDetail:
+                'Higher-order transmodal synergy tracks fluid intelligence and calcium-channel genetics.'
+            },
+            {
+              x: 285,
+              y: 116,
+              curve: 'secondary',
+              badge: '🔥 Inflammation Drag',
+              valueTag: 'Sensory Backup ↓',
+              mechanismDetail:
+                'Lower unimodal sensory redundancy tracks with systemic inflammation and poorer mental health.'
+            },
+            {
+              x: 475,
+              y: 126,
+              curve: 'solid',
+              badge: '🩸 Glucose Disruption',
+              valueTag: 'Hyperglycemia Hurts',
+              mechanismDetail:
+                'Elevated blood glucose and diabetes link directly to disrupted transmodal brain synergy.'
+            }
+          ],
+          citation: {
+            study: 'Wu, Sahakian, Luppi, Zhang et al., Advanced Science (2026)',
+            pmid: '43218810',
+            url: 'https://doi.org/10.1002/advs.79228',
+            keyMetric: '34,910 Brain Scans Link Inflammation & Hyperglycemia to Aging Networks'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'UK Biobank Brain fMRI Sample Analyzed',
+            deltaText: '34,910 Adults Profiled',
+            percentWidth: 97,
+            barColorClass: 'bg-gradient-to-r from-cyan-500 to-emerald-400',
+            textColorClass: 'text-cyan-300'
+          },
+          {
+            label: 'Sensory Backup Loss Linked to Inflammation',
+            deltaText: 'Mental Health & Immune Link',
+            percentWidth: 84,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-rose-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'Transmodal Synergy Tied to Glucose & Intelligence',
+            deltaText: 'Glycemic Sensitivity',
+            percentWidth: 88,
+            barColorClass: 'bg-gradient-to-r from-purple-500 to-cyan-400',
+            textColorClass: 'text-purple-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: '34,910 Brain fMRI Signals Split',
+            detail:
+                'Integrated Information Decomposition (ΦID) separates sensory backup from cross-region synergy.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Inflammation Erodes Sensory Backup',
+            detail:
+                'Lower unimodal redundancy in aging tracks systemic inflammation and poorer mental health.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: 'Synergy Tracks Fluid Intelligence',
+            detail:
+                'Cross-region transmodal synergy correlates with fluid reasoning and calcium-channel genes.',
+            accentClass: 'border-purple-500/40 bg-purple-950/20 text-purple-300'
+          },
+          {
+            stepNum: 4,
+            title: 'High Glucose Disrupts Synergy',
+            detail:
+                'Hyperglycemia and diabetes degrade higher-order coordination, making glycemic control neuroprotective.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #4 Brain Information Aging Signals (Advanced Science, Dec 20, 2026)',
+          headers: ['Brain Network Metric', 'Aging Shift', 'Biological & Clinical Correlates'],
+          rows: [
+            {
+              col1: 'Unimodal Sensory Redundancy',
+              col2: 'Decreases with advancing age',
+              col3: 'Systemic inflammation & mental health',
+              col3ColorClass: 'text-amber-300 font-semibold'
+            },
+            {
+              col1: 'Transmodal Synergy',
+              col2: 'Reorganizes in association hubs',
+              col3: 'Fluid intelligence & calcium-channel genes',
+              col3ColorClass: 'text-cyan-300 font-bold'
+            },
+            {
+              col1: 'Metabolic Vulnerability',
+              col2: '34,910 UK Biobank fMRIs',
+              col3: 'Hyperglycemia & diabetes impair synergy',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    },
+
+    // =========================================================================
+    // STUDY 5: Aging Cell - Phosphocholine & AIFM2 Ovarian Aging (140,259 Women)
+    // =========================================================================
+    {
+      number: 5,
+      id: 'study-5-phosphocholine-aifm2-ovarian-longevity',
+      journal: 'Aging Cell',
+      publishDate: 'December 16, 2026',
+      headline:
+        'A 140,259-woman analysis links choline lipids to later menopause via an anti-rusting ovarian enzyme',
+      socialHeadline:
+        'Phosphocholine protects ovarian follicles from lipid rusting via AIFM2 across 140,259 women and aged mice',
+      socialSummary:
+        'In Aging Cell, higher blood cholines predicted later menopause across 140,259 UK Biobank women, while spatial tissue scans and animal models showed phosphocholine preserves aging ovaries by activating the anti-ferroptosis enzyme AIFM2.',
+      keyStatBadge: '140,259 Women • Aging Cell',
+      themeTag: 'Reproductive Longevity',
+      accentColor: 'rose',
+      paragraphs: [
+        'Ovaries age decades faster than most other organs, and earlier loss of ovarian hormone function raises long-term risks for heart disease, bone thinning, and cognitive decline. Publishing in Aging Cell, Ying Chen, Tong Wu, and colleagues combined population blood-lipid tracking across 140,259 women in the UK Biobank with spatial tissue metabolomics across aging human and mouse ovaries.',
+        'At the population level, women carrying higher circulating total cholines and phosphatidylcholines (essential cell-membrane building lipids) experienced later natural menopause and a longer reproductive lifespan. Zooming directly inside ovarian tissue, high-resolution spatial mapping revealed that phosphocholine (an obligate lipid precursor needed to construct cell membranes) drops sharply inside aging human ovarian follicles and inside mouse granulosa cells (the hormone-producing helper cells surrounding each developing egg).',
+        'Supplementing phosphocholine improved fertility and stress resilience in aging fruit flies while restoring hormone balance, antioxidant tone, and healthy ovarian follicle counts in aged mice. Mechanistically, phosphocholine protected ovarian cells against ferroptosis (an iron-driven form of destructive cell-membrane lipid rusting), and this defense depended directly on AIFM2 (also known as FSP1, a protective enzyme that neutralizes oxidized membrane lipids): knocking down or genetically deleting Aifm2 stripped away the benefit and accelerated ovarian damage.'
+      ],
+      limits:
+        'The 140,259-woman UK Biobank analysis establishes observational associations between blood choline lipids and menopause timing rather than proving oral supplementation delays menopause in women. Direct ovarian follicle preservation and AIFM2 rescue were demonstrated in mice, flies, and primary granulosa cells.',
+      futureImplications:
+        'Connecting choline lipid status in 140,259 women directly to ovarian AIFM2 ferroptosis defense turns female reproductive aging into a measurable, metabolically targetable pathway. Supporting dietary choline adequacy and developing therapies that stabilize AIFM2 antioxidant defenses could help preserve endocrine healthspan into midlife and beyond.',
+      studyUrl: 'https://doi.org/10.1111/acel.70890',
+      doiLabel: 'Aging Cell • 10.1111/acel.70890',
+      visualSpec: {
+        defaultChartType: 'cohort_bars',
+        chartTitle: 'Phosphocholine & AIFM2 Ferroptosis Defense in Ovarian Aging',
+        chartSubtitle: '140,259 UK Biobank Women + Human Spatial Metabolomics + Mouse & Fly Rescue',
+        sourceFigureBadge: 'SOURCE: Aging Cell (Dec 16, 2026) • DOI: 10.1111/acel.70890 • PMID: 43196263',
+        curveSpec: {
+          id: 'study5_phosphocholine_aifm2_curve',
+          tabLabel: '🛡️ Ovarian Anti-Ferroptosis',
+          title: 'Phosphocholine Preserves Ovarian Reserves via AIFM2 Defense',
+          subtitle: 'Stops Iron-Driven Membrane Rusting (Ferroptosis) in Aging Follicles',
+          yAxisLabel: 'Follicle Resilience',
+          yAxisTicks: ['Peak Reserve', 'High Oxidation', 'Follicle Loss'],
+          xAxisLabels: ['Young Ovary', 'PCho Drop', 'Lipid Rusting', 'PCho + AIFM2', 'Extended Span'],
+          colorScheme: 'rose_amber',
+          phaseZones: [
+            { x: 52, width: 145, label: 'YOUTHFUL CHOLINE POOL', tint: 'emerald' },
+            { x: 197, width: 175, label: 'PCHO DEPLETION & FERROPTOSIS', tint: 'amber' },
+            { x: 372, width: 153, label: 'AIFM2 LIPID SHIELD', tint: 'cyan' }
+          ],
+          solidCurve: {
+            label: 'Phosphocholine + Intact AIFM2 Shield',
+            path: 'M 52,38 C 135,44 205,78 275,92 C 345,76 425,54 525,46',
+            areaPath:
+              'M 52,38 C 135,44 205,78 275,92 C 345,76 425,54 525,46 L 525,175 L 52,175 Z',
+            peakHighlightPath: 'M 275,92 C 345,76 425,54 525,46'
+          },
+          secondaryCurve: {
+            label: 'Low Phosphocholine / Aifm2 Knockout',
+            path: 'M 195,78 C 285,122 395,148 525,162',
+            style: 'dashed_warning'
+          },
+          nodes: [
+            {
+              x: 115,
+              y: 42,
+              curve: 'solid',
+              badge: '👩 UK Biobank (n = 140,259)',
+              valueTag: 'Later Natural Menopause',
+              mechanismDetail:
+                'Higher circulating cholines and phosphatidylcholines correlate with longer reproductive lifespan.'
+            },
+            {
+              x: 275,
+              y: 92,
+              curve: 'solid',
+              badge: '📉 Follicular PCho Drop',
+              valueTag: 'Spatial Mapping Loss',
+              mechanismDetail:
+                'Aging human and mouse ovarian follicles lose phosphocholine and accumulate lipid peroxidation.'
+            },
+            {
+              x: 525,
+              y: 46,
+              curve: 'solid',
+              badge: '🛡️ AIFM2 (FSP1) Rescue',
+              valueTag: 'Ferroptosis Blocked',
+              mechanismDetail:
+                'Phosphocholine restores mouse ovarian reserve and fly fecundity via AIFM2 antioxidant defense.'
+            }
+          ],
+          citation: {
+            study: 'Chen, Wu et al., Aging Cell (2026)',
+            pmid: '43196263',
+            url: 'https://doi.org/10.1111/acel.70890',
+            keyMetric: '140,259 Women + AIFM2 Anti-Ferroptosis Shield Protects Ovaries'
+          }
+        },
+        cohortBars: [
+          {
+            label: 'UK Biobank Choline Lipids & Later Menopause',
+            deltaText: '140,259 Women Analyzed',
+            percentWidth: 96,
+            barColorClass: 'bg-gradient-to-r from-rose-500 to-amber-400',
+            textColorClass: 'text-rose-300'
+          },
+          {
+            label: 'Ovarian Follicle Phosphocholine Depletion w/ Age',
+            deltaText: 'Human & Mouse Spatial Map',
+            percentWidth: 85,
+            barColorClass: 'bg-gradient-to-r from-amber-500 to-rose-400',
+            textColorClass: 'text-amber-300'
+          },
+          {
+            label: 'PCho Anti-Ferroptosis Rescue via AIFM2 (FSP1)',
+            deltaText: 'Follicles & Endocrine ↑',
+            percentWidth: 90,
+            barColorClass: 'bg-gradient-to-r from-emerald-500 to-teal-400',
+            textColorClass: 'text-emerald-300'
+          }
+        ],
+        molecularCascade: [
+          {
+            stepNum: 1,
+            title: 'Blood Cholines Predict Span',
+            detail:
+                'Across 140,259 women, higher circulating cholines link to later menopause and longer fertility.',
+            accentClass: 'border-cyan-500/40 bg-cyan-950/20 text-cyan-300'
+          },
+          {
+            stepNum: 2,
+            title: 'Ovarian Phosphocholine Declines',
+            detail:
+                'Spatial metabolomics shows sharp phosphocholine loss inside aged human and mouse ovarian follicles.',
+            accentClass: 'border-amber-500/40 bg-amber-950/20 text-amber-300'
+          },
+          {
+            stepNum: 3,
+            title: 'AIFM2 Halts Lipid Rusting',
+            detail:
+                'Phosphocholine engages AIFM2 (FSP1) to suppress iron-driven membrane peroxidation (ferroptosis).',
+            accentClass: 'border-rose-500/40 bg-rose-950/20 text-rose-300'
+          },
+          {
+            stepNum: 4,
+            title: 'Follicle & Hormone Preservation',
+            detail:
+                'Restores endocrine and follicular outcomes in aged mice and boosts fecundity in aging flies.',
+            accentClass: 'border-emerald-500/40 bg-emerald-950/20 text-emerald-300'
+          }
+        ],
+        trialComparison: {
+          title: 'Study #5 Multi-Layer Ovarian Aging Evidence (Aging Cell, Dec 16, 2026)',
+          headers: ['Evidence Layer', 'Scale / Model', 'Key Finding'],
+          rows: [
+            {
+              col1: 'UK Biobank Epidemiology',
+              col2: 'n = 140,259 women',
+              col3: 'Higher cholines → later menopause',
+              col3ColorClass: 'text-cyan-300 font-semibold'
+            },
+            {
+              col1: 'Human & Mouse Spatial Maps',
+              col2: 'Ovarian cortical & follicle niches',
+              col3: 'Phosphocholine declines sharply with age',
+              col3ColorClass: 'text-amber-300 font-bold'
+            },
+            {
+              col1: 'AIFM2 Mechanistic Rescue',
+              col2: 'Mice, flies & granulosa cells',
+              col3: 'Blocks ferroptosis & preserves follicles',
+              col3ColorClass: 'text-emerald-300 font-bold'
+            }
+          ]
+        }
+      }
+    }
+  ],
+
+  // ===========================================================================
+  // PROTOCOL OF THE WEEK: Dr. Peter Attia Centenarian Decathlon Protocol
+  // ===========================================================================
+  protocolOfTheWeek: {
+    kind: 'protocol',
+    id: 'peter_attia_centenarian_decathlon_protocol',
+    discoverFamilyKey: 'protocol_attia_centenarian',
+    exploreDeepLink:
+      '/explore?mode=discover&tab=protocols&item=peter_attia_centenarian_decathlon_protocol&type=protocol',
+    name: 'Centenarian Decathlon Protocol',
+    badgeText: '5.0× Survival Odds (Top Fitness) • Bridges Studies #2, #3 & #4',
+    stepsAndTimeBadge: '5 Steps • Zone 2 + 3× Strength + 4×4 HIIT',
+    creatorName: 'Dr. Peter Attia',
+    creatorAffiliation: 'Early Medical • Author of Outlive',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_protocol_attia_centenarian.jpg',
+    hookStats: [
+      {
+        value: '5.0×',
+        label: 'Survival Advantage',
+        sublabel: 'Top 2.5% VO2 max cuts all-cause mortality 5-fold (Mandsager et al.)',
+        accent: 'emerald'
+      },
+      {
+        value: '180–240m',
+        label: 'Weekly Zone 2 Flow',
+        sublabel: 'Builds mitochondrial density & fat oxidation across muscle fibers',
+        accent: 'cyan'
+      },
+      {
+        value: '3×/Wk',
+        label: 'Decathlon Lifting',
+        sublabel: 'Preserves grip, bone density & insulin-sensitive muscle mass',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Addresses Study #2 and Study #3 directly: Zone 2 aerobic volume and strength training upregulate mitochondrial protein assembly and fat-muscle endocrine health',
+      'Protects Study #4\'s brain network synergy by making skeletal muscle a high-capacity glucose sponge that blunts hyperglycemia and lowers systemic inflammation',
+      'Targets elite cardiorespiratory fitness (VO2 max, top 2.5% for age), linked to a 5.0-fold mortality reduction across 122,007 adults (PMID 30646252)',
+      'Backcasts the strength, balance, grip, and stamina needed to carry groceries, climb stairs, and get off the floor independently in your 80s and 90s'
+    ],
+    oneLinePromise:
+      'Combine 180–240 min/week Zone 2 cardio, 1×/week 4×4 VO2 max intervals, 3×/week compound strength training, 5 g creatine, and 3,000 mg EPA/DHA.',
+    whyIncluded:
+      'Studies #2 and #3 (Nature Aging) showed that healthy mitochondrial function protects lifespan and guards multiple organs against diet-induced senescence, while Study #4 (Advanced Science, n = 34,910) linked lower inflammation and steady blood glucose to preserved brain network synergy. Dr. Peter Attia\'s Centenarian Decathlon Protocol builds that exact mitochondrial, vascular, and glycemic reserve early so you stay physically independent in your final decade.',
+    pubmedLinks: [
+      {
+        label: 'Mandsager et al., JAMA Network Open (PMID: 30646252)',
+        pmid: '30646252',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/'
+      },
+      {
+        label: 'San-Millán & Brooks, Sports Medicine (PMID: 28708630)',
+        pmid: '28708630',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/28708630/'
+      }
+    ],
+    levlScoreOptimal: '+6.8 LEVL',
+    levlScoreBeginner: '+4.4 LEVL',
+    curveKey: 'attia_centenarian_marginal_decade',
+    curveSpec: {
+      id: 'newsletter_protocol_attia_centenarian_curve',
+      tabLabel: '🏔️ Centenarian Reserve',
+      title: 'Centenarian Decathlon: Top 5% Reserve Through Age 95',
+      subtitle: 'Building Mitochondrial & VO2 Max Headroom Above the ~10%/Decade Aging Slope',
+      yAxisLabel: 'VO2 Max & Strength',
+      yAxisTicks: ['Top 5% (50+)', 'Median (35)', '18 Cutoff'],
+      xAxisLabels: ['Age 35', 'Age 45', 'Age 55', 'Age 65', 'Age 75', 'Age 85', 'Age 95'],
+      colorScheme: 'cyan_emerald',
+      phaseZones: [
+        { x: 52, width: 155, label: 'PEAK RESERVE BUILD', tint: 'cyan' },
+        { x: 207, width: 165, label: 'MITO & GLYCEMIC BUFFER', tint: 'emerald' },
+        { x: 372, width: 153, label: 'MARGINAL DECADE AUTONOMY', tint: 'amber' }
+      ],
+      solidCurve: {
+        label: 'Centenarian Reserve Track (Independent at 95)',
+        path: 'M 52,48 C 95,30 135,24 175,26 C 245,32 325,54 415,78 C 465,92 500,104 525,110',
+        areaPath:
+          'M 52,48 C 95,30 135,24 175,26 C 245,32 325,54 415,78 C 465,92 500,104 525,110 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 95,30 C 135,24 175,26 245,32'
+      },
+      secondaryCurve: {
+        label: '50th-Pct Average Track (Loses Cutoff ~Age 76)',
+        path: 'M 52,78 C 125,86 215,100 315,118 C 365,128 435,146 525,166',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 135,
+          y: 24,
+          curve: 'solid',
+          badge: '🏔️ Peak Aerobic & Strength Reserve',
+          valueTag: '5.0× Survival Odds',
+          mechanismDetail:
+            'Reaching top-2.5% VO2 max and grip strength creates decades of mitochondrial and mobility buffer.'
+        },
+        {
+          x: 315,
+          y: 54,
+          curve: 'solid',
+          badge: '🔋 Zone 2 + Muscle Glucose Sink',
+          valueTag: '180–240 Min/Wk',
+          mechanismDetail:
+            'Slow-twitch mitochondrial density clears blood glucose and fatty acids before lipid stress accumulates.'
+        },
+        {
+          x: 525,
+          y: 110,
+          curve: 'solid',
+          badge: '🛡️ Age 95 Autonomy Preserved',
+          valueTag: 'Above 18 mL/kg Floor',
+          mechanismDetail:
+            'Functional strength and oxygen delivery stay above the ~18 mL/kg/min independent-living threshold.'
+        }
+      ],
+      citation: {
+        study: 'Mandsager et al., JAMA Netw Open (2018) & Leong et al., Lancet (2015)',
+        pmid: '30646252',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/',
+        keyMetric: 'Elite VO2 Max Cuts Mortality 5.0× & Protects Late-Life Autonomy'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Aerobic Base & Movement Mechanics',
+        window: 'Weeks 1 to 4',
+        detail:
+          'Establish 2 to 3 Zone 2 rides or incline walks plus hip-hinge, squat, press, pull, and carry form.'
+      },
+      {
+        phase: 'Phase 2: Mitochondrial & Insulin Sensitivity Rise',
+        window: 'Weeks 5 to 12',
+        detail:
+          'Reach 180+ minutes of weekly Zone 2 alongside one weekly 4×4 interval day and 5 g daily creatine.'
+      },
+      {
+        phase: 'Phase 3: Decathlon Headroom & VO2 Max Gains',
+        window: 'Months 3 to 6+',
+        detail:
+          'VO2 max, grip strength, and Omega-3 Index (>8%) lock in long-term cardiovascular and cognitive reserve.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Heart Health', score: 98, effectStat: '5.0× Lower Mortality (Top VO2)', color: '#10b981' },
+      { vectorName: 'Metabolic Health', score: 94, effectStat: 'Peak Mitochondrial Fat Oxidation', color: '#06b6d4' },
+      { vectorName: 'Bone Density', score: 90, effectStat: 'Heavy Axial & Grip Loading', color: '#f59e0b' },
+      { vectorName: 'Brain Longevity', score: 88, effectStat: 'BDNF + 3 g EPA/DHA + Creatine', color: '#a855f7' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Log 180–240 Min of Weekly Zone 2 Cardio',
+        timingAndFrequency: 'Morning • 3–4×/Week',
+        optimalDoseBadge: '45–60 Min @ Conversational Pace',
+        beginnerDoseBadge: '2× 30-Min Easy Bike or Incline Walk',
+        optimalInstruction:
+          'Complete 45 to 60 minutes on a stationary bike, rower, or incline treadmill at a pace where you can speak in full sentences but cannot sing (roughly 65–75% max heart rate, lactate <2.0 mmol/L) to multiply muscle mitochondria.',
+        beginnerInstruction:
+          'Start with two 30-minute brisk nasal-breathing walks or easy cycling sessions per week, adding 5 minutes per session until comfortable at 45 minutes.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Train 4 Centenarian Strength Patterns',
+        timingAndFrequency: 'Afternoon • 3×/Week',
+        optimalDoseBadge: '45–60 Min @ RPE 8 (Hinge/Squat/Push/Carry)',
+        beginnerDoseBadge: '2× 30-Min Controlled Compound Lift',
+        optimalInstruction:
+          'Build around hip hinges (trap-bar deadlift), squats, upper-body pushes/pulls, and loaded farmer carries with slow 3-second lowering reps. Wait at least 4 hours before any cold plunge so muscle-building signals finish.',
+        beginnerInstruction:
+          'Perform 2 sets of 8–10 smooth bodyweight squats, dumbbell rows, goblet carries, and push-ups twice weekly to strengthen joints and grip.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Add 1 Weekly 4×4 VO2 Max Interval Session',
+        timingAndFrequency: 'Morning • 1×/Week',
+        optimalDoseBadge: '4 × 4 Min @ 90–95% HRmax (3m Easy)',
+        beginnerDoseBadge: '4 × 2 Min Brisk Uphill Intervals',
+        optimalInstruction:
+          'After an 8-minute warmup, perform four 4-minute hard aerobic efforts at 90–95% max heart rate separated by 3 minutes of easy spinning or jogging to expand left-ventricular heart stroke volume.',
+        beginnerInstruction:
+          'Start with four 2-minute brisk uphill efforts (hard breathing, not all-out sprinting) separated by 3 minutes of flat walking.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Anchor Daily 5 g Creatine & 3,000 mg Omega-3',
+        timingAndFrequency: 'Morning & Meal • Daily',
+        optimalDoseBadge: '5 g Creatine + 2 g EPA / 1 g DHA',
+        beginnerDoseBadge: '3–5 g Creatine + 2 g EPA/DHA',
+        optimalInstruction:
+          'Take 5 g creatine monohydrate daily to buffer brain and muscle ATP energy, plus 2,000 mg EPA and 1,000 mg DHA with a fat-containing meal to push your red blood cell Omega-3 Index above 8%.',
+        beginnerInstruction:
+          'Pair 3 to 5 g creatine in morning water with a daily purified fish oil capsule at your largest meal.'
+      }
+    ],
+    beginnerScalingNote:
+      'Start with two 30-minute Zone 2 sessions and two full-body strength workouts per week for Month 1 before layering in the weekly 4×4 VO2 max interval day.',
+    cautions:
+      'Get medical clearance before maximal 90–95% heart-rate intervals if you have chest pain, uncontrolled hypertension, recent cardiac events, or orthopedic joint injuries. Consult a clinician before high-dose omega-3s if on anticoagulants.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  // ===========================================================================
+  // MODALITY OF THE WEEK: Post-Meal Glucose Walk (10–15 Min)
+  // ===========================================================================
+  modalityOfTheWeek: {
+    kind: 'modality',
+    id: 'post_meal_glucose_walk',
+    discoverFamilyKey: 'postprandial_glucose_walk',
+    exploreDeepLink: '/explore?mode=discover&tab=modalities&item=post_meal_glucose_walk&type=modality',
+    name: 'Post-Meal Glucose Walk (10–15 Min)',
+    badgeText: '-30% Blood Sugar Spike • Bridges Studies #3 & #4',
+    stepsAndTimeBadge: '4 Steps • 10–15 Min Post-Meal',
+    creatorName: 'Dr. Andrew Reynolds & Dr. Aidan Buffey',
+    creatorAffiliation: 'University of Otago / University of Limerick',
+    creatorAvatarUrl: '/images/discover/creator_sketch_avatar.jpg',
+    heroImageUrl: '/images/discover/hero_postprandial_glucose_walk.jpg',
+    hookStats: [
+      {
+        value: '-30%',
+        label: 'Glucose Spike Drop',
+        sublabel: '10-min walks after meals cut blood sugar surges vs. sitting',
+        accent: 'emerald'
+      },
+      {
+        value: '0 Extra',
+        label: 'Insulin Required',
+        sublabel: 'Muscle contraction opens GLUT4 sugar doors via AMPK',
+        accent: 'cyan'
+      },
+      {
+        value: '10–15m',
+        label: 'Time Investment',
+        sublabel: 'Start within 30 minutes of finishing lunch or dinner',
+        accent: 'amber'
+      }
+    ],
+    keyBenefits: [
+      'Directly counters Study #4 (34,910 UK Biobank scans), where elevated blood sugar and diabetes disrupted higher-order brain thinking synergy',
+      'Activates AMPK inside leg muscles to move GLUT4 glucose transporters to the cell surface without forcing extra pancreatic insulin surges',
+      'Supports Study #3\'s multi-organ protection by clearing post-meal glucose and lipid overload before inflammatory endothelial stress takes hold',
+      'Requires zero equipment and outperforms a single 30-minute walk taken earlier in the day for evening blood sugar stability (PMID 27747394)'
+    ],
+    oneLinePromise:
+      'Walk gently for 10 to 15 minutes within 30 minutes of finishing lunch or dinner so working leg muscles clear blood sugar without extra insulin.',
+    whyIncluded:
+      'Study #4 (Advanced Science, Dec 20, n = 34,910) showed that high blood sugar and diabetes disrupt higher-order coordination across human brain networks, while Study #3 (Nature Aging, Dec 17) tied chronic metabolic overload to multi-organ mitochondrial loss. Dr. Andrew Reynolds\' randomized trial (Diabetologia 2016) and Dr. Aidan Buffey\'s meta-analysis (Sports Medicine 2022) proved 10 to 15 minutes of relaxed walking right after meals cuts post-meal blood sugar spikes far better than sitting.',
+    pubmedLinks: [
+      {
+        label: 'Reynolds et al., Diabetologia (PMID: 27747394)',
+        pmid: '27747394',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/27747394/'
+      },
+      {
+        label: 'Buffey et al., Sports Medicine (PMID: 35268055)',
+        pmid: '35268055',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/35268055/'
+      }
+    ],
+    levlScoreOptimal: '+4.6 LEVL',
+    levlScoreBeginner: '+3.2 LEVL',
+    curveKey: 'postprandial_glucose_walk',
+    curveSpec: {
+      id: 'newsletter_modality_postmeal_walk_curve',
+      tabLabel: '🚶 Post-Meal Glucose Buffer',
+      title: 'Post-Meal Blood Sugar (0–120 Min): Sitting vs. 10–15 Min Walk',
+      subtitle: 'Leg Muscle Contraction Activates AMPK → Opens Insulin-Free GLUT4 Sugar Uptake',
+      yAxisLabel: 'Blood Glucose',
+      yAxisTicks: ['155 mg/dL', '110 mg/dL', '80 mg/dL'],
+      xAxisLabels: ['Meal (0m)', '+15m Walk', '+30m', '+45m Peak', '+60m', '+90m', '+120m'],
+      colorScheme: 'emerald_teal',
+      phaseZones: [
+        { x: 52, width: 115, label: 'MEAL ABSORPTION', tint: 'slate' },
+        { x: 167, width: 165, label: 'GLUT4 SUGAR BUFFER', tint: 'emerald' },
+        { x: 332, width: 193, label: 'STEADY RECOVERY', tint: 'cyan' }
+      ],
+      solidCurve: {
+        label: '10–15m Post-Meal Walk (<110 mg/dL Steady)',
+        path: 'M 52,135 C 85,130 115,108 155,92 C 195,78 245,84 305,106 C 365,125 445,132 525,135',
+        areaPath:
+          'M 52,135 C 85,130 115,108 155,92 C 195,78 245,84 305,106 C 365,125 445,132 525,135 L 525,175 L 52,175 Z',
+        peakHighlightPath: 'M 115,108 C 155,92 195,78 245,84'
+      },
+      secondaryCurve: {
+        label: 'Sedentary Sitting (>150 mg/dL Spike)',
+        path: 'M 52,135 C 85,115 135,28 185,24 C 235,20 295,125 375,164 C 425,172 475,150 525,138',
+        style: 'dashed_warning'
+      },
+      nodes: [
+        {
+          x: 115,
+          y: 108,
+          curve: 'solid',
+          badge: '🚶 Start Within 30 Min',
+          valueTag: 'GLUT4 Doors Open',
+          mechanismDetail:
+            'Gentle calf and thigh muscle contractions pull glucose directly out of blood via AMPK.'
+        },
+        {
+          x: 195,
+          y: 78,
+          curve: 'solid',
+          badge: '📉 Peak Spike Blunted',
+          valueTag: '-30% Glucose Peak',
+          mechanismDetail:
+            'Flattens the 45-minute blood sugar surge that otherwise stresses artery linings and brain networks.'
+        },
+        {
+          x: 375,
+          y: 125,
+          curve: 'solid',
+          badge: '⚡ Zero Afternoon Crash',
+          valueTag: 'Prevents Reactive Dip',
+          mechanismDetail:
+            'Avoiding an insulin overshoot prevents the 90-minute blood sugar crash and mid-afternoon fatigue.'
+        }
+      ],
+      citation: {
+        study: 'Reynolds et al., Diabetologia (2016) & Buffey et al., Sports Med (2022)',
+        pmid: '27747394',
+        url: 'https://pubmed.ncbi.nlm.nih.gov/27747394/',
+        keyMetric: '10–15 Min Post-Meal Walking Blunts Glucose Spikes Without Extra Insulin'
+      }
+    },
+    onsetPhases: [
+      {
+        phase: 'Phase 1: Immediate Glycemic Blunting',
+        window: 'Day 1 (First Walk)',
+        detail:
+          'Walking right after your highest-carb meal flattens the post-meal glucose spike on your very first session.'
+      },
+      {
+        phase: 'Phase 2: Steadier Energy & Fewer Cravings',
+        window: 'Weeks 1 to 3',
+        detail:
+          'Smaller insulin swings curb afternoon brain fog and late-evening sweet cravings.'
+      },
+      {
+        phase: 'Phase 3: Lower HbA1c & Vascular Relief',
+        window: 'Months 1 to 3+',
+        detail:
+          'Cumulative daily post-meal glucose control protects glycocalyx vessel linings and brain synergy.'
+      }
+    ],
+    vectorScores: [
+      { vectorName: 'Metabolic Health', score: 94, effectStat: '-30% Post-Meal Glucose Spike', color: '#10b981' },
+      { vectorName: 'Brain Longevity', score: 84, effectStat: 'Protects Glycemic Brain Synergy', color: '#06b6d4' },
+      { vectorName: 'Heart Health', score: 82, effectStat: 'Shields Arterial Endothelium', color: '#38bdf8' },
+      { vectorName: 'Chronic Inflammation', score: 78, effectStat: 'Reduces Glycemic Oxidative Stress', color: '#f59e0b' }
+    ],
+    steps: [
+      {
+        stepNumber: 1,
+        title: 'Stand Up Within 15–30 Minutes of Eating',
+        timingAndFrequency: 'Post-Lunch & Post-Dinner • Daily',
+        optimalDoseBadge: 'Start ≤30 Min Post-Meal',
+        beginnerDoseBadge: 'After Largest Meal First',
+        optimalInstruction:
+          'Instead of sinking into the couch or back into a desk chair right after eating, lace up and step outside within 15 to 30 minutes so active muscles intercept incoming meal glucose.',
+        beginnerInstruction:
+          'Start with just one daily walk after your largest or highest-carbohydrate meal (usually dinner) before expanding to lunch.'
+      },
+      {
+        stepNumber: 2,
+        title: 'Walk at an Easy Conversational Pace',
+        timingAndFrequency: '10–15 Min • Zone 1 Pace',
+        optimalDoseBadge: '10–15 Min @ Zone 1 Nasal Pace',
+        beginnerDoseBadge: '5–10 Min Flat Stroll',
+        optimalInstruction:
+          'Keep effort light and conversational (Zone 1 nasal breathing). Strenuous sprinting slows digestion, whereas easy walking activates muscle GLUT4 glucose uptake while keeping gut blood flow smooth.',
+        beginnerInstruction:
+          'Even a relaxed 5-to-10-minute stroll around the block or indoor pacing measurably lowers your glucose curve.'
+      },
+      {
+        stepNumber: 3,
+        title: 'Add Seated Calf Raises on Desk or Travel Days',
+        timingAndFrequency: 'Rainy / Office Days • 10 Min',
+        optimalDoseBadge: 'Soleus Pushups / Light Pace',
+        beginnerDoseBadge: '2–5 Min Light Standing Breaks',
+        optimalInstruction:
+          'When stuck on flights or back-to-back calls, perform slow seated heel raises (soleus contractions) or pace indoors for 10 minutes to keep leg-muscle glucose clearance switched on.',
+        beginnerInstruction:
+          'Use two 3-minute standing and hallway-walking breaks during the first hour after lunch.'
+      },
+      {
+        stepNumber: 4,
+        title: 'Verify Your Response via CGM or Energy Check',
+        timingAndFrequency: 'Optional 2-Week Check • Weekly',
+        optimalDoseBadge: 'Target Peak <110–120 mg/dL',
+        beginnerDoseBadge: 'Track Afternoon Focus Score',
+        optimalInstruction:
+          'If wearing a continuous glucose monitor (CGM), compare a sedentary dinner against a 15-minute post-dinner walk to calibrate your personal timing window.',
+        beginnerInstruction:
+          'Notice how much steadier your focus and energy feel 90 minutes after lunch when you replace sitting with a 10-minute walk.'
+      }
+    ],
+    beginnerScalingNote:
+      'Begin with a single 5-to-10-minute easy stroll after dinner this week; once automatic, add a 10-minute walk after lunch.',
+    cautions:
+      'If you take rapid-acting mealtime insulin or sulfonylureas, monitor blood glucose closely when introducing post-meal walks to avoid exercise-amplified hypoglycemia.',
+    disclaimer: 'Educational content only, not medical advice.'
+  },
+
+  closingParagraph:
+    'From watching senescent cells light up on human [18F]FPyGal PET scans in Cell and seeing fat-tissue DsbA-L raise centenarian-linked Serpina3m to extend mouse lifespan in Nature Aging, to mapping 14-organ diet aging, tracking 34,910 UK Biobank brains in Advanced Science, and uncovering AIFM2 ovarian lipid defense across 140,259 women in Aging Cell, biological aging is becoming directly observable and measurable inside living human and mammalian tissue. By pairing Dr. Peter Attia\'s Centenarian Decathlon Protocol with simple 10-to-15-minute Post-Meal Glucose Walks every day, you can build mitochondrial reserve, flatten post-meal glycemic spikes, and protect brain network coordination today while targeted senolytics and lipid therapies advance toward the clinic.',
+  aboutLevlParagraph:
+    'LEVL is the precision longevity operating system built to help you measure, schedule, and optimize the daily protocols that slow your pace of aging. Explore interactive biological telemetry curves, personalize your daily modality stack across all eight vectors of longevity, and track your real-time LEVL Pace of Aging Score at levlhealth.com.'
+}
+
 export const OUTPACE_AGING_ISSUES: OutpaceAgingIssue[] = [
+  OUTPACE_AGING_ISSUE_07,
   OUTPACE_AGING_ISSUE_06,
   OUTPACE_AGING_ISSUE_05,
   OUTPACE_AGING_ISSUE_04,
